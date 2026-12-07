@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gruppo Anestethon — XXVIII Staffetta Telethon 24x1 Ora (2026)</title>
+  <meta name="description" content="Statistiche complete, classifiche e schede individuali delle 6 squadre Anestethon alla XXVIII Staffetta Telethon 24x1 Ora di Udine (5–6 dicembre 2026)." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom subtle scrollbar */
+    .custom-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Floating heatmap tooltip */
+    #heatmapTooltip {
+      pointer-events: none;
+      transition: opacity 0.12s ease;
+    }
+
+    /* Toast notification */
+    #toastNotification {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Print optimization */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background-color: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      main {
+        padding-top: 0.75rem !important;
+        padding-bottom: 0.75rem !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       HEADER BANNER WITH GLOBAL QUICK SEARCH
+  ========================================================== -->
+  <header class="bg-[#0f172a] text-white border-b border-slate-800 relative">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-blue-500/15 blur-3xl"></div>
+      <div class="absolute -bottom-24 left-1/4 w-72 h-72 rounded-full bg-emerald-400/10 blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 relative z-20">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-blue-500/15 border border-blue-400/25 text-blue-300 text-[11px] font-semibold tracking-wider uppercase mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            XXVIII Staffetta Telethon 24x1 Ora · Udine, 5–6 dic 2026
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white">
+            Gruppo Anestethon <span class="text-slate-400 font-light">—</span> <span class="text-amber-400">Statistiche 2026</span>
+          </h1>
+          <p class="mt-1 text-xs sm:text-sm text-slate-300 font-medium">
+            6 squadre · <span class="font-mono-num text-white">131</span> corridori · <span class="font-mono-num text-white">1.219,776</span> km totali · Partenza ore 15:00
+          </p>
+        </div>
+
+        <!-- Global Search + Print -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 no-print lg:w-[440px]">
+          <div class="relative flex-1" id="globalSearchWrapper">
+            <label for="globalSearchInput" class="sr-only">Cerca corridore o squadra</label>
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+            <input
+              id="globalSearchInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Cerca corridore o squadra (es. Simonetti, 466...)"
+              class="w-full rounded-xl border border-white/15 bg-white/10 pl-10 pr-9 py-2.5 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-slate-900/90 transition-all"
+            />
+            <button
+              id="globalSearchClear"
+              type="button"
+              aria-label="Pulisci ricerca"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1 cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <!-- Autocomplete Dropdown -->
+            <div
+              id="globalSearchDropdown"
+              class="hidden absolute left-0 right-0 mt-2 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-50 max-h-96 overflow-y-auto custom-scroll"
+            ></div>
+          </div>
+
+          <button
+            type="button"
+            onclick="window.print()"
+            class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-sm shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+            </svg>
+            Stampa
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTAINER
+  ========================================================== -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
+
+    <!-- GLOBAL KPI BAR (5 Cards) -->
+    <section aria-label="KPI globali gruppo">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+        <!-- KPI 1 -->
+        <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-slate-900"></div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Km Totali Gruppo</span>
+          <p class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 font-mono-num tracking-tight">1.219,776 <span class="text-xs sm:text-sm font-sans font-semibold text-slate-500">km</span></p>
+          <p class="mt-1 text-xs text-slate-500 font-medium">453 giri · 28,91 maratone</p>
+        </div>
+
+        <!-- KPI 2 -->
+        <button type="button" data-quick-team="467" class="text-left print-card bg-white hover:border-blue-300 rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden transition-colors cursor-pointer">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-[#2563eb]"></div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Squadra #1</span>
+          <p class="mt-2 text-lg sm:text-xl font-extrabold text-[#2563eb] tracking-tight">Anestethon 1%</p>
+          <p class="mt-1 text-xs text-slate-600 font-medium font-mono-num">229,373 km <span class="font-sans text-slate-400">(Sq. 467 · 85 giri)</span></p>
+        </button>
+
+        <!-- KPI 3 -->
+        <button type="button" data-quick-runner="Pinosa Riccardo" class="text-left print-card bg-white hover:border-amber-300 rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden transition-colors cursor-pointer">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Miglior Singola 1h</span>
+          <p class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 font-mono-num tracking-tight">14,753 <span class="text-xs sm:text-sm font-sans font-semibold text-slate-500">km</span></p>
+          <p class="mt-1 text-xs text-slate-500 font-medium">Pinosa Riccardo · 07-08 · 4'04"/km</p>
+        </button>
+
+        <!-- KPI 4 -->
+        <button type="button" data-quick-runner="Grandesso Maria" class="text-left print-card bg-white hover:border-cyan-300 rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden transition-colors cursor-pointer">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-[#06b6d4]"></div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Record Multi-frazione</span>
+          <p class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 font-mono-num tracking-tight">30,682 <span class="text-xs sm:text-sm font-sans font-semibold text-slate-500">km</span></p>
+          <p class="mt-1 text-xs text-slate-500 font-medium">Grandesso Maria · 3 fraz. (Sq. 464)</p>
+        </button>
+
+        <!-- KPI 5 -->
+        <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden col-span-2 sm:col-span-1">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Media Oraria Gruppo</span>
+          <p class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 font-mono-num tracking-tight">8,47 <span class="text-xs sm:text-sm font-sans font-semibold text-slate-500">km/h</span></p>
+          <p class="mt-1 text-xs text-slate-500 font-medium">Passo medio: 7'05"/km</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN 4-TAB NAVIGATION -->
+    <nav class="no-print bg-white p-1.5 rounded-2xl border border-slate-200/80 shadow-sm grid grid-cols-2 lg:grid-cols-4 gap-1.5" role="tablist" aria-label="Sezioni dashboard">
+      <button
+        type="button"
+        data-tab="confronto"
+        class="main-tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer bg-[#0f172a] text-white shadow-sm"
+        aria-selected="true"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+        Confronto Squadre
+      </button>
+      <button
+        type="button"
+        data-tab="classifica"
+        class="main-tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+        aria-selected="false"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172"/></svg>
+        Classifica Corridori
+      </button>
+      <button
+        type="button"
+        data-tab="dettaglio"
+        class="main-tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+        aria-selected="false"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Dettaglio Squadra
+      </button>
+      <button
+        type="button"
+        data-tab="corridore"
+        class="main-tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+        aria-selected="false"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+        Scheda Corridore
+      </button>
+    </nav>
+
+    <!-- =========================================================
+         TAB 1: CONFRONTO SQUADRE
+    ========================================================== -->
+    <div id="tab-confronto" class="tab-panel space-y-6">
+
+      <!-- 1A. Classifica Squadre -->
+      <section class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+        <div class="mb-5">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">Classifica Squadre Anestethon</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Clicca su una squadra per aprire il suo dettaglio completo. Over 10k conteggia frazioni singole ≥ 10 km; Dev. Std misura l'omogeneità sulle 24 ore.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
+          <div class="xl:col-span-5 relative h-60 sm:h-64">
+            <canvas id="teamStandingsChart"></canvas>
+          </div>
+          <div class="xl:col-span-7 overflow-x-auto custom-scroll">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 bg-slate-50/80">
+                  <th class="py-2.5 px-3 font-semibold rounded-tl-lg">Pos</th>
+                  <th class="py-2.5 px-3 font-semibold">Squadra</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">Km Totali</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">Distacco</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">Giri</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">Media</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">Passo</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">Over 10k*</th>
+                  <th class="py-2.5 px-3 font-semibold text-right rounded-tr-lg">Dev. Std</th>
+                </tr>
+              </thead>
+              <tbody id="teamStandingsTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1B. Grafico 24 Ore Comparato -->
+      <section class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Andamento 24 Ore Comparato (15:00 → 15:00)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Fascia notturna <strong class="text-slate-700">21:00–06:00</strong> evidenziata sullo sfondo. I valori con (*) indicano la media stimata di un corridore multi-frazione.
+            </p>
+          </div>
+
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80 self-start md:self-auto no-print">
+            <button
+              id="btnCompareCumulative"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm cursor-pointer"
+            >
+              Km Cumulati (Testa a Testa)
+            </button>
+            <button
+              id="btnCompareHourly"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer"
+            >
+              Km per Fascia Oraria
+            </button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-80 sm:h-96">
+          <canvas id="compare24hChart"></canvas>
+        </div>
+      </section>
+
+      <!-- 1C. Blocchi da 6 Ore Raggruppati -->
+      <section class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+        <div class="mb-4">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">Rendimento per Blocchi di 6 Ore</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Confronto tra Pomeriggio/Sera (15–21), Notte (21–03), Alba (03–09) e Mattina/Finale (09–15).
+          </p>
+        </div>
+        <div class="relative w-full h-72 sm:h-80">
+          <canvas id="compare6hBlocksChart"></canvas>
+        </div>
+      </section>
+
+      <!-- 1D. Heatmap 5 Squadre x 24 Ore -->
+      <section class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Heatmap Oraria — 6 Squadre × 24 Ore</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Passa il mouse su una cella per i dettagli, oppure <strong>clicca una cella</strong> per aprire la scheda individuale del corridore.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] font-medium text-slate-600 shrink-0">
+            <span>4 km</span>
+            <div class="w-28 h-3 rounded-full border border-slate-200" style="background: linear-gradient(90deg, #fecaca 0%, #fef08a 35%, #86efac 68%, #1d4ed8 100%);"></div>
+            <span>15 km</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scroll pb-2">
+          <table id="heatmapTable" class="w-full border-separate border-spacing-1 text-center select-none min-w-[1040px]"></table>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         TAB 2: CLASSIFICA GENERALE CORRIDORI
+    ========================================================== -->
+    <div id="tab-classifica" class="tab-panel hidden space-y-6">
+      <section class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-5">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Classifica Generale Corridori</h2>
+            <p id="generalRankingSubtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Confronto equo sulle frazioni singole da 1 ora (escluse le multi-frazioni). Clicca su un nome per aprire la scheda individuale.
+            </p>
+          </div>
+
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80 self-start lg:self-auto no-print">
+            <button
+              id="btnRankSingle"
+              type="button"
+              class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm cursor-pointer"
+            >
+              Frazione Singola (1h)
+            </button>
+            <button
+              id="btnRankAbsolute"
+              type="button"
+              class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer"
+            >
+              Totale Assoluto (tutti)
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters: Team + Search + Quick Chips -->
+        <div class="space-y-3 mb-6 no-print">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="sm:w-64">
+              <label for="filterTeamSelect" class="sr-only">Filtra per squadra</label>
+              <select
+                id="filterTeamSelect"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+              >
+                <option value="all">Tutte le 6 squadre</option>
+                <option value="467">Anestethon 1% (Sq. 467)</option>
+                <option value="468">Anestethon 2% (Sq. 468)</option>
+                <option value="469">Anestethon 8.4% (Sq. 469)</option>
+                <option value="465">Anestethon 0.75% (Sq. 465)</option>
+                <option value="466">Anestethon 0.9% (Sq. 466)</option>
+                <option value="464">Anestethon 0.375% (Sq. 464)</option>
+              </select>
+            </div>
+            <div class="flex-1 relative">
+              <label for="searchRunnerInput" class="sr-only">Cerca corridore</label>
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+              <input
+                id="searchRunnerInput"
+                type="text"
+                placeholder="Filtra per nome, cognome o fascia oraria (es. 03-04)..."
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-9 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+              />
+              <button
+                id="clearSearchRunnerBtn"
+                type="button"
+                class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                aria-label="Pulisci filtro"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Filtri rapidi:</span>
+            <button type="button" data-quick-filter="all" class="quick-filter-chip px-3 py-1 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-slate-900 text-white border-slate-900">Tutti</button>
+            <button type="button" data-quick-filter="over10" class="quick-filter-chip px-3 py-1 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-white text-slate-600 border-slate-200 hover:border-slate-300">Over 10 km</button>
+            <button type="button" data-quick-filter="night" class="quick-filter-chip px-3 py-1 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-white text-slate-600 border-slate-200 hover:border-slate-300">Fascia Notturna (21–06)</button>
+            <button type="button" data-quick-filter="multi" class="quick-filter-chip px-3 py-1 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-white text-slate-600 border-slate-200 hover:border-slate-300">Multi-frazione (2–3h)</button>
+          </div>
+        </div>
+
+        <!-- Hint if search matches multi-frazione runners while in Single mode -->
+        <div id="multiMatchHint" class="hidden mb-5 rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs sm:text-sm text-amber-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"></div>
+
+        <!-- Top 15 Horizontal Chart -->
+        <div class="mb-7">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Top 15 (secondo i filtri attivi)</h3>
+            <span id="rankingMatchCount" class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full"></span>
+          </div>
+          <div class="relative w-full h-[460px]">
+            <canvas id="top15Chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Complete Sortable Table -->
+        <div class="overflow-x-auto custom-scroll border border-slate-200/80 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-3 font-semibold">#</th>
+                <th class="py-3 px-3 font-semibold cursor-pointer hover:text-slate-900 select-none" data-sort="name">Corridore ↕</th>
+                <th class="py-3 px-3 font-semibold cursor-pointer hover:text-slate-900 select-none" data-sort="teamId">Squadra ↕</th>
+                <th class="py-3 px-3 font-semibold">Frazioni (Orari)</th>
+                <th class="py-3 px-3 font-semibold text-right cursor-pointer hover:text-slate-900 select-none" data-sort="giri">Giri ↕</th>
+                <th class="py-3 px-3 font-semibold text-right cursor-pointer hover:text-slate-900 select-none" data-sort="km">Km Totali ↕</th>
+                <th class="py-3 px-3 font-semibold text-right cursor-pointer hover:text-slate-900 select-none" data-sort="paceSec">Passo Medio ↕</th>
+              </tr>
+            </thead>
+            <tbody id="generalRankingTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         TAB 3: DETTAGLIO SQUADRA
+    ========================================================== -->
+    <div id="tab-dettaglio" class="tab-panel hidden space-y-6">
+      <!-- Quick Team Selector + Share -->
+      <section class="no-print bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex flex-wrap gap-2" id="teamSelectorPills">
+          <button type="button" data-team-select="467" class="team-pill-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 border"></button>
+          <button type="button" data-team-select="468" class="team-pill-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 border"></button>
+          <button type="button" data-team-select="469" class="team-pill-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 border"></button>
+          <button type="button" data-team-select="465" class="team-pill-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 border"></button>
+          <button type="button" data-team-select="466" class="team-pill-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 border"></button>
+          <button type="button" data-team-select="464" class="team-pill-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 border"></button>
+        </div>
+        <button
+          id="copyTeamLinkBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer shrink-0 self-start md:self-auto"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
+          Copia link squadra
+        </button>
+      </section>
+
+      <!-- Team Dedicated KPIs -->
+      <section id="teamDetailKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></section>
+
+      <!-- Team 24h Chart + Laps Doughnut -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="print-card lg:col-span-8 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h2 id="teamDetail24hTitle" class="text-lg font-bold text-slate-900">Andamento 24 Ore</h2>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Barre tratteggiate = media stimata multi-frazione (*). Clicca una barra per aprire la scheda del corridore.
+              </p>
+            </div>
+          </div>
+          <div class="relative w-full h-72 sm:h-80">
+            <canvas id="teamDetail24hChart"></canvas>
+          </div>
+        </div>
+
+        <div class="print-card lg:col-span-4 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Distribuzione Giri</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Corridori per numero di giri completati.</p>
+          </div>
+          <div class="relative w-full h-56 my-4 flex items-center justify-center">
+            <canvas id="teamDetailDoughnut"></canvas>
+            <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+              <span id="teamDetailTotalLaps" class="text-2xl font-extrabold text-slate-900 font-mono-num leading-none">85</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mt-1">Giri</span>
+            </div>
+          </div>
+          <div id="teamDetailNote" class="text-xs text-slate-500 bg-slate-50 rounded-xl p-3 border border-slate-200/60"></div>
+        </div>
+      </section>
+
+      <!-- Team 6h Blocks Summary -->
+      <section id="teamDetailBlocksCard" class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm"></section>
+
+      <!-- Team Internal Ranking Table -->
+      <section class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+        <div class="mb-4">
+          <h2 id="teamDetailTableTitle" class="text-lg font-bold text-slate-900">Classifica Interna</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Elenco completo dei frazionisti con fasce orarie reali (15:00 → 15:00). Clicca su un corridore per aprire la sua scheda.</p>
+        </div>
+        <div class="overflow-x-auto custom-scroll border border-slate-200/80 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <th class="py-2.5 px-3 font-semibold">Pos</th>
+                <th class="py-2.5 px-3 font-semibold">Corridore</th>
+                <th class="py-2.5 px-3 font-semibold">Frazioni &amp; Orari</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Giri</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Km Totali</th>
+                <th class="py-2.5 px-3 font-semibold text-right">Passo Medio</th>
+                <th class="py-2.5 px-3 font-semibold text-right">% Squadra</th>
+              </tr>
+            </thead>
+            <tbody id="teamDetailTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         TAB 4: SCHEDA CORRIDORE (SINGOLO INDIVIDUO)
+    ========================================================== -->
+    <div id="tab-corridore" class="tab-panel hidden space-y-6">
+      <!-- Runner Selector Bar -->
+      <section class="no-print bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1">
+          <label for="runnerSelectDropdown" class="text-xs font-bold uppercase tracking-wider text-slate-500 shrink-0">Seleziona Corridore:</label>
+          <select
+            id="runnerSelectDropdown"
+            class="flex-1 max-w-md rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+          ></select>
+        </div>
+        <button
+          id="copyRunnerLinkBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer shrink-0 self-start sm:self-auto"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
+          Copia link scheda
+        </button>
+      </section>
+
+      <!-- Hero Profile Card -->
+      <section id="runnerHeroCard" class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm"></section>
+
+      <!-- Individual KPIs -->
+      <section id="runnerKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></section>
+
+      <!-- Benchmark Chart + Time Slot Breakdown -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="print-card lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Confronto con le Medie</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Velocità media oraria (km/h) rispetto a squadra, gruppo e top di fascia.</p>
+          </div>
+          <div class="relative w-full h-64 mt-4">
+            <canvas id="runnerBenchmarkChart"></canvas>
+          </div>
+        </div>
+
+        <div id="runnerSlotComparison" class="print-card lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-5"></div>
+      </section>
+
+      <!-- Neighboring Runners in Team -->
+      <section id="runnerNeighborsSection" class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm"></section>
+    </div>
+
+  </main>
+
+  <!-- Floating Heatmap Tooltip -->
+  <div id="heatmapTooltip" class="fixed z-50 hidden bg-[#0f172a] text-white text-xs rounded-xl px-3.5 py-2.5 shadow-xl border border-slate-700 max-w-xs"></div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden opacity-0 translate-y-2 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-slate-700"></div>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500">
+      <p><strong class="text-slate-700">Fonte:</strong> ENDU, risultati ufficiosi XXVIII Staffetta Telethon 24x1 Ora, Udine, 05–06/12/2026.</p>
+      <p class="text-slate-400">Gruppo Anestethon (Squadre 464, 465, 466, 467, 468, 469) · Partenza sabato 5 dicembre ore 15:00.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT: DATA, LOGIC & CHARTS
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================
+      // 1. TIME SLOTS & BLOCKS MAPPING (Start 15:00)
+      // =========================================================
+      const TIME_SLOTS = {
+        1: "15-16",  2: "16-17",  3: "17-18",  4: "18-19",  5: "19-20",  6: "20-21",
+        7: "21-22",  8: "22-23",  9: "23-00", 10: "00-01", 11: "01-02", 12: "02-03",
+        13: "03-04", 14: "04-05", 15: "05-06", 16: "06-07", 17: "07-08", 18: "08-09",
+        19: "09-10", 20: "10-11", 21: "11-12", 22: "12-13", 23: "13-14", 24: "14-15"
+      };
+
+      const NIGHT_FRAZIONI = new Set([7, 8, 9, 10, 11, 12, 13, 14, 15]); // 21:00 - 06:00
+
+      const BLOCKS_6H = [
+        { label: "15-21 (Pom/Sera)", short: "15-21", frazioni: [1, 2, 3, 4, 5, 6] },
+        { label: "21-03 (Notte)",    short: "21-03", frazioni: [7, 8, 9, 10, 11, 12] },
+        { label: "03-09 (Alba)",     short: "03-09", frazioni: [13, 14, 15, 16, 17, 18] },
+        { label: "09-15 (Matt/Fin)", short: "09-15", frazioni: [19, 20, 21, 22, 23, 24] }
+      ];
+
+      // =========================================================
+      // 2. DATASET FOR ALL 5 TEAMS (Simonetti Luca merged!)
+      // =========================================================
+      const RAW_TEAMS = [
+        {
+          id: "467",
+          name: "Anestethon 1%",
+          shortName: "1% (467)",
+          color: "#2563eb",
+          giri: 85,
+          km: 229.373,
+          runners: [
+            { name: "Simonetti Luca", frazioni: [2, 13], giri: 8, km: 19.600, slotKm: { 2: 9.672, 13: 9.928 }, slotGiri: { 2: 4, 13: 4 } },
+            { name: "Pinosa Riccardo", frazioni: [17], giri: 6, km: 14.753 },
+            { name: "Gagno Giulia", frazioni: [23], giri: 5, km: 13.291 },
+            { name: "Chiriaco' Paolo", frazioni: [1], giri: 5, km: 12.924 },
+            { name: "Sbrissa Marco", frazioni: [10], giri: 5, km: 12.554 },
+            { name: "Zanini Dalila", frazioni: [18], giri: 4, km: 11.700 },
+            { name: "Poles Alessandro", frazioni: [21], giri: 4, km: 11.500 },
+            { name: "Fontanini Roberta", frazioni: [19], giri: 4, km: 11.005 },
+            { name: "Fattori Emiliano", frazioni: [22], giri: 4, km: 10.797 },
+            { name: "Melchioretto Giulia", frazioni: [20, 24], giri: 3, km: 10.778 },
+            { name: "Qualizza Caterina", frazioni: [5], giri: 4, km: 10.324 },
+            { name: "Pertoldi Alessia", frazioni: [9], giri: 4, km: 10.041 },
+            { name: "Brussa Alessandro", frazioni: [15], giri: 4, km: 9.899 },
+            { name: "Tonazzi Stefania", frazioni: [16], giri: 4, km: 9.360 },
+            { name: "Cristin Andrea", frazioni: [14], giri: 3, km: 9.010 },
+            { name: "Sartori Marco", frazioni: [8], giri: 3, km: 8.634 },
+            { name: "Borghetti Matteo", frazioni: [3], giri: 3, km: 8.602 },
+            { name: "Lovino Susanna", frazioni: [12], giri: 3, km: 8.512 },
+            { name: "Nazzi Chiara", frazioni: [7], giri: 3, km: 8.064 },
+            { name: "Zorattin Alida", frazioni: [6], giri: 2, km: 7.020 },
+            { name: "Dell'Aquila Anna", frazioni: [4], giri: 2, km: 5.702 },
+            { name: "Lugano Manuela", frazioni: [11], giri: 2, km: 5.303 }
+          ]
+        },
+        {
+          id: "468",
+          name: "Anestethon 2%",
+          shortName: "2% (468)",
+          color: "#10b981",
+          giri: 82,
+          km: 220.262,
+          runners: [
+            { name: "Menegale Giulia", frazioni: [12, 19], giri: 9, km: 23.334 },
+            { name: "Chittaro Martina", frazioni: [17, 18], giri: 6, km: 16.568 },
+            { name: "Chersini Gabriele", frazioni: [24], giri: 6, km: 14.646 },
+            { name: "Bortolot Marco", frazioni: [23], giri: 5, km: 13.291 },
+            { name: "Ronco Benedetta", frazioni: [5], giri: 5, km: 12.110 },
+            { name: "Spanu Riccardo", frazioni: [16], giri: 5, km: 11.700 },
+            { name: "Sandri Michela", frazioni: [3], giri: 4, km: 11.342 },
+            { name: "Bettoli Martina", frazioni: [6], giri: 4, km: 11.008 },
+            { name: "Petris Emanuele", frazioni: [11], giri: 4, km: 10.908 },
+            { name: "Gremese Gilberto", frazioni: [21], giri: 4, km: 10.842 },
+            { name: "Comuzzi Matteo", frazioni: [8], giri: 4, km: 10.783 },
+            { name: "Mantese Sabina", frazioni: [4], giri: 4, km: 10.223 },
+            { name: "Magli Arianna Lucia", frazioni: [1], giri: 3, km: 9.061 },
+            { name: "Malisano Ivano", frazioni: [15], giri: 3, km: 8.994 },
+            { name: "Maistrello Flavia", frazioni: [7], giri: 3, km: 8.066 },
+            { name: "Montanar Valentina", frazioni: [10], giri: 2, km: 6.284 },
+            { name: "Turchet Samuele", frazioni: [13], giri: 2, km: 6.210 },
+            { name: "Comisso Giancarlo", frazioni: [22], giri: 2, km: 5.318 },
+            { name: "Kriznic Sandra", frazioni: [14], giri: 2, km: 5.286 },
+            { name: "Aldegheri Giovanni", frazioni: [9], giri: 2, km: 5.176 },
+            { name: "Vogrig Erika", frazioni: [2], giri: 2, km: 4.776 },
+            { name: "Zanatta Daniele", frazioni: [20], giri: 1, km: 4.336 }
+          ]
+        },
+        {
+          id: "469",
+          name: "Anestethon 8.4%",
+          shortName: "8.4% (469)",
+          color: "#f59e0b",
+          giri: 76,
+          km: 202.826,
+          runners: [
+            { name: "Pravisani Alice", frazioni: [16, 17, 24], giri: 8, km: 22.092 },
+            { name: "Taucer Denis", frazioni: [1], giri: 5, km: 13.970 },
+            { name: "Simeoni Gabriele", frazioni: [15], giri: 5, km: 13.684 },
+            { name: "Lirussi Kevin", frazioni: [5], giri: 5, km: 13.474 },
+            { name: "Ganss Astrid", frazioni: [13], giri: 5, km: 11.892 },
+            { name: "Raffaelli Beatrice", frazioni: [23], giri: 5, km: 11.769 },
+            { name: "Brandolin Valentina", frazioni: [3], giri: 4, km: 10.814 },
+            { name: "Biondo Federica", frazioni: [22], giri: 4, km: 10.461 },
+            { name: "Martinello Ivan", frazioni: [20], giri: 4, km: 9.937 },
+            { name: "Chiarotto Elisa", frazioni: [7], giri: 3, km: 8.714 },
+            { name: "Rica Ermal", frazioni: [19], giri: 3, km: 8.622 },
+            { name: "Tulissi Irene", frazioni: [4], giri: 3, km: 8.596 },
+            { name: "Basso Francesco", frazioni: [12], giri: 3, km: 7.724 },
+            { name: "Calligaris Jacopo", frazioni: [18], giri: 3, km: 7.517 },
+            { name: "Marchiol Margherita", frazioni: [14], giri: 2, km: 6.799 },
+            { name: "Molinari Chiara", frazioni: [6], giri: 2, km: 5.899 },
+            { name: "Enrione Giulia", frazioni: [10], giri: 2, km: 5.451 },
+            { name: "Tripi Gabriella", frazioni: [11], giri: 2, km: 5.306 },
+            { name: "Ferru' Elisa", frazioni: [9], giri: 2, km: 5.176 },
+            { name: "Proietti Valeria", frazioni: [21], giri: 2, km: 5.137 },
+            { name: "Di Stasio Emanuela", frazioni: [8], giri: 2, km: 5.016 },
+            { name: "Stulin Stefania", frazioni: [2], giri: 2, km: 4.776 }
+          ]
+        },
+        {
+          id: "465",
+          name: "Anestethon 0.75%",
+          shortName: "0.75% (465)",
+          color: "#8b5cf6",
+          giri: 72,
+          km: 197.100,
+          runners: [
+            { name: "Leonardi Giacomo", frazioni: [1, 24], giri: 8, km: 22.560 },
+            { name: "Miorini Iacopo", frazioni: [12], giri: 5, km: 13.312 },
+            { name: "Sbrissa Michele", frazioni: [10], giri: 5, km: 12.607 },
+            { name: "Conzut Davide", frazioni: [18], giri: 5, km: 11.821 },
+            { name: "Barba Vincenzo", frazioni: [5], giri: 4, km: 11.206 },
+            { name: "Boesso Margherita", frazioni: [9], giri: 4, km: 10.041 },
+            { name: "Cencigh Erik", frazioni: [19], giri: 4, km: 10.032 },
+            { name: "Sequalini Riccardo", frazioni: [15], giri: 4, km: 9.431 },
+            { name: "Cecchini Davide", frazioni: [16], giri: 4, km: 9.360 },
+            { name: "Lenardon Giulia", frazioni: [3], giri: 3, km: 9.200 },
+            { name: "Leme Azevedo Isadora", frazioni: [23], giri: 3, km: 7.300 },
+            { name: "Piubello Carlo", frazioni: [2], giri: 2, km: 7.020 },
+            { name: "Della Siega Mara", frazioni: [6], giri: 2, km: 7.020 },
+            { name: "Zoratti Elena", frazioni: [7], giri: 2, km: 7.020 },
+            { name: "Raffaelli Eugenia", frazioni: [14], giri: 2, km: 6.799 },
+            { name: "Bisetto Sabrina", frazioni: [11], giri: 2, km: 6.739 },
+            { name: "Mentil Marta", frazioni: [13], giri: 2, km: 5.760 },
+            { name: "Rossi Paola", frazioni: [4], giri: 2, km: 5.698 },
+            { name: "Rufolo Dolores", frazioni: [21], giri: 2, km: 5.138 },
+            { name: "Zavagno Greta", frazioni: [8], giri: 2, km: 5.014 },
+            { name: "Di Maggio Angelo", frazioni: [22], giri: 2, km: 4.839 },
+            { name: "Morin Marta", frazioni: [17], giri: 2, km: 4.811 },
+            { name: "Schoensberg Marco", frazioni: [20], giri: 1, km: 4.372 }
+          ]
+        },
+        {
+          id: "466",
+          name: "Anestethon 0.9%",
+          shortName: "0.9% (466)",
+          color: "#ef4444",
+          giri: 69,
+          km: 186.549,
+          runners: [
+            { name: "Domini Michele", frazioni: [15, 17, 24], giri: 9, km: 25.413 },
+            { name: "Schneider Samuel", frazioni: [11, 23], giri: 7, km: 19.582 },
+            { name: "Burelli Silvio", frazioni: [18], giri: 5, km: 12.645 },
+            { name: "Gioia Federico", frazioni: [5], giri: 4, km: 10.339 },
+            { name: "Buttazzoni Mattia", frazioni: [1], giri: 4, km: 10.264 },
+            { name: "Colbasso Francesca", frazioni: [3], giri: 4, km: 9.861 },
+            { name: "Guccino Francesca", frazioni: [9], giri: 4, km: 9.733 },
+            { name: "Amendola Ginevra", frazioni: [16], giri: 4, km: 9.360 },
+            { name: "Viola Andrea", frazioni: [7], giri: 3, km: 8.720 },
+            { name: "Ossi Riccardo", frazioni: [8], giri: 3, km: 8.634 },
+            { name: "Di Benedetto Alessandr", frazioni: [12], giri: 3, km: 7.721 },
+            { name: "Tarlao Giada", frazioni: [14], giri: 2, km: 6.799 },
+            { name: "Falzarano Maria Laura", frazioni: [10], giri: 2, km: 6.284 },
+            { name: "Di Maiolo Sebastiano", frazioni: [6], giri: 2, km: 5.899 },
+            { name: "Perotti Elisa", frazioni: [13], giri: 2, km: 5.760 },
+            { name: "Ragalli Giorgio", frazioni: [4], giri: 2, km: 5.702 },
+            { name: "Fantuzzi Francesco", frazioni: [21], giri: 2, km: 5.137 },
+            { name: "Messina Giulia", frazioni: [22], giri: 2, km: 4.796 },
+            { name: "Qualizza Marta", frazioni: [2], giri: 2, km: 4.776 },
+            { name: "Hechich Margherita", frazioni: [19], giri: 2, km: 4.757 },
+            { name: "Furlan Ludovico", frazioni: [20], giri: 1, km: 4.367 }
+          ]
+        },
+        {
+          id: "464",
+          name: "Anestethon 0.375%",
+          shortName: "0.375% (464)",
+          color: "#06b6d4",
+          giri: 69,
+          km: 183.666,
+          runners: [
+            { name: "Grandesso Maria", frazioni: [1, 2, 24], giri: 12, km: 30.682 },
+            { name: "Taverna Nicolo", frazioni: [14, 23], giri: 6, km: 16.310 },
+            { name: "(Nome Non Indicato)", frazioni: [15], giri: 4, km: 9.899 },
+            { name: "Ferrari Samuele", frazioni: [7], giri: 4, km: 9.850 },
+            { name: "Ballotta Silvia", frazioni: [9], giri: 4, km: 9.733 },
+            { name: "Putto Lorenzo", frazioni: [22], giri: 4, km: 9.697 },
+            { name: "Giudice Mattia", frazioni: [5], giri: 4, km: 9.644 },
+            { name: "Buffone Cristiana", frazioni: [16], giri: 4, km: 9.360 },
+            { name: "Marino Valerio", frazioni: [8], giri: 3, km: 8.631 },
+            { name: "Trevisanuto Camilla", frazioni: [12], giri: 3, km: 8.512 },
+            { name: "Manias Fiorella", frazioni: [6], giri: 2, km: 7.020 },
+            { name: "Chessari Flavia", frazioni: [18], giri: 2, km: 6.312 },
+            { name: "Casaluce Simone", frazioni: [13], giri: 2, km: 6.206 },
+            { name: "Galioto Bino", frazioni: [19], giri: 2, km: 5.846 },
+            { name: "Botteon Loris", frazioni: [4], giri: 2, km: 5.698 },
+            { name: "Lorenzini Lorenza", frazioni: [10], giri: 2, km: 5.451 },
+            { name: "Dogareschi Teresa", frazioni: [11], giri: 2, km: 5.305 },
+            { name: "Vazzoler Moira", frazioni: [3], giri: 2, km: 5.206 },
+            { name: "Mazzon Federica", frazioni: [21], giri: 2, km: 5.126 },
+            { name: "Kocina Giorgia", frazioni: [17], giri: 2, km: 4.811 },
+            { name: "Schoensberg Tommaso", frazioni: [20], giri: 1, km: 4.367 }
+          ]
+        }
+      ];
+
+      // =========================================================
+      // 3. STATE & HELPERS
+      // =========================================================
+      const state = {
+        activeTab: 'confronto',
+        compare24hMode: 'cumulative', // 'cumulative' | 'hourly'
+        rankingMode: 'single',        // 'single' | 'absolute'
+        rankingTeamFilter: 'all',
+        rankingQuickFilter: 'all',    // 'all' | 'over10' | 'night' | 'multi'
+        rankingSearch: '',
+        rankingSortKey: 'km',
+        rankingSortDir: 'desc',
+        selectedTeamId: '467',
+        selectedRunnerName: 'Pinosa Riccardo'
+      };
+
+      const charts = {
+        standings: null,
+        compare24h: null,
+        compare6h: null,
+        top15: null,
+        team24h: null,
+        teamDoughnut: null,
+        runnerBenchmark: null
+      };
+
+      function fmtIt(num, decimals = 3) {
+        return num.toLocaleString('it-IT', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function calcPaceSec(km, hours = 1) {
+        if (!km || km <= 0) return 0;
+        return Math.round((hours * 3600) / km);
+      }
+
+      function formatPace(km, hours = 1) {
+        const sec = calcPaceSec(km, hours);
+        if (!sec) return '—';
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${m}'${String(s).padStart(2, '0')}"/km`;
+      }
+
+      function formatFrazioniWithTimes(frazioni) {
+        return frazioni.map(f => `F${f} (${TIME_SLOTS[f]})`).join(' · ');
+      }
+
+      function stdDev(arr) {
+        const mean = arr.reduce((a, b) => a + b, 0) / arr.length;
+        const variance = arr.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / arr.length;
+        return Math.sqrt(variance);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function createHatchedPattern(hexColor) {
+        const c = document.createElement('canvas');
+        c.width = 10;
+        c.height = 10;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = hexColor + 'cc';
+        ctx.fillRect(0, 0, 10, 10);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-2, 10);
+        ctx.lineTo(10, -2);
+        ctx.moveTo(0, 12);
+        ctx.lineTo(12, 0);
+        ctx.stroke();
+        return ctx.createPattern(c, 'repeat');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toastNotification');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          el.classList.remove('opacity-0', 'translate-y-2');
+          el.classList.add('opacity-100', 'translate-y-0');
+        });
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          el.classList.remove('opacity-100', 'translate-y-0');
+          el.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => el.classList.add('hidden'), 200);
+        }, 2400);
+      }
+
+      function copyLinkToClipboard(hash) {
+        const url = `${window.location.origin}${window.location.pathname}${hash}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Link copiato negli appunti!'));
+        } else {
+          const inp = document.createElement('input');
+          inp.value = url;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand('copy');
+          document.body.removeChild(inp);
+          showToast('Link copiato negli appunti!');
+        }
+      }
+
+      // Build processed teams & runners once (since dataset is immutable & Simonetti is merged)
+      const PROCESSED_TEAMS = RAW_TEAMS.map((team, teamRankIdx) => {
+        const runners = team.runners
+          .map(r => ({
+            ...r,
+            frazioni: [...r.frazioni].sort((a, b) => a - b),
+            teamId: team.id,
+            teamName: team.name,
+            teamShort: team.shortName,
+            teamColor: team.color,
+            avgKmH: r.km / r.frazioni.length,
+            paceSec: calcPaceSec(r.km, r.frazioni.length)
+          }))
+          .sort((a, b) => b.km - a.km);
+
+        // Assign team rank
+        runners.forEach((r, idx) => {
+          r.teamRank = idx + 1;
+          r.teamCount = runners.length;
+        });
+
+        // Build 24 hourly slots
+        const hourly = [];
+        for (let f = 1; f <= 24; f++) {
+          const rawRunner = runners.find(r => r.frazioni.includes(f));
+          const hasExactSlot = rawRunner.slotKm && rawRunner.slotKm[f] !== undefined;
+          const count = rawRunner.frazioni.length;
+          const slotKm = hasExactSlot
+            ? rawRunner.slotKm[f]
+            : Number((rawRunner.km / count).toFixed(3));
+
+          hourly.push({
+            frazione: f,
+            timeSlot: TIME_SLOTS[f],
+            name: rawRunner.name,
+            km: slotKm,
+            totalRunnerKm: rawRunner.km,
+            totalRunnerGiri: rawRunner.giri,
+            frazioniCount: count,
+            isEstimatedMulti: count > 1 && !hasExactSlot,
+            hasExactSlot
+          });
+        }
+
+        let cum = 0;
+        const cumulative = hourly.map(h => {
+          cum += h.km;
+          return Number(cum.toFixed(3));
+        });
+
+        const blocks = BLOCKS_6H.map(b => {
+          const sum = b.frazioni.reduce((acc, f) => acc + hourly[f - 1].km, 0);
+          return Number(sum.toFixed(3));
+        });
+
+        const over10Single = runners.filter(r => r.frazioni.length === 1 && r.km >= 10).length;
+        const hourlyStd = stdDev(hourly.map(h => h.km));
+
+        return {
+          ...team,
+          rank: teamRankIdx + 1,
+          runners,
+          hourly,
+          cumulative,
+          blocks,
+          over10Single,
+          hourlyStd,
+          avgKmH: team.km / 24
+        };
+      });
+
+      const ALL_RUNNERS = PROCESSED_TEAMS.flatMap(t => t.runners);
+      const GROUP_AVG_KMH = 1219.776 / (6 * 24); // 8.47067 km/h
+
+      // Compute overall ranks (absolute & single)
+      const absSorted = [...ALL_RUNNERS].sort((a, b) => b.km - a.km);
+      absSorted.forEach((r, i) => {
+        r.absRank = i + 1;
+        r.absTotal = absSorted.length;
+      });
+      const singleSorted = ALL_RUNNERS.filter(r => r.frazioni.length === 1).sort((a, b) => b.km - a.km);
+      singleSorted.forEach((r, i) => {
+        r.singleRank = i + 1;
+        r.singleTotal = singleSorted.length;
+      });
+
+      function getTeams() {
+        return PROCESSED_TEAMS;
+      }
+
+      // =========================================================
+      // 4. NAVIGATION & URL HASH SYNC
+      // =========================================================
+      function switchTab(tab, pushHash = true) {
+        state.activeTab = tab;
+        document.querySelectorAll('.main-tab-btn').forEach(b => {
+          const isActive = b.dataset.tab === tab;
+          b.classList.toggle('bg-[#0f172a]', isActive);
+          b.classList.toggle('text-white', isActive);
+          b.classList.toggle('shadow-sm', isActive);
+          b.classList.toggle('text-slate-600', !isActive);
+          b.classList.toggle('hover:text-slate-900', !isActive);
+          b.classList.toggle('hover:bg-slate-50', !isActive);
+          b.setAttribute('aria-selected', String(isActive));
+        });
+
+        if (pushHash) {
+          if (tab === 'dettaglio') {
+            history.replaceState(null, '', `#team=${state.selectedTeamId}`);
+          } else if (tab === 'corridore') {
+            history.replaceState(null, '', `#runner=${encodeURIComponent(state.selectedRunnerName)}`);
+          } else {
+            history.replaceState(null, '', `#${tab}`);
+          }
+        }
+        renderActiveTab();
+      }
+
+      function openRunnerProfile(name) {
+        const found = ALL_RUNNERS.find(r => r.name === name);
+        if (!found) return;
+        state.selectedRunnerName = found.name;
+        switchTab('corridore', true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openTeamDetail(teamId) {
+        const found = PROCESSED_TEAMS.find(t => t.id === teamId);
+        if (!found) return;
+        state.selectedTeamId = found.id;
+        switchTab('dettaglio', true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function parseInitialHash() {
+        const hash = window.location.hash.replace(/^#/, '');
+        if (!hash) return;
+        if (hash === 'confronto' || hash === 'classifica') {
+          state.activeTab = hash;
+        } else if (hash.startsWith('team=')) {
+          const id = hash.slice(5);
+          if (PROCESSED_TEAMS.some(t => t.id === id)) {
+            state.selectedTeamId = id;
+            state.activeTab = 'dettaglio';
+          }
+        } else if (hash.startsWith('runner=')) {
+          const name = decodeURIComponent(hash.slice(7));
+          if (ALL_RUNNERS.some(r => r.name === name)) {
+            state.selectedRunnerName = name;
+            state.activeTab = 'corridore';
+          }
+        }
+      }
+
+      // =========================================================
+      // 5. GLOBAL QUICK SEARCH (HEADER)
+      // =========================================================
+      function setupGlobalSearch() {
+        const input = document.getElementById('globalSearchInput');
+        const dropdown = document.getElementById('globalSearchDropdown');
+        const clearBtn = document.getElementById('globalSearchClear');
+        const wrapper = document.getElementById('globalSearchWrapper');
+        let activeIdx = -1;
+
+        function renderDropdown(query) {
+          const q = query.trim().toLowerCase();
+          clearBtn.classList.toggle('hidden', q.length === 0);
+
+          if (!q) {
+            dropdown.classList.add('hidden');
+            dropdown.innerHTML = '';
+            activeIdx = -1;
+            return;
+          }
+
+          const matchedTeams = PROCESSED_TEAMS.filter(t =>
+            t.name.toLowerCase().includes(q) || t.id.includes(q)
+          );
+          const matchedRunners = ALL_RUNNERS.filter(r =>
+            r.name.toLowerCase().includes(q) ||
+            r.teamId.includes(q) ||
+            r.frazioni.some(f => TIME_SLOTS[f].includes(q))
+          ).slice(0, 10);
+
+          if (matchedTeams.length === 0 && matchedRunners.length === 0) {
+            dropdown.innerHTML = `<div class="px-4 py-4 text-xs text-slate-500 text-center">Nessun risultato per "${escapeHtml(query)}".</div>`;
+            dropdown.classList.remove('hidden');
+            return;
+          }
+
+          let html = '';
+          if (matchedTeams.length > 0) {
+            html += `<div class="px-3 py-1.5 bg-slate-50 border-b border-slate-100 text-[10px] font-bold uppercase tracking-wider text-slate-400">Squadre</div>`;
+            matchedTeams.forEach(t => {
+              html += `
+                <button type="button" data-search-team="${t.id}" class="search-result-item w-full text-left px-3.5 py-2.5 hover:bg-slate-50 flex items-center justify-between gap-3 border-b border-slate-100/70 cursor-pointer">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${t.color}"></span>
+                    <div>
+                      <p class="text-sm font-bold text-slate-900">${t.name}</p>
+                      <p class="text-[11px] text-slate-500">Squadra ${t.id} · #${t.rank} su 6</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-mono-num font-bold text-slate-700">${fmtIt(t.km, 3)} km</span>
+                </button>
+              `;
+            });
+          }
+
+          if (matchedRunners.length > 0) {
+            html += `<div class="px-3 py-1.5 bg-slate-50 border-b border-slate-100 text-[10px] font-bold uppercase tracking-wider text-slate-400">Corridori</div>`;
+            matchedRunners.forEach(r => {
+              const frazText = formatFrazioniWithTimes(r.frazioni);
+              html += `
+                <button type="button" data-search-runner="${escapeHtml(r.name)}" class="search-result-item w-full text-left px-3.5 py-2.5 hover:bg-slate-50 flex items-center justify-between gap-3 border-b border-slate-100/70 cursor-pointer">
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(r.name)}</p>
+                    <p class="text-[11px] text-slate-500 truncate flex items-center gap-1.5">
+                      <span class="inline-block w-2 h-2 rounded-full shrink-0" style="background:${r.teamColor}"></span>
+                      Sq. ${r.teamId} · ${frazText}
+                    </p>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <p class="text-xs font-mono-num font-bold text-slate-800">${fmtIt(r.km, 3)} km</p>
+                    <p class="text-[10px] text-slate-400 font-mono-num">${formatPace(r.km, r.frazioni.length)}</p>
+                  </div>
+                </button>
+              `;
+            });
+          }
+
+          dropdown.innerHTML = html;
+          dropdown.classList.remove('hidden');
+          activeIdx = -1;
+
+          dropdown.querySelectorAll('[data-search-team]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              dropdown.classList.add('hidden');
+              input.value = '';
+              clearBtn.classList.add('hidden');
+              openTeamDetail(btn.dataset.searchTeam);
+            });
+          });
+          dropdown.querySelectorAll('[data-search-runner]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              dropdown.classList.add('hidden');
+              input.value = '';
+              clearBtn.classList.add('hidden');
+              openRunnerProfile(btn.dataset.searchRunner);
+            });
+          });
+        }
+
+        input.addEventListener('input', e => renderDropdown(e.target.value));
+        input.addEventListener('focus', () => {
+          if (input.value.trim()) renderDropdown(input.value);
+        });
+        clearBtn.addEventListener('click', () => {
+          input.value = '';
+          renderDropdown('');
+          input.focus();
+        });
+
+        input.addEventListener('keydown', e => {
+          const items = dropdown.querySelectorAll('.search-result-item');
+          if (!items.length) return;
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            activeIdx = (activeIdx + 1) % items.length;
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            activeIdx = (activeIdx - 1 + items.length) % items.length;
+          } else if (e.key === 'Enter' && activeIdx >= 0) {
+            e.preventDefault();
+            items[activeIdx].click();
+            return;
+          } else if (e.key === 'Escape') {
+            dropdown.classList.add('hidden');
+            return;
+          }
+          items.forEach((el, idx) => {
+            el.classList.toggle('bg-blue-50', idx === activeIdx);
+          });
+        });
+
+        document.addEventListener('click', e => {
+          if (!wrapper.contains(e.target)) {
+            dropdown.classList.add('hidden');
+          }
+        });
+      }
+
+      // =========================================================
+      // 6. TAB 1: CONFRONTO SQUADRE
+      // =========================================================
+      function renderTabConfronto() {
+        const teams = getTeams();
+
+        if (charts.standings) charts.standings.destroy();
+        const ctxStandings = document.getElementById('teamStandingsChart').getContext('2d');
+
+        const barValuePlugin = {
+          id: 'barValuePlugin',
+          afterDatasetsDraw(chart) {
+            const { ctx } = chart;
+            const meta = chart.getDatasetMeta(0);
+            ctx.save();
+            ctx.font = '600 11px "JetBrains Mono", monospace';
+            ctx.fillStyle = '#1e293b';
+            ctx.textBaseline = 'middle';
+            meta.data.forEach((bar, i) => {
+              const val = chart.data.datasets[0].data[i];
+              ctx.fillText(fmtIt(val, 3) + ' km', bar.x + 8, bar.y);
+            });
+            ctx.restore();
+          }
+        };
+
+        charts.standings = new Chart(ctxStandings, {
+          type: 'bar',
+          data: {
+            labels: teams.map(t => t.shortName),
+            datasets: [{
+              label: 'Km Totali',
+              data: teams.map(t => t.km),
+              backgroundColor: teams.map(t => t.color + 'e6'),
+              borderColor: teams.map(t => t.color),
+              borderWidth: 1.5,
+              borderRadius: 6,
+              barPercentage: 0.65
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: (_, elements) => {
+              if (elements.length > 0) {
+                openTeamDetail(teams[elements[0].index].id);
+              }
+            },
+            layout: { padding: { right: 86 } },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: item => {
+                    const t = teams[item.dataIndex];
+                    return ` ${fmtIt(t.km, 3)} km (${t.giri} giri · ${formatPace(t.km, 24)})`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                min: 150,
+                max: 245,
+                grid: { color: '#f1f5f9' },
+                ticks: { font: { size: 11 } }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { font: { size: 12, weight: '600' }, color: '#0f172a' }
+              }
+            }
+          },
+          plugins: [barValuePlugin]
+        });
+
+        // Summary table
+        const leaderKm = teams[0].km;
+        const tbody = document.getElementById('teamStandingsTableBody');
+        tbody.innerHTML = teams.map((t, idx) => {
+          const gap = idx === 0 ? '—' : `-${fmtIt(leaderKm - t.km, 3)} km`;
+          const posBadge = idx === 0
+            ? '<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold text-xs">1</span>'
+            : `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-600 font-semibold text-xs">${idx + 1}</span>`;
+          return `
+            <tr data-open-team="${t.id}" class="hover:bg-blue-50/50 transition-colors cursor-pointer">
+              <td class="py-2.5 px-3">${posBadge}</td>
+              <td class="py-2.5 px-3 font-semibold text-slate-900 whitespace-nowrap">
+                <span class="inline-block w-2.5 h-2.5 rounded-full mr-2" style="background:${t.color}"></span>
+                ${t.name} <span class="text-xs font-normal text-slate-400">(${t.id})</span>
+              </td>
+              <td class="py-2.5 px-3 text-right font-mono-num font-bold text-slate-900">${fmtIt(t.km, 3)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-xs ${idx === 0 ? 'text-emerald-600 font-semibold' : 'text-slate-500'}">${gap}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-700">${t.giri}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-700">${fmtIt(t.avgKmH, 2)} km/h</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-700">${formatPace(t.km, 24)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-700">${t.over10Single}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-500">±${fmtIt(t.hourlyStd, 2)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-open-team]').forEach(row => {
+          row.addEventListener('click', () => openTeamDetail(row.dataset.openTeam));
+        });
+
+        renderCompare24hChart(teams);
+        renderCompare6hBlocksChart(teams);
+        renderHeatmap(teams);
+      }
+
+      function renderCompare24hChart(teams) {
+        if (charts.compare24h) charts.compare24h.destroy();
+        const ctx = document.getElementById('compare24hChart').getContext('2d');
+        const labels = Array.from({ length: 24 }, (_, i) => TIME_SLOTS[i + 1]);
+        const isCum = state.compare24hMode === 'cumulative';
+
+        const nightBandPlugin = {
+          id: 'nightBandPlugin',
+          beforeDraw(chart) {
+            const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+            const xStart = x.getPixelForValue(6) - (x.getPixelForValue(7) - x.getPixelForValue(6)) / 2;
+            const xEnd = x.getPixelForValue(14) + (x.getPixelForValue(15) - x.getPixelForValue(14)) / 2;
+            ctx.save();
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.05)';
+            ctx.fillRect(xStart, top, xEnd - xStart, bottom - top);
+            ctx.fillStyle = '#64748b';
+            ctx.font = '600 10px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('FASCIA NOTTURNA (21:00–06:00)', (xStart + xEnd) / 2, top + 14);
+            ctx.restore();
+          }
+        };
+
+        const datasets = teams.map(t => ({
+          label: `${t.name} (${t.id})`,
+          data: isCum ? t.cumulative : t.hourly.map(h => h.km),
+          borderColor: t.color,
+          backgroundColor: t.color,
+          borderWidth: 2.5,
+          pointRadius: isCum ? 2 : 3,
+          pointHoverRadius: 5,
+          tension: 0.25,
+          fill: false
+        }));
+
+        charts.compare24h = new Chart(ctx, {
+          type: 'line',
+          data: { labels, datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { usePointStyle: true, boxWidth: 8, font: { size: 12, weight: '600' } }
+              },
+              tooltip: {
+                callbacks: {
+                  title: items => {
+                    const idx = items[0].dataIndex;
+                    return `Frazione ${idx + 1} · Orario ${TIME_SLOTS[idx + 1]}`;
+                  },
+                  label: item => {
+                    const team = teams[item.datasetIndex];
+                    const h = team.hourly[item.dataIndex];
+                    const star = h.isEstimatedMulti ? '*' : '';
+                    if (isCum) {
+                      return ` ${team.shortName}: ${fmtIt(item.parsed.y, 3)} km cum. (${h.name}: ${fmtIt(h.km, 3)}${star} km)`;
+                    }
+                    const note = h.isEstimatedMulti ? ` [media su ${h.frazioniCount} fraz.]` : '';
+                    return ` ${team.shortName}: ${fmtIt(h.km, 3)}${star} km — ${h.name}${note}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { color: '#f1f5f9' },
+                ticks: { font: { size: 11 }, maxRotation: 45, minRotation: 0 }
+              },
+              y: {
+                grid: { color: '#f1f5f9' },
+                title: {
+                  display: true,
+                  text: isCum ? 'Distanza Cumulata (km)' : 'Distanza Oraria (km)',
+                  font: { size: 11, weight: '600' },
+                  color: '#64748b'
+                }
+              }
+            }
+          },
+          plugins: [nightBandPlugin]
+        });
+      }
+
+      function renderCompare6hBlocksChart(teams) {
+        if (charts.compare6h) charts.compare6h.destroy();
+        const ctx = document.getElementById('compare6hBlocksChart').getContext('2d');
+
+        charts.compare6h = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: BLOCKS_6H.map(b => b.label),
+            datasets: teams.map(t => ({
+              label: t.shortName,
+              data: t.blocks,
+              backgroundColor: t.color + 'dd',
+              borderColor: t.color,
+              borderWidth: 1,
+              borderRadius: 5
+            }))
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { usePointStyle: true, boxWidth: 8, font: { size: 12, weight: '600' } }
+              },
+              tooltip: {
+                callbacks: {
+                  label: item => ` ${item.dataset.label}: ${fmtIt(item.parsed.y, 3)} km (${formatPace(item.parsed.y, 6)})`
+                }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { size: 12, weight: '600' } } },
+              y: {
+                min: 30,
+                grid: { color: '#f1f5f9' },
+                title: { display: true, text: 'Km nel blocco (6 ore)', font: { size: 11, weight: '600' }, color: '#64748b' }
+              }
+            }
+          }
+        });
+      }
+
+      function getHeatColor(km) {
+        const min = 4.3, max = 14.8;
+        const t = Math.max(0, Math.min(1, (km - min) / (max - min)));
+        let r, g, b;
+        if (t < 0.35) {
+          const k = t / 0.35;
+          r = Math.round(254 + k * (254 - 254));
+          g = Math.round(202 + k * (240 - 202));
+          b = Math.round(202 + k * (138 - 202));
+        } else if (t < 0.68) {
+          const k = (t - 0.35) / 0.33;
+          r = Math.round(254 + k * (134 - 254));
+          g = Math.round(240 + k * (239 - 240));
+          b = Math.round(138 + k * (172 - 138));
+        } else {
+          const k = (t - 0.68) / 0.32;
+          r = Math.round(134 + k * (29 - 134));
+          g = Math.round(239 + k * (78 - 239));
+          b = Math.round(172 + k * (216 - 172));
+        }
+        const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        return {
+          bg: `rgb(${r}, ${g}, ${b})`,
+          text: luminance < 0.58 ? '#ffffff' : '#0f172a'
+        };
+      }
+
+      function renderHeatmap(teams) {
+        const table = document.getElementById('heatmapTable');
+        const tooltip = document.getElementById('heatmapTooltip');
+
+        let thead = '<thead><tr>';
+        thead += '<th class="text-left text-[11px] uppercase tracking-wider text-slate-500 font-semibold px-2 py-1.5 sticky left-0 bg-white z-10 min-w-[125px]">Squadra</th>';
+        for (let f = 1; f <= 24; f++) {
+          const isNight = NIGHT_FRAZIONI.has(f);
+          thead += `<th class="text-[10px] font-mono-num font-semibold py-1.5 px-1 rounded ${isNight ? 'bg-slate-800 text-slate-100' : 'bg-slate-100 text-slate-600'}">
+            <div>F${f}</div>
+            <div class="text-[9px] font-normal opacity-80">${TIME_SLOTS[f]}</div>
+          </th>`;
+        }
+        thead += '</tr></thead>';
+
+        let tbody = '<tbody>';
+        teams.forEach(team => {
+          tbody += '<tr>';
+          tbody += `<td class="text-left px-2 py-1.5 font-semibold text-xs text-slate-900 whitespace-nowrap sticky left-0 bg-white z-10 border-r border-slate-100">
+            <span class="inline-block w-2 h-2 rounded-full mr-1.5" style="background:${team.color}"></span>${team.shortName}
+          </td>`;
+          team.hourly.forEach(h => {
+            const c = getHeatColor(h.km);
+            const star = h.isEstimatedMulti ? '*' : '';
+            tbody += `<td
+              class="heatmap-cell rounded-md px-1 py-1.5 text-[11px] font-mono-num font-bold cursor-pointer transition-transform hover:scale-105 hover:ring-2 hover:ring-slate-900"
+              style="background:${c.bg}; color:${c.text};"
+              data-team="${escapeHtml(team.name)}"
+              data-runner="${escapeHtml(h.name)}"
+              data-time="Fraz. ${h.frazione} (${h.timeSlot})"
+              data-km="${fmtIt(h.km, 3)}"
+              data-pace="${formatPace(h.km, 1)}"
+              data-multi="${h.isEstimatedMulti ? `Media su ${h.frazioniCount} frazioni (Tot. ${fmtIt(h.totalRunnerKm, 3)} km)` : ''}"
+            >${h.km.toFixed(1).replace('.', ',')}${star}</td>`;
+          });
+          tbody += '</tr>';
+        });
+        tbody += '</tbody>';
+
+        table.innerHTML = thead + tbody;
+
+        const cells = table.querySelectorAll('.heatmap-cell');
+        cells.forEach(cell => {
+          const showTip = (e) => {
+            const { team, runner, time, km, pace, multi } = cell.dataset;
+            tooltip.innerHTML = `
+              <div class="font-bold text-amber-400 text-[11px] uppercase tracking-wider">${team}</div>
+              <div class="font-bold text-sm text-white mt-0.5">${runner}</div>
+              <div class="text-slate-300 mt-0.5">${time}</div>
+              <div class="mt-1.5 pt-1.5 border-t border-slate-700 flex items-center justify-between gap-4 font-mono-num">
+                <span class="font-bold text-emerald-400">${km} km</span>
+                <span class="text-slate-300">${pace}</span>
+              </div>
+              ${multi ? `<div class="mt-1 text-[10px] text-amber-200">${multi}</div>` : ''}
+              <div class="mt-1 text-[10px] text-slate-400">Clicca per aprire la scheda</div>
+            `;
+            tooltip.classList.remove('hidden');
+            const x = Math.min(window.innerWidth - 240, e.clientX + 14);
+            const y = Math.min(window.innerHeight - 130, e.clientY + 14);
+            tooltip.style.left = `${Math.max(8, x)}px`;
+            tooltip.style.top = `${Math.max(8, y)}px`;
+          };
+
+          cell.addEventListener('mouseenter', showTip);
+          cell.addEventListener('mousemove', showTip);
+          cell.addEventListener('mouseleave', () => tooltip.classList.add('hidden'));
+          cell.addEventListener('click', () => {
+            tooltip.classList.add('hidden');
+            openRunnerProfile(cell.dataset.runner);
+          });
+        });
+      }
+
+      // =========================================================
+      // 7. TAB 2: CLASSIFICA GENERALE CORRIDORI
+      // =========================================================
+      function renderTabClassifica() {
+        const teams = getTeams();
+        let runners = teams.flatMap(t => t.runners);
+
+        const search = state.rankingSearch.trim().toLowerCase();
+        document.getElementById('clearSearchRunnerBtn').classList.toggle('hidden', search.length === 0);
+
+        // If quick filter is 'multi', auto-switch to absolute if currently on single
+        if (state.rankingQuickFilter === 'multi' && state.rankingMode === 'single') {
+          state.rankingMode = 'absolute';
+          syncRankingModeButtons();
+        }
+
+        // Check if user searched for a multi-frazione runner while in single mode
+        const hintEl = document.getElementById('multiMatchHint');
+        if (state.rankingMode === 'single' && search) {
+          const hiddenMultiMatches = runners.filter(r =>
+            r.frazioni.length > 1 &&
+            (r.name.toLowerCase().includes(search) || r.frazioni.some(f => TIME_SLOTS[f].includes(search)))
+          );
+          if (hiddenMultiMatches.length > 0) {
+            const links = hiddenMultiMatches.map(r =>
+              `<button type="button" data-hint-runner="${escapeHtml(r.name)}" class="underline font-bold hover:text-amber-950 cursor-pointer">${escapeHtml(r.name)} (${fmtIt(r.km, 3)} km)</button>`
+            ).join(', ');
+            hintEl.innerHTML = `
+              <div><strong>Nota:</strong> in modalità <em>Frazione Singola (1h)</em> sono esclusi i corridori multi-frazione. Trovato in <em>Totale Assoluto</em>: ${links}.</div>
+              <button type="button" id="switchToAbsHintBtn" class="px-3 py-1.5 rounded-lg bg-amber-900 text-white text-xs font-semibold hover:bg-amber-800 cursor-pointer shrink-0">Passa a Totale Assoluto</button>
+            `;
+            hintEl.classList.remove('hidden');
+            hintEl.querySelectorAll('[data-hint-runner]').forEach(b => {
+              b.addEventListener('click', () => openRunnerProfile(b.dataset.hintRunner));
+            });
+            document.getElementById('switchToAbsHintBtn').addEventListener('click', () => updateRankingMode('absolute'));
+          } else {
+            hintEl.classList.add('hidden');
+          }
+        } else {
+          hintEl.classList.add('hidden');
+        }
+
+        // Apply mode filter
+        if (state.rankingMode === 'single') {
+          runners = runners.filter(r => r.frazioni.length === 1);
+          document.getElementById('generalRankingSubtitle').textContent =
+            'Confronto equo sulle frazioni singole da 1 ora (escluse le multi-frazioni). Clicca su un nome per aprire la scheda individuale.';
+        } else {
+          document.getElementById('generalRankingSubtitle').textContent =
+            'Classifica assoluta di tutti i 131 corridori, inclusi i multi-frazione (2–3 ore). Clicca su un nome per aprire la scheda individuale.';
+        }
+
+        // Apply team filter
+        if (state.rankingTeamFilter !== 'all') {
+          runners = runners.filter(r => r.teamId === state.rankingTeamFilter);
+        }
+
+        // Apply quick filter chips
+        if (state.rankingQuickFilter === 'over10') {
+          runners = runners.filter(r => r.km >= 10);
+        } else if (state.rankingQuickFilter === 'night') {
+          runners = runners.filter(r => r.frazioni.some(f => NIGHT_FRAZIONI.has(f)));
+        } else if (state.rankingQuickFilter === 'multi') {
+          runners = runners.filter(r => r.frazioni.length > 1);
+        }
+
+        // Apply search filter
+        if (search) {
+          runners = runners.filter(r =>
+            r.name.toLowerCase().includes(search) ||
+            r.teamName.toLowerCase().includes(search) ||
+            r.frazioni.some(f => TIME_SLOTS[f].includes(search))
+          );
+        }
+
+        // Top 15 chart (always sorted by km desc)
+        const top15 = [...runners].sort((a, b) => b.km - a.km).slice(0, 15);
+        document.getElementById('rankingMatchCount').textContent = `${runners.length} corridori trovati`;
+
+        if (charts.top15) charts.top15.destroy();
+        const ctxTop15 = document.getElementById('top15Chart').getContext('2d');
+
+        const top15LabelPlugin = {
+          id: 'top15LabelPlugin',
+          afterDatasetsDraw(chart) {
+            const { ctx } = chart;
+            const meta = chart.getDatasetMeta(0);
+            ctx.save();
+            ctx.font = '600 11px "JetBrains Mono", monospace';
+            ctx.fillStyle = '#1e293b';
+            ctx.textBaseline = 'middle';
+            meta.data.forEach((bar, i) => {
+              const r = top15[i];
+              if (!r) return;
+              ctx.fillText(`${fmtIt(r.km, 3)} km`, bar.x + 8, bar.y);
+            });
+            ctx.restore();
+          }
+        };
+
+        charts.top15 = new Chart(ctxTop15, {
+          type: 'bar',
+          data: {
+            labels: top15.map(r => `${r.name} (${r.teamId})`),
+            datasets: [{
+              label: 'Km',
+              data: top15.map(r => r.km),
+              backgroundColor: top15.map(r => r.teamColor + 'e6'),
+              borderColor: top15.map(r => r.teamColor),
+              borderWidth: 1.5,
+              borderRadius: 5,
+              barPercentage: 0.72
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: (_, elements) => {
+              if (elements.length > 0 && top15[elements[0].index]) {
+                openRunnerProfile(top15[elements[0].index].name);
+              }
+            },
+            layout: { padding: { right: 86 } },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: item => {
+                    const r = top15[item.dataIndex];
+                    return ` ${fmtIt(r.km, 3)} km · ${r.giri} giri · ${formatPace(r.km, r.frazioni.length)} (${formatFrazioniWithTimes(r.frazioni)})`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { grid: { color: '#f1f5f9' }, beginAtZero: true },
+              y: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' }, color: '#0f172a' } }
+            }
+          },
+          plugins: [top15LabelPlugin]
+        });
+
+        // Table sorting
+        const dir = state.rankingSortDir === 'asc' ? 1 : -1;
+        runners.sort((a, b) => {
+          const k = state.rankingSortKey;
+          if (k === 'name' || k === 'teamId') return a[k].localeCompare(b[k]) * dir;
+          return (a[k] - b[k]) * dir;
+        });
+
+        const tbody = document.getElementById('generalRankingTableBody');
+        if (runners.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-400">Nessun corridore corrisponde ai filtri selezionati.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = runners.map((r, idx) => {
+          const isMulti = r.frazioni.length > 1;
+          const multiBadge = isMulti
+            ? `<span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800">${r.frazioni.length} fraz.</span>`
+            : '';
+          return `
+            <tr data-open-runner="${escapeHtml(r.name)}" class="hover:bg-blue-50/50 transition-colors cursor-pointer">
+              <td class="py-2.5 px-3 font-mono-num text-slate-500 text-xs">${idx + 1}</td>
+              <td class="py-2.5 px-3 font-semibold text-slate-900">
+                <span class="hover:text-blue-600 transition-colors">${escapeHtml(r.name)}</span>${multiBadge}
+              </td>
+              <td class="py-2.5 px-3 whitespace-nowrap">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+                  <span class="w-2 h-2 rounded-full" style="background:${r.teamColor}"></span>
+                  ${r.teamShort}
+                </span>
+              </td>
+              <td class="py-2.5 px-3 text-xs text-slate-600 font-mono-num">${formatFrazioniWithTimes(r.frazioni)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-700">${r.giri}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num font-bold text-slate-900">${fmtIt(r.km, 3)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-600">${formatPace(r.km, r.frazioni.length)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-open-runner]').forEach(row => {
+          row.addEventListener('click', () => openRunnerProfile(row.dataset.openRunner));
+        });
+      }
+
+      // =========================================================
+      // 8. TAB 3: DETTAGLIO SQUADRA
+      // =========================================================
+      function renderTabDettaglio() {
+        const teams = getTeams();
+        const team = teams.find(t => t.id === state.selectedTeamId) || teams[0];
+
+        // Update selector pills
+        document.querySelectorAll('.team-pill-btn').forEach(btn => {
+          const id = btn.dataset.teamSelect;
+          const t = teams.find(x => x.id === id);
+          const isSelected = id === team.id;
+          btn.innerHTML = `<span class="w-2.5 h-2.5 rounded-full" style="background:${t.color}"></span><span>${t.name}</span><span class="text-[11px] opacity-75">(${t.id})</span>`;
+          if (isSelected) {
+            btn.style.backgroundColor = t.color;
+            btn.style.borderColor = t.color;
+            btn.classList.add('text-white', 'shadow-sm');
+            btn.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200', 'hover:bg-slate-100');
+          } else {
+            btn.style.backgroundColor = '';
+            btn.style.borderColor = '';
+            btn.classList.remove('text-white', 'shadow-sm');
+            btn.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200', 'hover:bg-slate-100');
+          }
+        });
+
+        // Best single frazione in team
+        const singles = team.runners.filter(r => r.frazioni.length === 1);
+        const bestSingle = singles.reduce((best, r) => (r.km > best.km ? r : best), singles[0]);
+
+        // Team KPIs
+        document.getElementById('teamDetailKpis').innerHTML = `
+          <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1" style="background:${team.color}"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Km Totali · #${team.rank} su 6</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${fmtIt(team.km, 3)} <span class="text-sm font-sans font-semibold text-slate-500">km</span></p>
+            <p class="mt-1 text-xs text-slate-500">${team.runners.length} corridori · ${team.giri} giri</p>
+          </div>
+          <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1" style="background:${team.color}"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Media &amp; Passo Squadra</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${fmtIt(team.avgKmH, 2)} <span class="text-sm font-sans font-semibold text-slate-500">km/h</span></p>
+            <p class="mt-1 text-xs text-slate-500 font-mono-num">Passo: ${formatPace(team.km, 24)}</p>
+          </div>
+          <button type="button" data-kpi-runner="${escapeHtml(bestSingle.name)}" class="text-left print-card bg-white hover:border-blue-300 rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden transition-colors cursor-pointer">
+            <div class="absolute top-0 left-0 right-0 h-1" style="background:${team.color}"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Miglior Frazione Singola</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${fmtIt(bestSingle.km, 3)} <span class="text-sm font-sans font-semibold text-slate-500">km</span></p>
+            <p class="mt-1 text-xs text-slate-600 truncate">${escapeHtml(bestSingle.name)} (${TIME_SLOTS[bestSingle.frazioni[0]]})</p>
+          </button>
+          <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1" style="background:${team.color}"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Over 10 km &amp; Omogeneità</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${team.over10Single} <span class="text-sm font-sans font-semibold text-slate-500">atleti</span></p>
+            <p class="mt-1 text-xs text-slate-500 font-mono-num">Dev. Std oraria: ±${fmtIt(team.hourlyStd, 2)} km</p>
+          </div>
+        `;
+        document.querySelector('[data-kpi-runner]').addEventListener('click', e => {
+          openRunnerProfile(e.currentTarget.dataset.kpiRunner);
+        });
+
+        // 24h Bar Chart with Hatched Pattern
+        document.getElementById('teamDetail24hTitle').textContent = `Andamento 24 Ore — ${team.name} (Sq. ${team.id})`;
+        if (charts.team24h) charts.team24h.destroy();
+        const ctx24 = document.getElementById('teamDetail24hChart').getContext('2d');
+        const hatched = createHatchedPattern(team.color);
+
+        const avgLinePlugin = {
+          id: 'avgLinePlugin',
+          afterDatasetsDraw(chart) {
+            const { ctx, chartArea: { left, right }, scales: { y } } = chart;
+            const yPos = y.getPixelForValue(team.avgKmH);
+            ctx.save();
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(left, yPos);
+            ctx.lineTo(right, yPos);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '600 10px "JetBrains Mono", monospace';
+            ctx.textAlign = 'right';
+            ctx.fillText(`Media: ${fmtIt(team.avgKmH, 2)} km`, right - 4, yPos - 6);
+            ctx.restore();
+          }
+        };
+
+        charts.team24h = new Chart(ctx24, {
+          type: 'bar',
+          data: {
+            labels: team.hourly.map(h => `F${h.frazione} (${h.timeSlot})`),
+            datasets: [{
+              label: 'Km nella fascia',
+              data: team.hourly.map(h => h.km),
+              backgroundColor: team.hourly.map(h => h.isEstimatedMulti ? hatched : team.color + 'e6'),
+              borderColor: team.color,
+              borderWidth: 1.5,
+              borderRadius: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: (_, elements) => {
+              if (elements.length > 0) {
+                openRunnerProfile(team.hourly[elements[0].index].name);
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  title: items => {
+                    const h = team.hourly[items[0].dataIndex];
+                    return `Frazione ${h.frazione} (${h.timeSlot}) — ${h.name}`;
+                  },
+                  label: item => {
+                    const h = team.hourly[item.dataIndex];
+                    if (h.isEstimatedMulti) {
+                      return ` ${fmtIt(h.km, 3)}* km (media stimata su ${h.frazioniCount} fraz. · Tot. ${fmtIt(h.totalRunnerKm, 3)} km)`;
+                    }
+                    return ` ${fmtIt(h.km, 3)} km · Passo ${formatPace(h.km, 1)}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { size: 10 }, maxRotation: 60, minRotation: 45 } },
+              y: { beginAtZero: true, max: 16, grid: { color: '#f1f5f9' }, title: { display: true, text: 'Km', font: { size: 11 } } }
+            }
+          },
+          plugins: [avgLinePlugin]
+        });
+
+        // Doughnut Laps Distribution
+        document.getElementById('teamDetailTotalLaps').textContent = team.giri;
+        const lapGroups = {};
+        team.runners.forEach(r => {
+          lapGroups[r.giri] = (lapGroups[r.giri] || 0) + 1;
+        });
+        const sortedLaps = Object.keys(lapGroups).map(Number).sort((a, b) => b - a);
+        const doughnutPalette = ['#1d4ed8', '#2563eb', '#3b82f6', '#60a5fa', '#93c5fd', '#cbd5e1', '#e2e8f0'];
+
+        if (charts.teamDoughnut) charts.teamDoughnut.destroy();
+        const ctxDoughnut = document.getElementById('teamDetailDoughnut').getContext('2d');
+        charts.teamDoughnut = new Chart(ctxDoughnut, {
+          type: 'doughnut',
+          data: {
+            labels: sortedLaps.map(g => `${g} ${g === 1 ? 'giro' : 'giri'}`),
+            datasets: [{
+              data: sortedLaps.map(g => lapGroups[g]),
+              backgroundColor: sortedLaps.map((_, i) => doughnutPalette[i % doughnutPalette.length]),
+              borderWidth: 2,
+              borderColor: '#ffffff'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '66%',
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } },
+              tooltip: {
+                callbacks: {
+                  label: item => ` ${item.label}: ${item.parsed} corridori`
+                }
+              }
+            }
+          }
+        });
+
+        const multiRunners = team.runners.filter(r => r.frazioni.length > 1);
+        document.getElementById('teamDetailNote').innerHTML = multiRunners.length > 0
+          ? `<strong class="text-slate-700">Multi-frazione in squadra:</strong> ${multiRunners.map(r => `${escapeHtml(r.name)} (${r.frazioni.length} fraz., ${fmtIt(r.km, 3)} km)`).join(' · ')}.`
+          : 'Tutti i 24 frazionisti hanno corso una frazione singola da 1 ora.';
+
+        // 6h Blocks summary card
+        const maxBlock = Math.max(...team.blocks);
+        document.getElementById('teamDetailBlocksCard').innerHTML = `
+          <div class="mb-3">
+            <h2 class="text-lg font-bold text-slate-900">Rendimento nei 4 Blocchi da 6 Ore</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Distribuzione della distanza lungo le 24 ore per ${team.name}.</p>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            ${BLOCKS_6H.map((b, i) => {
+              const bKm = team.blocks[i];
+              const isBest = bKm === maxBlock;
+              return `
+                <div class="rounded-xl p-3.5 border ${isBest ? 'bg-blue-50/60 border-blue-200' : 'bg-slate-50 border-slate-200/70'}">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-slate-600">${b.label}</span>
+                    ${isBest ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-blue-600 text-white">Best</span>' : ''}
+                  </div>
+                  <p class="mt-1.5 text-lg font-extrabold font-mono-num text-slate-900">${fmtIt(bKm, 3)} <span class="text-xs font-sans font-medium text-slate-500">km</span></p>
+                  <p class="text-[11px] font-mono-num text-slate-500 mt-0.5">Passo ${formatPace(bKm, 6)} · ${fmtIt(bKm / 6, 2)} km/h</p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        // Internal table
+        document.getElementById('teamDetailTableTitle').textContent = `Classifica Interna — ${team.name} (Sq. ${team.id})`;
+        const tbody = document.getElementById('teamDetailTableBody');
+        tbody.innerHTML = team.runners.map((r, idx) => {
+          const pct = (r.km / team.km) * 100;
+          const isMulti = r.frazioni.length > 1;
+          const badge = isMulti
+            ? `<span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800">${r.frazioni.length} fraz.</span>`
+            : '';
+          return `
+            <tr data-open-runner="${escapeHtml(r.name)}" class="hover:bg-blue-50/50 transition-colors cursor-pointer">
+              <td class="py-2.5 px-3 font-mono-num text-slate-500 text-xs">${idx + 1}</td>
+              <td class="py-2.5 px-3 font-semibold text-slate-900">
+                <span class="hover:text-blue-600 transition-colors">${escapeHtml(r.name)}</span>${badge}
+              </td>
+              <td class="py-2.5 px-3 text-xs text-slate-600 font-mono-num">${formatFrazioniWithTimes(r.frazioni)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-700">${r.giri}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num font-bold text-slate-900">${fmtIt(r.km, 3)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-600">${formatPace(r.km, r.frazioni.length)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-500">${fmtIt(pct, 1)}%</td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-open-runner]').forEach(row => {
+          row.addEventListener('click', () => openRunnerProfile(row.dataset.openRunner));
+        });
+      }
+
+      // =========================================================
+      // 9. TAB 4: SCHEDA CORRIDORE (INDIVIDUAL PROFILE)
+      // =========================================================
+      function populateRunnerSelectDropdown() {
+        const select = document.getElementById('runnerSelectDropdown');
+        const sorted = [...ALL_RUNNERS].sort((a, b) => a.name.localeCompare(b.name));
+        select.innerHTML = sorted.map(r =>
+          `<option value="${escapeHtml(r.name)}">${escapeHtml(r.name)} — ${r.teamShort} (${fmtIt(r.km, 3)} km)</option>`
+        ).join('');
+      }
+
+      function renderTabCorridore() {
+        const runner = ALL_RUNNERS.find(r => r.name === state.selectedRunnerName) || ALL_RUNNERS[0];
+        const team = PROCESSED_TEAMS.find(t => t.id === runner.teamId);
+
+        const select = document.getElementById('runnerSelectDropdown');
+        select.value = runner.name;
+
+        const isMulti = runner.frazioni.length > 1;
+        const pctTeamKm = (runner.km / team.km) * 100;
+        const pctTeamLaps = (runner.giri / team.giri) * 100;
+        const hasNight = runner.frazioni.some(f => NIGHT_FRAZIONI.has(f));
+
+        // Hero Card
+        document.getElementById('runnerHeroCard').innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <button type="button" id="heroTeamBadgeBtn" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-white cursor-pointer hover:opacity-90 transition-opacity" style="background:${team.color}">
+                  ${team.name} (Sq. ${team.id})
+                </button>
+                ${isMulti ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">${runner.frazioni.length} frazioni (${runner.frazioni.length} ore)</span>` : `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">Frazione singola (1 ora)</span>`}
+                ${hasNight ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900 text-slate-100">Fascia notturna</span>` : ''}
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">${escapeHtml(runner.name)}</h2>
+              <p class="mt-1 text-xs sm:text-sm text-slate-600 font-mono-num">
+                ${formatFrazioniWithTimes(runner.frazioni)}
+              </p>
+            </div>
+            <div class="flex items-center gap-4 bg-slate-50 border border-slate-200/80 rounded-2xl px-5 py-3.5 shrink-0">
+              <div class="text-right">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">Distanza Totale</span>
+                <span class="text-2xl sm:text-3xl font-extrabold font-mono-num text-slate-900">${fmtIt(runner.km, 3)} <span class="text-sm font-sans font-semibold text-slate-500">km</span></span>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('heroTeamBadgeBtn').addEventListener('click', () => openTeamDetail(team.id));
+
+        // 4 Individual KPIs
+        const rankLabel = isMulti
+          ? `#${runner.absRank} <span class="text-xs font-sans font-medium text-slate-500">su ${runner.absTotal} (Assoluto)</span>`
+          : `#${runner.singleRank} <span class="text-xs font-sans font-medium text-slate-500">su ${runner.singleTotal} (1h)</span>`;
+        const rankSub = isMulti
+          ? `Multi-frazione · ${runner.frazioni.length} ore corse`
+          : `#${runner.absRank} su ${runner.absTotal} nella classifica assoluta`;
+
+        document.getElementById('runnerKpis').innerHTML = `
+          <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1" style="background:${team.color}"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Giri &amp; Contributo</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${runner.giri} <span class="text-sm font-sans font-semibold text-slate-500">giri</span></p>
+            <p class="mt-1 text-xs text-slate-500 font-mono-num">${fmtIt(pctTeamKm, 2)}% km · ${fmtIt(pctTeamLaps, 1)}% giri squadra</p>
+          </div>
+          <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1" style="background:${team.color}"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Passo &amp; Velocità Media</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${formatPace(runner.km, runner.frazioni.length)}</p>
+            <p class="mt-1 text-xs text-slate-500 font-mono-num">${fmtIt(runner.avgKmH, 2)} km/h</p>
+          </div>
+          <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1" style="background:${team.color}"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Classifica in Squadra</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">#${runner.teamRank} <span class="text-xs font-sans font-medium text-slate-500">su ${runner.teamCount}</span></p>
+            <p class="mt-1 text-xs text-slate-500">In ${team.name} (${team.id})</p>
+          </div>
+          <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1" style="background:${team.color}"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Classifica Gruppo</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${rankLabel}</p>
+            <p class="mt-1 text-xs text-slate-500">${rankSub}</p>
+          </div>
+        `;
+
+        // Benchmark Chart
+        if (charts.runnerBenchmark) charts.runnerBenchmark.destroy();
+        const ctxBench = document.getElementById('runnerBenchmarkChart').getContext('2d');
+
+        const benchLabels = [];
+        const benchData = [];
+        const benchColors = [];
+
+        if (runner.slotKm) {
+          runner.frazioni.forEach(f => {
+            benchLabels.push(`Tua Fraz. ${f} (${TIME_SLOTS[f]})`);
+            benchData.push(runner.slotKm[f]);
+            benchColors.push(team.color);
+          });
+        }
+        benchLabels.push(isMulti ? 'Tua Media Oraria' : 'La Tua Frazione');
+        benchData.push(Number(runner.avgKmH.toFixed(3)));
+        benchColors.push(team.color);
+
+        benchLabels.push(`Media ${team.shortName}`);
+        benchData.push(Number(team.avgKmH.toFixed(3)));
+        benchColors.push('#64748b');
+
+        benchLabels.push('Media Gruppo (6 Sq.)');
+        benchData.push(Number(GROUP_AVG_KMH.toFixed(3)));
+        benchColors.push('#94a3b8');
+
+        // Best in runner's primary time slot across 5 teams
+        const primaryF = runner.frazioni[0];
+        const bestInSlot = Math.max(...PROCESSED_TEAMS.map(t => t.hourly[primaryF - 1].km));
+        benchLabels.push(`Top Fascia ${TIME_SLOTS[primaryF]}`);
+        benchData.push(bestInSlot);
+        benchColors.push('#f59e0b');
+
+        charts.runnerBenchmark = new Chart(ctxBench, {
+          type: 'bar',
+          data: {
+            labels: benchLabels,
+            datasets: [{
+              label: 'km/h',
+              data: benchData,
+              backgroundColor: benchColors.map(c => c + 'e6'),
+              borderColor: benchColors,
+              borderWidth: 1.5,
+              borderRadius: 6,
+              barPercentage: 0.6
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: item => ` ${fmtIt(item.parsed.x, 3)} km/h (${formatPace(item.parsed.x, 1)})`
+                }
+              }
+            },
+            scales: {
+              x: { beginAtZero: true, max: 16, grid: { color: '#f1f5f9' } },
+              y: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' }, color: '#0f172a' } }
+            }
+          }
+        });
+
+        // Time-slot head-to-head comparison across all 5 teams
+        const slotContainer = document.getElementById('runnerSlotComparison');
+        slotContainer.innerHTML = `
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Sfida nella Tua Fascia Oraria</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Confronto diretto tra tutte le 6 squadre Anestethon nella stessa ora di gara. Clicca un avversario per vedere la sua scheda.
+            </p>
+          </div>
+          <div class="space-y-4">
+            ${runner.frazioni.map(f => {
+              const slotEntries = PROCESSED_TEAMS.map(t => ({
+                team: t,
+                slot: t.hourly[f - 1]
+              })).sort((a, b) => b.slot.km - a.slot.km);
+
+              const runnerSlotPos = slotEntries.findIndex(e => e.team.id === team.id) + 1;
+
+              return `
+                <div class="border border-slate-200/80 rounded-xl overflow-hidden">
+                  <div class="bg-slate-50 px-3.5 py-2 border-b border-slate-200 flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-800">Frazione ${f} · Orario ${TIME_SLOTS[f]}</span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700">${runnerSlotPos}° posto tra le 6 squadre</span>
+                  </div>
+                  <div class="divide-y divide-slate-100">
+                    ${slotEntries.map((entry, idx) => {
+                      const isMe = entry.team.id === team.id;
+                      const star = entry.slot.isEstimatedMulti ? '*' : '';
+                      return `
+                        <button type="button" data-slot-runner="${escapeHtml(entry.slot.name)}" class="w-full text-left px-3.5 py-2 flex items-center justify-between gap-2 text-xs transition-colors cursor-pointer ${isMe ? 'bg-blue-50/70 font-bold' : 'hover:bg-slate-50'}">
+                          <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="font-mono-num text-slate-400 w-4">${idx + 1}.</span>
+                            <span class="w-2 h-2 rounded-full shrink-0" style="background:${entry.team.color}"></span>
+                            <span class="text-slate-900 truncate">${escapeHtml(entry.slot.name)}</span>
+                            <span class="text-[11px] text-slate-400 font-normal shrink-0">(${entry.team.id})</span>
+                          </div>
+                          <div class="flex items-center gap-3 font-mono-num shrink-0">
+                            <span class="text-slate-500 hidden sm:inline">${formatPace(entry.slot.km, 1)}</span>
+                            <span class="text-slate-900">${fmtIt(entry.slot.km, 3)}${star} km</span>
+                          </div>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        slotContainer.querySelectorAll('[data-slot-runner]').forEach(btn => {
+          btn.addEventListener('click', () => openRunnerProfile(btn.dataset.slotRunner));
+        });
+
+        // Team neighbors
+        const myIdx = team.runners.findIndex(r => r.name === runner.name);
+        const startIdx = Math.max(0, myIdx - 2);
+        const endIdx = Math.min(team.runners.length, startIdx + 5);
+        const neighbors = team.runners.slice(startIdx, endIdx);
+
+        const neighborsEl = document.getElementById('runnerNeighborsSection');
+        neighborsEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Classifica Interna — Vicini in ${team.name}</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Posizioni vicine nella tua squadra (clicca per esplorare).</p>
+            </div>
+            <button type="button" id="viewFullTeamBtn" class="text-xs font-semibold text-blue-600 hover:text-blue-700 cursor-pointer shrink-0">Vedi tutta la squadra →</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            ${neighbors.map(n => {
+              const isMe = n.name === runner.name;
+              return `
+                <button type="button" data-neighbor-runner="${escapeHtml(n.name)}" class="text-left p-3 rounded-xl border transition-all cursor-pointer ${isMe ? 'bg-blue-50 border-blue-300 ring-1 ring-blue-300' : 'bg-slate-50/70 border-slate-200/80 hover:bg-white hover:border-slate-300'}">
+                  <div class="flex items-center justify-between text-[11px] font-mono-num text-slate-500">
+                    <span>#${n.teamRank}</span>
+                    <span>${n.frazioni.map(f => TIME_SLOTS[f]).join(', ')}</span>
+                  </div>
+                  <p class="mt-1 text-sm font-bold text-slate-900 truncate">${escapeHtml(n.name)}</p>
+                  <p class="mt-0.5 text-xs font-mono-num text-slate-600">${fmtIt(n.km, 3)} km · ${n.giri} giri</p>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+        document.getElementById('viewFullTeamBtn').addEventListener('click', () => openTeamDetail(team.id));
+        neighborsEl.querySelectorAll('[data-neighbor-runner]').forEach(btn => {
+          btn.addEventListener('click', () => openRunnerProfile(btn.dataset.neighborRunner));
+        });
+      }
+
+      // =========================================================
+      // 10. UI CONTROLLERS & EVENT LISTENERS
+      // =========================================================
+      function renderActiveTab() {
+        document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+        const activeEl = document.getElementById(`tab-${state.activeTab}`);
+        if (activeEl) activeEl.classList.remove('hidden');
+
+        if (state.activeTab === 'confronto') renderTabConfronto();
+        else if (state.activeTab === 'classifica') renderTabClassifica();
+        else if (state.activeTab === 'dettaglio') renderTabDettaglio();
+        else if (state.activeTab === 'corridore') renderTabCorridore();
+      }
+
+      function updateCompare24hSwitch(mode) {
+        state.compare24hMode = mode;
+        const btnCum = document.getElementById('btnCompareCumulative');
+        const btnHour = document.getElementById('btnCompareHourly');
+        if (mode === 'cumulative') {
+          btnCum.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm cursor-pointer';
+          btnHour.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer';
+        } else {
+          btnHour.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm cursor-pointer';
+          btnCum.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer';
+        }
+        renderCompare24hChart(getTeams());
+      }
+
+      function syncRankingModeButtons() {
+        const btnSingle = document.getElementById('btnRankSingle');
+        const btnAbs = document.getElementById('btnRankAbsolute');
+        if (state.rankingMode === 'single') {
+          btnSingle.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm cursor-pointer';
+          btnAbs.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer';
+        } else {
+          btnAbs.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm cursor-pointer';
+          btnSingle.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer';
+        }
+      }
+
+      function updateRankingMode(mode) {
+        state.rankingMode = mode;
+        if (mode === 'single' && state.rankingQuickFilter === 'multi') {
+          state.rankingQuickFilter = 'all';
+          syncQuickFilterChips();
+        }
+        syncRankingModeButtons();
+        renderTabClassifica();
+      }
+
+      function syncQuickFilterChips() {
+        document.querySelectorAll('.quick-filter-chip').forEach(chip => {
+          const active = chip.dataset.quickFilter === state.rankingQuickFilter;
+          chip.classList.toggle('bg-slate-900', active);
+          chip.classList.toggle('text-white', active);
+          chip.classList.toggle('border-slate-900', active);
+          chip.classList.toggle('bg-white', !active);
+          chip.classList.toggle('text-slate-600', !active);
+          chip.classList.toggle('border-slate-200', !active);
+        });
+      }
+
+      // Main Tabs
+      document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab, true));
+      });
+
+      // Global KPI quick links
+      document.querySelectorAll('[data-quick-team]').forEach(btn => {
+        btn.addEventListener('click', () => openTeamDetail(btn.dataset.quickTeam));
+      });
+      document.querySelectorAll('[data-quick-runner]').forEach(btn => {
+        btn.addEventListener('click', () => openRunnerProfile(btn.dataset.quickRunner));
+      });
+
+      // Compare 24h Switch
+      document.getElementById('btnCompareCumulative').addEventListener('click', () => updateCompare24hSwitch('cumulative'));
+      document.getElementById('btnCompareHourly').addEventListener('click', () => updateCompare24hSwitch('hourly'));
+
+      // Ranking Controls
+      document.getElementById('btnRankSingle').addEventListener('click', () => updateRankingMode('single'));
+      document.getElementById('btnRankAbsolute').addEventListener('click', () => updateRankingMode('absolute'));
+      document.getElementById('filterTeamSelect').addEventListener('change', e => {
+        state.rankingTeamFilter = e.target.value;
+        renderTabClassifica();
+      });
+      document.getElementById('searchRunnerInput').addEventListener('input', e => {
+        state.rankingSearch = e.target.value;
+        renderTabClassifica();
+      });
+      document.getElementById('clearSearchRunnerBtn').addEventListener('click', () => {
+        state.rankingSearch = '';
+        document.getElementById('searchRunnerInput').value = '';
+        renderTabClassifica();
+      });
+      document.querySelectorAll('.quick-filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          state.rankingQuickFilter = chip.dataset.quickFilter;
+          syncQuickFilterChips();
+          renderTabClassifica();
+        });
+      });
+
+      // Ranking Table Sort Headers
+      document.querySelectorAll('#tab-classifica th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.sort;
+          if (state.rankingSortKey === key) {
+            state.rankingSortDir = state.rankingSortDir === 'desc' ? 'asc' : 'desc';
+          } else {
+            state.rankingSortKey = key;
+            state.rankingSortDir = (key === 'name' || key === 'teamId' || key === 'paceSec') ? 'asc' : 'desc';
+          }
+          renderTabClassifica();
+        });
+      });
+
+      // Team Detail Selector & Share
+      document.querySelectorAll('.team-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => openTeamDetail(btn.dataset.teamSelect));
+      });
+      document.getElementById('copyTeamLinkBtn').addEventListener('click', () => {
+        copyLinkToClipboard(`#team=${state.selectedTeamId}`);
+      });
+
+      // Runner Detail Selector & Share
+      document.getElementById('runnerSelectDropdown').addEventListener('change', e => {
+        openRunnerProfile(e.target.value);
+      });
+      document.getElementById('copyRunnerLinkBtn').addEventListener('click', () => {
+        copyLinkToClipboard(`#runner=${encodeURIComponent(state.selectedRunnerName)}`);
+      });
+
+      // Init
+      setupGlobalSearch();
+      populateRunnerSelectDropdown();
+      parseInitialHash();
+      switchTab(state.activeTab, false);
+    })();
+  </script>
+</body>
+</html>
