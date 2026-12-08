@@ -40,56 +40,20 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Custom subtle scrollbar */
-    .custom-scroll::-webkit-scrollbar {
-      height: 8px;
-      width: 8px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: #f1f5f9;
-      border-radius: 9999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
+    .custom-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-    /* Floating heatmap tooltip */
-    #heatmapTooltip {
-      pointer-events: none;
-      transition: opacity 0.12s ease;
-    }
+    #heatmapTooltip { pointer-events: none; transition: opacity 0.12s ease; }
+    #toastNotification { transition: opacity 0.2s ease, transform 0.2s ease; }
 
-    /* Toast notification */
-    #toastNotification {
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    /* Print optimization */
     @media print {
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      body {
-        background-color: #ffffff !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-card {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
-      }
-      main {
-        padding-top: 0.75rem !important;
-        padding-bottom: 0.75rem !important;
-      }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background-color: #ffffff !important; }
+      .no-print { display: none !important; }
+      .print-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      main { padding-top: 0.75rem !important; padding-bottom: 0.75rem !important; }
     }
   </style>
 </head>
@@ -115,7 +79,7 @@
             Gruppo Anestethon <span class="text-slate-400 font-light">—</span> <span class="text-amber-400">Statistiche 2026</span>
           </h1>
           <p class="mt-1 text-xs sm:text-sm text-slate-300 font-medium">
-            6 squadre · <span class="font-mono-num text-white">131</span> corridori · <span class="font-mono-num text-white">1.219,776</span> km totali · Partenza ore 15:00
+            6 squadre · <span class="font-mono-num text-white">131</span> corridori · <span class="font-mono-num text-white">1.225,541</span> km totali · Partenza ore 15:00
           </p>
         </div>
 
@@ -140,7 +104,6 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
 
-            <!-- Autocomplete Dropdown -->
             <div
               id="globalSearchDropdown"
               class="hidden absolute left-0 right-0 mt-2 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-50 max-h-96 overflow-y-auto custom-scroll"
@@ -174,24 +137,24 @@
         <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
           <div class="absolute top-0 left-0 right-0 h-1 bg-slate-900"></div>
           <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Km Totali Gruppo</span>
-          <p class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 font-mono-num tracking-tight">1.219,776 <span class="text-xs sm:text-sm font-sans font-semibold text-slate-500">km</span></p>
-          <p class="mt-1 text-xs text-slate-500 font-medium">453 giri · 28,91 maratone</p>
+          <p class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 font-mono-num tracking-tight">1.225,541 <span class="text-xs sm:text-sm font-sans font-semibold text-slate-500">km</span></p>
+          <p class="mt-1 text-xs text-slate-500 font-medium">453 giri · 29,04 maratone</p>
         </div>
 
         <!-- KPI 2 -->
         <button type="button" data-quick-team="467" class="text-left print-card bg-white hover:border-blue-300 rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden transition-colors cursor-pointer">
           <div class="absolute top-0 left-0 right-0 h-1 bg-[#2563eb]"></div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Squadra #1</span>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Squadra #1 Gruppo</span>
           <p class="mt-2 text-lg sm:text-xl font-extrabold text-[#2563eb] tracking-tight">Anestethon 1%</p>
-          <p class="mt-1 text-xs text-slate-600 font-medium font-mono-num">229,373 km <span class="font-sans text-slate-400">(Sq. 467 · 85 giri)</span></p>
+          <p class="mt-1 text-xs text-slate-600 font-medium font-mono-num">229,970 km <span class="font-sans text-slate-400">(#131 / 1.093)</span></p>
         </button>
 
         <!-- KPI 3 -->
-        <button type="button" data-quick-runner="Pinosa Riccardo" class="text-left print-card bg-white hover:border-amber-300 rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden transition-colors cursor-pointer">
+        <button type="button" data-quick-runner="Menegale Giulia" class="text-left print-card bg-white hover:border-amber-300 rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden transition-colors cursor-pointer">
           <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
           <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Miglior Singola 1h</span>
-          <p class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 font-mono-num tracking-tight">14,753 <span class="text-xs sm:text-sm font-sans font-semibold text-slate-500">km</span></p>
-          <p class="mt-1 text-xs text-slate-500 font-medium">Pinosa Riccardo · 07-08 · 4'04"/km</p>
+          <p class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 font-mono-num tracking-tight">14,822 <span class="text-xs sm:text-sm font-sans font-semibold text-slate-500">km</span></p>
+          <p class="mt-1 text-xs text-slate-500 font-medium">Menegale Giulia · 09-10 · 4'03"/km</p>
         </button>
 
         <!-- KPI 4 -->
@@ -206,8 +169,8 @@
         <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden col-span-2 sm:col-span-1">
           <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
           <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Media Oraria Gruppo</span>
-          <p class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 font-mono-num tracking-tight">8,47 <span class="text-xs sm:text-sm font-sans font-semibold text-slate-500">km/h</span></p>
-          <p class="mt-1 text-xs text-slate-500 font-medium">Passo medio: 7'05"/km</p>
+          <p class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 font-mono-num tracking-tight">8,51 <span class="text-xs sm:text-sm font-sans font-semibold text-slate-500">km/h</span></p>
+          <p class="mt-1 text-xs text-slate-500 font-medium">Passo medio: 7'03"/km</p>
         </div>
       </div>
     </section>
@@ -262,27 +225,27 @@
         <div class="mb-5">
           <h2 class="text-lg sm:text-xl font-bold text-slate-900">Classifica Squadre Anestethon</h2>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Clicca su una squadra per aprire il suo dettaglio completo. Over 10k conteggia frazioni singole ≥ 10 km; Dev. Std misura l'omogeneità sulle 24 ore.
+            Clicca su una squadra per il dettaglio completo. Posizione Telethon su <strong>1.093 squadre</strong> totali; Over 10k conteggia le ore ≥ 10 km.
           </p>
         </div>
 
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
-          <div class="xl:col-span-5 relative h-60 sm:h-64">
+          <div class="xl:col-span-5 relative h-64">
             <canvas id="teamStandingsChart"></canvas>
           </div>
           <div class="xl:col-span-7 overflow-x-auto custom-scroll">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 bg-slate-50/80">
-                  <th class="py-2.5 px-3 font-semibold rounded-tl-lg">Pos</th>
-                  <th class="py-2.5 px-3 font-semibold">Squadra</th>
-                  <th class="py-2.5 px-3 font-semibold text-right">Km Totali</th>
-                  <th class="py-2.5 px-3 font-semibold text-right">Distacco</th>
-                  <th class="py-2.5 px-3 font-semibold text-right">Giri</th>
-                  <th class="py-2.5 px-3 font-semibold text-right">Media</th>
-                  <th class="py-2.5 px-3 font-semibold text-right">Passo</th>
-                  <th class="py-2.5 px-3 font-semibold text-right">Over 10k*</th>
-                  <th class="py-2.5 px-3 font-semibold text-right rounded-tr-lg">Dev. Std</th>
+                  <th class="py-2.5 px-2.5 font-semibold rounded-tl-lg">Pos</th>
+                  <th class="py-2.5 px-2.5 font-semibold">Squadra</th>
+                  <th class="py-2.5 px-2.5 font-semibold text-right">Telethon</th>
+                  <th class="py-2.5 px-2.5 font-semibold text-right">Km Totali</th>
+                  <th class="py-2.5 px-2.5 font-semibold text-right">Distacco</th>
+                  <th class="py-2.5 px-2.5 font-semibold text-right">Giri</th>
+                  <th class="py-2.5 px-2.5 font-semibold text-right">Passo</th>
+                  <th class="py-2.5 px-2.5 font-semibold text-right">Over 10k</th>
+                  <th class="py-2.5 px-2.5 font-semibold text-right rounded-tr-lg">Dev. Std</th>
                 </tr>
               </thead>
               <tbody id="teamStandingsTableBody" class="divide-y divide-slate-100"></tbody>
@@ -297,7 +260,7 @@
           <div>
             <h2 class="text-lg sm:text-xl font-bold text-slate-900">Andamento 24 Ore Comparato (15:00 → 15:00)</h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Fascia notturna <strong class="text-slate-700">21:00–06:00</strong> evidenziata sullo sfondo. I valori con (*) indicano la media stimata di un corridore multi-frazione.
+              Distanze orarie ufficiali esatte per tutte le 24 ore. Fascia notturna <strong class="text-slate-700">21:00–06:00</strong> evidenziata sullo sfondo.
             </p>
           </div>
 
@@ -337,13 +300,13 @@
         </div>
       </section>
 
-      <!-- 1D. Heatmap 5 Squadre x 24 Ore -->
+      <!-- 1D. Heatmap 6 Squadre x 24 Ore -->
       <section class="print-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-4">
           <div>
             <h2 class="text-lg sm:text-xl font-bold text-slate-900">Heatmap Oraria — 6 Squadre × 24 Ore</h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Passa il mouse su una cella per i dettagli, oppure <strong>clicca una cella</strong> per aprire la scheda individuale del corridore.
+              Passa il mouse su una cella per vedere distanza esatta e posizione nella Telethon, oppure <strong>clicca</strong> per aprire la scheda del corridore.
             </p>
           </div>
           <div class="flex items-center gap-2 text-[11px] font-medium text-slate-600 shrink-0">
@@ -368,24 +331,24 @@
           <div>
             <h2 class="text-lg sm:text-xl font-bold text-slate-900">Classifica Generale Corridori</h2>
             <p id="generalRankingSubtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Confronto equo sulle frazioni singole da 1 ora (escluse le multi-frazioni). Clicca su un nome per aprire la scheda individuale.
+              Classifica assoluta di tutti i 131 corridori (inclusi i multi-frazione). Clicca su un nome per aprire la scheda individuale.
             </p>
           </div>
 
           <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80 self-start lg:self-auto no-print">
             <button
-              id="btnRankSingle"
+              id="btnRankAbsolute"
               type="button"
               class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm cursor-pointer"
             >
-              Frazione Singola (1h)
+              Totale Assoluto (131)
             </button>
             <button
-              id="btnRankAbsolute"
+              id="btnRankSingle"
               type="button"
               class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer"
             >
-              Totale Assoluto (tutti)
+              Singole Frazioni 1h (144)
             </button>
           </div>
         </div>
@@ -431,14 +394,13 @@
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Filtri rapidi:</span>
             <button type="button" data-quick-filter="all" class="quick-filter-chip px-3 py-1 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-slate-900 text-white border-slate-900">Tutti</button>
+            <button type="button" data-quick-filter="M" class="quick-filter-chip px-3 py-1 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-white text-slate-600 border-slate-200 hover:border-slate-300">Uomini (M)</button>
+            <button type="button" data-quick-filter="F" class="quick-filter-chip px-3 py-1 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-white text-slate-600 border-slate-200 hover:border-slate-300">Donne (F)</button>
             <button type="button" data-quick-filter="over10" class="quick-filter-chip px-3 py-1 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-white text-slate-600 border-slate-200 hover:border-slate-300">Over 10 km</button>
             <button type="button" data-quick-filter="night" class="quick-filter-chip px-3 py-1 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-white text-slate-600 border-slate-200 hover:border-slate-300">Fascia Notturna (21–06)</button>
             <button type="button" data-quick-filter="multi" class="quick-filter-chip px-3 py-1 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-white text-slate-600 border-slate-200 hover:border-slate-300">Multi-frazione (2–3h)</button>
           </div>
         </div>
-
-        <!-- Hint if search matches multi-frazione runners while in Single mode -->
-        <div id="multiMatchHint" class="hidden mb-5 rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs sm:text-sm text-amber-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"></div>
 
         <!-- Top 15 Horizontal Chart -->
         <div class="mb-7">
@@ -461,7 +423,7 @@
                 <th class="py-3 px-3 font-semibold cursor-pointer hover:text-slate-900 select-none" data-sort="teamId">Squadra ↕</th>
                 <th class="py-3 px-3 font-semibold">Frazioni (Orari)</th>
                 <th class="py-3 px-3 font-semibold text-right cursor-pointer hover:text-slate-900 select-none" data-sort="giri">Giri ↕</th>
-                <th class="py-3 px-3 font-semibold text-right cursor-pointer hover:text-slate-900 select-none" data-sort="km">Km Totali ↕</th>
+                <th class="py-3 px-3 font-semibold text-right cursor-pointer hover:text-slate-900 select-none" data-sort="km">Km ↕</th>
                 <th class="py-3 px-3 font-semibold text-right cursor-pointer hover:text-slate-900 select-none" data-sort="paceSec">Passo Medio ↕</th>
               </tr>
             </thead>
@@ -475,7 +437,6 @@
          TAB 3: DETTAGLIO SQUADRA
     ========================================================== -->
     <div id="tab-dettaglio" class="tab-panel hidden space-y-6">
-      <!-- Quick Team Selector + Share -->
       <section class="no-print bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div class="flex flex-wrap gap-2" id="teamSelectorPills">
           <button type="button" data-team-select="467" class="team-pill-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 border"></button>
@@ -505,7 +466,7 @@
             <div>
               <h2 id="teamDetail24hTitle" class="text-lg font-bold text-slate-900">Andamento 24 Ore</h2>
               <p class="text-xs text-slate-500 mt-0.5">
-                Barre tratteggiate = media stimata multi-frazione (*). Clicca una barra per aprire la scheda del corridore.
+                Distanze ufficiali esatte per ogni ora. Linea tratteggiata = media oraria squadra. Clicca una barra per la scheda corridore.
               </p>
             </div>
           </div>
@@ -592,7 +553,7 @@
         <div class="print-card lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
           <div>
             <h2 class="text-lg font-bold text-slate-900">Confronto con le Medie</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Velocità media oraria (km/h) rispetto a squadra, gruppo e top di fascia.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Velocità oraria esatta (km/h) rispetto a squadra, gruppo e top di fascia.</p>
           </div>
           <div class="relative w-full h-64 mt-4">
             <canvas id="runnerBenchmarkChart"></canvas>
@@ -619,7 +580,7 @@
   ========================================================== -->
   <footer class="border-t border-slate-200 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500">
-      <p><strong class="text-slate-700">Fonte:</strong> ENDU, risultati ufficiosi XXVIII Staffetta Telethon 24x1 Ora, Udine, 05–06/12/2026.</p>
+      <p><strong class="text-slate-700">Fonte:</strong> ENDU, classifiche orarie ufficiali XXVIII Staffetta Telethon 24x1 Ora, Udine, agg. 08/12/2026.</p>
       <p class="text-slate-400">Gruppo Anestethon (Squadre 464, 465, 466, 467, 468, 469) · Partenza sabato 5 dicembre ore 15:00.</p>
     </div>
   </footer>
@@ -631,9 +592,6 @@
     (function () {
       'use strict';
 
-      // =========================================================
-      // 1. TIME SLOTS & BLOCKS MAPPING (Start 15:00)
-      // =========================================================
       const TIME_SLOTS = {
         1: "15-16",  2: "16-17",  3: "17-18",  4: "18-19",  5: "19-20",  6: "20-21",
         7: "21-22",  8: "22-23",  9: "23-00", 10: "00-01", 11: "01-02", 12: "02-03",
@@ -641,7 +599,7 @@
         19: "09-10", 20: "10-11", 21: "11-12", 22: "12-13", 23: "13-14", 24: "14-15"
       };
 
-      const NIGHT_FRAZIONI = new Set([7, 8, 9, 10, 11, 12, 13, 14, 15]); // 21:00 - 06:00
+      const NIGHT_FRAZIONI = new Set([7, 8, 9, 10, 11, 12, 13, 14, 15]);
 
       const BLOCKS_6H = [
         { label: "15-21 (Pom/Sera)", short: "15-21", frazioni: [1, 2, 3, 4, 5, 6] },
@@ -650,217 +608,2411 @@
         { label: "09-15 (Matt/Fin)", short: "09-15", frazioni: [19, 20, 21, 22, 23, 24] }
       ];
 
-      // =========================================================
-      // 2. DATASET FOR ALL 5 TEAMS (Simonetti Luca merged!)
-      // =========================================================
+      // Official 08/12/2026 ENDU dataset (exact hourly splits for all 144 frazioni)
       const RAW_TEAMS = [
-        {
-          id: "467",
-          name: "Anestethon 1%",
-          shortName: "1% (467)",
-          color: "#2563eb",
-          giri: 85,
-          km: 229.373,
-          runners: [
-            { name: "Simonetti Luca", frazioni: [2, 13], giri: 8, km: 19.600, slotKm: { 2: 9.672, 13: 9.928 }, slotGiri: { 2: 4, 13: 4 } },
-            { name: "Pinosa Riccardo", frazioni: [17], giri: 6, km: 14.753 },
-            { name: "Gagno Giulia", frazioni: [23], giri: 5, km: 13.291 },
-            { name: "Chiriaco' Paolo", frazioni: [1], giri: 5, km: 12.924 },
-            { name: "Sbrissa Marco", frazioni: [10], giri: 5, km: 12.554 },
-            { name: "Zanini Dalila", frazioni: [18], giri: 4, km: 11.700 },
-            { name: "Poles Alessandro", frazioni: [21], giri: 4, km: 11.500 },
-            { name: "Fontanini Roberta", frazioni: [19], giri: 4, km: 11.005 },
-            { name: "Fattori Emiliano", frazioni: [22], giri: 4, km: 10.797 },
-            { name: "Melchioretto Giulia", frazioni: [20, 24], giri: 3, km: 10.778 },
-            { name: "Qualizza Caterina", frazioni: [5], giri: 4, km: 10.324 },
-            { name: "Pertoldi Alessia", frazioni: [9], giri: 4, km: 10.041 },
-            { name: "Brussa Alessandro", frazioni: [15], giri: 4, km: 9.899 },
-            { name: "Tonazzi Stefania", frazioni: [16], giri: 4, km: 9.360 },
-            { name: "Cristin Andrea", frazioni: [14], giri: 3, km: 9.010 },
-            { name: "Sartori Marco", frazioni: [8], giri: 3, km: 8.634 },
-            { name: "Borghetti Matteo", frazioni: [3], giri: 3, km: 8.602 },
-            { name: "Lovino Susanna", frazioni: [12], giri: 3, km: 8.512 },
-            { name: "Nazzi Chiara", frazioni: [7], giri: 3, km: 8.064 },
-            { name: "Zorattin Alida", frazioni: [6], giri: 2, km: 7.020 },
-            { name: "Dell'Aquila Anna", frazioni: [4], giri: 2, km: 5.702 },
-            { name: "Lugano Manuela", frazioni: [11], giri: 2, km: 5.303 }
-          ]
-        },
-        {
-          id: "468",
-          name: "Anestethon 2%",
-          shortName: "2% (468)",
-          color: "#10b981",
-          giri: 82,
-          km: 220.262,
-          runners: [
-            { name: "Menegale Giulia", frazioni: [12, 19], giri: 9, km: 23.334 },
-            { name: "Chittaro Martina", frazioni: [17, 18], giri: 6, km: 16.568 },
-            { name: "Chersini Gabriele", frazioni: [24], giri: 6, km: 14.646 },
-            { name: "Bortolot Marco", frazioni: [23], giri: 5, km: 13.291 },
-            { name: "Ronco Benedetta", frazioni: [5], giri: 5, km: 12.110 },
-            { name: "Spanu Riccardo", frazioni: [16], giri: 5, km: 11.700 },
-            { name: "Sandri Michela", frazioni: [3], giri: 4, km: 11.342 },
-            { name: "Bettoli Martina", frazioni: [6], giri: 4, km: 11.008 },
-            { name: "Petris Emanuele", frazioni: [11], giri: 4, km: 10.908 },
-            { name: "Gremese Gilberto", frazioni: [21], giri: 4, km: 10.842 },
-            { name: "Comuzzi Matteo", frazioni: [8], giri: 4, km: 10.783 },
-            { name: "Mantese Sabina", frazioni: [4], giri: 4, km: 10.223 },
-            { name: "Magli Arianna Lucia", frazioni: [1], giri: 3, km: 9.061 },
-            { name: "Malisano Ivano", frazioni: [15], giri: 3, km: 8.994 },
-            { name: "Maistrello Flavia", frazioni: [7], giri: 3, km: 8.066 },
-            { name: "Montanar Valentina", frazioni: [10], giri: 2, km: 6.284 },
-            { name: "Turchet Samuele", frazioni: [13], giri: 2, km: 6.210 },
-            { name: "Comisso Giancarlo", frazioni: [22], giri: 2, km: 5.318 },
-            { name: "Kriznic Sandra", frazioni: [14], giri: 2, km: 5.286 },
-            { name: "Aldegheri Giovanni", frazioni: [9], giri: 2, km: 5.176 },
-            { name: "Vogrig Erika", frazioni: [2], giri: 2, km: 4.776 },
-            { name: "Zanatta Daniele", frazioni: [20], giri: 1, km: 4.336 }
-          ]
-        },
-        {
-          id: "469",
-          name: "Anestethon 8.4%",
-          shortName: "8.4% (469)",
-          color: "#f59e0b",
-          giri: 76,
-          km: 202.826,
-          runners: [
-            { name: "Pravisani Alice", frazioni: [16, 17, 24], giri: 8, km: 22.092 },
-            { name: "Taucer Denis", frazioni: [1], giri: 5, km: 13.970 },
-            { name: "Simeoni Gabriele", frazioni: [15], giri: 5, km: 13.684 },
-            { name: "Lirussi Kevin", frazioni: [5], giri: 5, km: 13.474 },
-            { name: "Ganss Astrid", frazioni: [13], giri: 5, km: 11.892 },
-            { name: "Raffaelli Beatrice", frazioni: [23], giri: 5, km: 11.769 },
-            { name: "Brandolin Valentina", frazioni: [3], giri: 4, km: 10.814 },
-            { name: "Biondo Federica", frazioni: [22], giri: 4, km: 10.461 },
-            { name: "Martinello Ivan", frazioni: [20], giri: 4, km: 9.937 },
-            { name: "Chiarotto Elisa", frazioni: [7], giri: 3, km: 8.714 },
-            { name: "Rica Ermal", frazioni: [19], giri: 3, km: 8.622 },
-            { name: "Tulissi Irene", frazioni: [4], giri: 3, km: 8.596 },
-            { name: "Basso Francesco", frazioni: [12], giri: 3, km: 7.724 },
-            { name: "Calligaris Jacopo", frazioni: [18], giri: 3, km: 7.517 },
-            { name: "Marchiol Margherita", frazioni: [14], giri: 2, km: 6.799 },
-            { name: "Molinari Chiara", frazioni: [6], giri: 2, km: 5.899 },
-            { name: "Enrione Giulia", frazioni: [10], giri: 2, km: 5.451 },
-            { name: "Tripi Gabriella", frazioni: [11], giri: 2, km: 5.306 },
-            { name: "Ferru' Elisa", frazioni: [9], giri: 2, km: 5.176 },
-            { name: "Proietti Valeria", frazioni: [21], giri: 2, km: 5.137 },
-            { name: "Di Stasio Emanuela", frazioni: [8], giri: 2, km: 5.016 },
-            { name: "Stulin Stefania", frazioni: [2], giri: 2, km: 4.776 }
-          ]
-        },
-        {
-          id: "465",
-          name: "Anestethon 0.75%",
-          shortName: "0.75% (465)",
-          color: "#8b5cf6",
-          giri: 72,
-          km: 197.100,
-          runners: [
-            { name: "Leonardi Giacomo", frazioni: [1, 24], giri: 8, km: 22.560 },
-            { name: "Miorini Iacopo", frazioni: [12], giri: 5, km: 13.312 },
-            { name: "Sbrissa Michele", frazioni: [10], giri: 5, km: 12.607 },
-            { name: "Conzut Davide", frazioni: [18], giri: 5, km: 11.821 },
-            { name: "Barba Vincenzo", frazioni: [5], giri: 4, km: 11.206 },
-            { name: "Boesso Margherita", frazioni: [9], giri: 4, km: 10.041 },
-            { name: "Cencigh Erik", frazioni: [19], giri: 4, km: 10.032 },
-            { name: "Sequalini Riccardo", frazioni: [15], giri: 4, km: 9.431 },
-            { name: "Cecchini Davide", frazioni: [16], giri: 4, km: 9.360 },
-            { name: "Lenardon Giulia", frazioni: [3], giri: 3, km: 9.200 },
-            { name: "Leme Azevedo Isadora", frazioni: [23], giri: 3, km: 7.300 },
-            { name: "Piubello Carlo", frazioni: [2], giri: 2, km: 7.020 },
-            { name: "Della Siega Mara", frazioni: [6], giri: 2, km: 7.020 },
-            { name: "Zoratti Elena", frazioni: [7], giri: 2, km: 7.020 },
-            { name: "Raffaelli Eugenia", frazioni: [14], giri: 2, km: 6.799 },
-            { name: "Bisetto Sabrina", frazioni: [11], giri: 2, km: 6.739 },
-            { name: "Mentil Marta", frazioni: [13], giri: 2, km: 5.760 },
-            { name: "Rossi Paola", frazioni: [4], giri: 2, km: 5.698 },
-            { name: "Rufolo Dolores", frazioni: [21], giri: 2, km: 5.138 },
-            { name: "Zavagno Greta", frazioni: [8], giri: 2, km: 5.014 },
-            { name: "Di Maggio Angelo", frazioni: [22], giri: 2, km: 4.839 },
-            { name: "Morin Marta", frazioni: [17], giri: 2, km: 4.811 },
-            { name: "Schoensberg Marco", frazioni: [20], giri: 1, km: 4.372 }
-          ]
-        },
-        {
-          id: "466",
-          name: "Anestethon 0.9%",
-          shortName: "0.9% (466)",
-          color: "#ef4444",
-          giri: 69,
-          km: 186.549,
-          runners: [
-            { name: "Domini Michele", frazioni: [15, 17, 24], giri: 9, km: 25.413 },
-            { name: "Schneider Samuel", frazioni: [11, 23], giri: 7, km: 19.582 },
-            { name: "Burelli Silvio", frazioni: [18], giri: 5, km: 12.645 },
-            { name: "Gioia Federico", frazioni: [5], giri: 4, km: 10.339 },
-            { name: "Buttazzoni Mattia", frazioni: [1], giri: 4, km: 10.264 },
-            { name: "Colbasso Francesca", frazioni: [3], giri: 4, km: 9.861 },
-            { name: "Guccino Francesca", frazioni: [9], giri: 4, km: 9.733 },
-            { name: "Amendola Ginevra", frazioni: [16], giri: 4, km: 9.360 },
-            { name: "Viola Andrea", frazioni: [7], giri: 3, km: 8.720 },
-            { name: "Ossi Riccardo", frazioni: [8], giri: 3, km: 8.634 },
-            { name: "Di Benedetto Alessandr", frazioni: [12], giri: 3, km: 7.721 },
-            { name: "Tarlao Giada", frazioni: [14], giri: 2, km: 6.799 },
-            { name: "Falzarano Maria Laura", frazioni: [10], giri: 2, km: 6.284 },
-            { name: "Di Maiolo Sebastiano", frazioni: [6], giri: 2, km: 5.899 },
-            { name: "Perotti Elisa", frazioni: [13], giri: 2, km: 5.760 },
-            { name: "Ragalli Giorgio", frazioni: [4], giri: 2, km: 5.702 },
-            { name: "Fantuzzi Francesco", frazioni: [21], giri: 2, km: 5.137 },
-            { name: "Messina Giulia", frazioni: [22], giri: 2, km: 4.796 },
-            { name: "Qualizza Marta", frazioni: [2], giri: 2, km: 4.776 },
-            { name: "Hechich Margherita", frazioni: [19], giri: 2, km: 4.757 },
-            { name: "Furlan Ludovico", frazioni: [20], giri: 1, km: 4.367 }
-          ]
-        },
-        {
-          id: "464",
-          name: "Anestethon 0.375%",
-          shortName: "0.375% (464)",
-          color: "#06b6d4",
-          giri: 69,
-          km: 183.666,
-          runners: [
-            { name: "Grandesso Maria", frazioni: [1, 2, 24], giri: 12, km: 30.682 },
-            { name: "Taverna Nicolo", frazioni: [14, 23], giri: 6, km: 16.310 },
-            { name: "(Nome Non Indicato)", frazioni: [15], giri: 4, km: 9.899 },
-            { name: "Ferrari Samuele", frazioni: [7], giri: 4, km: 9.850 },
-            { name: "Ballotta Silvia", frazioni: [9], giri: 4, km: 9.733 },
-            { name: "Putto Lorenzo", frazioni: [22], giri: 4, km: 9.697 },
-            { name: "Giudice Mattia", frazioni: [5], giri: 4, km: 9.644 },
-            { name: "Buffone Cristiana", frazioni: [16], giri: 4, km: 9.360 },
-            { name: "Marino Valerio", frazioni: [8], giri: 3, km: 8.631 },
-            { name: "Trevisanuto Camilla", frazioni: [12], giri: 3, km: 8.512 },
-            { name: "Manias Fiorella", frazioni: [6], giri: 2, km: 7.020 },
-            { name: "Chessari Flavia", frazioni: [18], giri: 2, km: 6.312 },
-            { name: "Casaluce Simone", frazioni: [13], giri: 2, km: 6.206 },
-            { name: "Galioto Bino", frazioni: [19], giri: 2, km: 5.846 },
-            { name: "Botteon Loris", frazioni: [4], giri: 2, km: 5.698 },
-            { name: "Lorenzini Lorenza", frazioni: [10], giri: 2, km: 5.451 },
-            { name: "Dogareschi Teresa", frazioni: [11], giri: 2, km: 5.305 },
-            { name: "Vazzoler Moira", frazioni: [3], giri: 2, km: 5.206 },
-            { name: "Mazzon Federica", frazioni: [21], giri: 2, km: 5.126 },
-            { name: "Kocina Giorgia", frazioni: [17], giri: 2, km: 4.811 },
-            { name: "Schoensberg Tommaso", frazioni: [20], giri: 1, km: 4.367 }
-          ]
+  {
+    "id": "467",
+    "name": "Anestethon 1%",
+    "shortName": "1% (467)",
+    "color": "#2563eb",
+    "telethonRank": 131,
+    "telethonTotalTeams": 1093,
+    "giri": 85,
+    "km": 229.97,
+    "runners": [
+      {
+        "name": "Simonetti Luca",
+        "sex": "M",
+        "frazioni": [
+          2,
+          13
+        ],
+        "giri": 8,
+        "km": 19.6,
+        "slots": {
+          "2": {
+            "km": 9.672,
+            "giri": 4,
+            "hourPos": 332,
+            "hourTotal": 1080
+          },
+          "13": {
+            "km": 9.928,
+            "giri": 4,
+            "hourPos": 242,
+            "hourTotal": 866
+          }
         }
-      ];
+      },
+      {
+        "name": "Pinosa Riccardo",
+        "sex": "M",
+        "frazioni": [
+          17
+        ],
+        "giri": 6,
+        "km": 14.753,
+        "slots": {
+          "17": {
+            "km": 14.753,
+            "giri": 6,
+            "hourPos": 19,
+            "hourTotal": 930
+          }
+        }
+      },
+      {
+        "name": "Gagno Giulia",
+        "sex": "F",
+        "frazioni": [
+          23
+        ],
+        "giri": 5,
+        "km": 13.291,
+        "slots": {
+          "23": {
+            "km": 13.291,
+            "giri": 5,
+            "hourPos": 44,
+            "hourTotal": 957
+          }
+        }
+      },
+      {
+        "name": "Chiriaco' Paolo",
+        "sex": "M",
+        "frazioni": [
+          1
+        ],
+        "giri": 5,
+        "km": 12.924,
+        "slots": {
+          "1": {
+            "km": 12.924,
+            "giri": 5,
+            "hourPos": 87,
+            "hourTotal": 1091
+          }
+        }
+      },
+      {
+        "name": "Sbrissa Marco",
+        "sex": "M",
+        "frazioni": [
+          10
+        ],
+        "giri": 5,
+        "km": 12.554,
+        "slots": {
+          "10": {
+            "km": 12.554,
+            "giri": 5,
+            "hourPos": 53,
+            "hourTotal": 951
+          }
+        }
+      },
+      {
+        "name": "Zanini Dalila",
+        "sex": "F",
+        "frazioni": [
+          18
+        ],
+        "giri": 4,
+        "km": 11.7,
+        "slots": {
+          "18": {
+            "km": 11.7,
+            "giri": 4,
+            "hourPos": 116,
+            "hourTotal": 942
+          }
+        }
+      },
+      {
+        "name": "Poles Alessandro",
+        "sex": "M",
+        "frazioni": [
+          21
+        ],
+        "giri": 4,
+        "km": 11.5,
+        "slots": {
+          "21": {
+            "km": 11.5,
+            "giri": 4,
+            "hourPos": 138,
+            "hourTotal": 969
+          }
+        }
+      },
+      {
+        "name": "Fontanini Roberta",
+        "sex": "F",
+        "frazioni": [
+          19
+        ],
+        "giri": 4,
+        "km": 11.005,
+        "slots": {
+          "19": {
+            "km": 11.005,
+            "giri": 4,
+            "hourPos": 178,
+            "hourTotal": 970
+          }
+        }
+      },
+      {
+        "name": "Fattori Emiliano",
+        "sex": "M",
+        "frazioni": [
+          22
+        ],
+        "giri": 4,
+        "km": 10.797,
+        "slots": {
+          "22": {
+            "km": 10.797,
+            "giri": 4,
+            "hourPos": 195,
+            "hourTotal": 967
+          }
+        }
+      },
+      {
+        "name": "Melchioretto Giulia",
+        "sex": "F",
+        "frazioni": [
+          20,
+          24
+        ],
+        "giri": 3,
+        "km": 10.778,
+        "slots": {
+          "20": {
+            "km": 4.367,
+            "giri": 1,
+            "hourPos": 1035,
+            "hourTotal": 974
+          },
+          "24": {
+            "km": 6.411,
+            "giri": 2,
+            "hourPos": 660,
+            "hourTotal": 952
+          }
+        }
+      },
+      {
+        "name": "Qualizza Caterina",
+        "sex": "F",
+        "frazioni": [
+          5
+        ],
+        "giri": 4,
+        "km": 10.324,
+        "slots": {
+          "5": {
+            "km": 10.324,
+            "giri": 4,
+            "hourPos": 229,
+            "hourTotal": 1071
+          }
+        }
+      },
+      {
+        "name": "Pertoldi Alessia",
+        "sex": "F",
+        "frazioni": [
+          9
+        ],
+        "giri": 4,
+        "km": 10.041,
+        "slots": {
+          "9": {
+            "km": 10.041,
+            "giri": 4,
+            "hourPos": 262,
+            "hourTotal": 1071
+          }
+        }
+      },
+      {
+        "name": "Tonazzi Stefania",
+        "sex": "F",
+        "frazioni": [
+          16
+        ],
+        "giri": 4,
+        "km": 9.957,
+        "slots": {
+          "16": {
+            "km": 9.957,
+            "giri": 4,
+            "hourPos": 271,
+            "hourTotal": 915
+          }
+        }
+      },
+      {
+        "name": "Brussa Alessandro",
+        "sex": "M",
+        "frazioni": [
+          15
+        ],
+        "giri": 4,
+        "km": 9.899,
+        "slots": {
+          "15": {
+            "km": 9.899,
+            "giri": 4,
+            "hourPos": 234,
+            "hourTotal": 890
+          }
+        }
+      },
+      {
+        "name": "Cristin Andrea",
+        "sex": "M",
+        "frazioni": [
+          14
+        ],
+        "giri": 3,
+        "km": 9.01,
+        "slots": {
+          "14": {
+            "km": 9.01,
+            "giri": 3,
+            "hourPos": 362,
+            "hourTotal": 866
+          }
+        }
+      },
+      {
+        "name": "Sartori Marco",
+        "sex": "M",
+        "frazioni": [
+          8
+        ],
+        "giri": 3,
+        "km": 8.634,
+        "slots": {
+          "8": {
+            "km": 8.634,
+            "giri": 3,
+            "hourPos": 422,
+            "hourTotal": 1067
+          }
+        }
+      },
+      {
+        "name": "Borghetti Matteo",
+        "sex": "M",
+        "frazioni": [
+          3
+        ],
+        "giri": 3,
+        "km": 8.602,
+        "slots": {
+          "3": {
+            "km": 8.602,
+            "giri": 3,
+            "hourPos": 433,
+            "hourTotal": 1081
+          }
+        }
+      },
+      {
+        "name": "Lovino Susanna",
+        "sex": "F",
+        "frazioni": [
+          12
+        ],
+        "giri": 3,
+        "km": 8.512,
+        "slots": {
+          "12": {
+            "km": 8.512,
+            "giri": 3,
+            "hourPos": 432,
+            "hourTotal": 913
+          }
+        }
+      },
+      {
+        "name": "Nazzi Chiara",
+        "sex": "F",
+        "frazioni": [
+          7
+        ],
+        "giri": 3,
+        "km": 8.064,
+        "slots": {
+          "7": {
+            "km": 8.064,
+            "giri": 3,
+            "hourPos": 460,
+            "hourTotal": 1072
+          }
+        }
+      },
+      {
+        "name": "Zorattin Alida",
+        "sex": "F",
+        "frazioni": [
+          6
+        ],
+        "giri": 2,
+        "km": 7.02,
+        "slots": {
+          "6": {
+            "km": 7.02,
+            "giri": 2,
+            "hourPos": 612,
+            "hourTotal": 1078
+          }
+        }
+      },
+      {
+        "name": "Dell'Aquila Anna",
+        "sex": "F",
+        "frazioni": [
+          4
+        ],
+        "giri": 2,
+        "km": 5.702,
+        "slots": {
+          "4": {
+            "km": 5.702,
+            "giri": 2,
+            "hourPos": 870,
+            "hourTotal": 1082
+          }
+        }
+      },
+      {
+        "name": "Lugano Manuela",
+        "sex": "F",
+        "frazioni": [
+          11
+        ],
+        "giri": 2,
+        "km": 5.303,
+        "slots": {
+          "11": {
+            "km": 5.303,
+            "giri": 2,
+            "hourPos": 895,
+            "hourTotal": 925
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "468",
+    "name": "Anestethon 2%",
+    "shortName": "2% (468)",
+    "color": "#10b981",
+    "telethonRank": 174,
+    "telethonTotalTeams": 1093,
+    "giri": 82,
+    "km": 221.177,
+    "runners": [
+      {
+        "name": "Menegale Giulia",
+        "sex": "F",
+        "frazioni": [
+          12,
+          19
+        ],
+        "giri": 9,
+        "km": 23.334,
+        "slots": {
+          "12": {
+            "km": 8.512,
+            "giri": 3,
+            "hourPos": 431,
+            "hourTotal": 913
+          },
+          "19": {
+            "km": 14.822,
+            "giri": 6,
+            "hourPos": 22,
+            "hourTotal": 970
+          }
+        }
+      },
+      {
+        "name": "Chittaro Martina",
+        "sex": "F",
+        "frazioni": [
+          17,
+          18
+        ],
+        "giri": 6,
+        "km": 16.568,
+        "slots": {
+          "17": {
+            "km": 10.258,
+            "giri": 4,
+            "hourPos": 267,
+            "hourTotal": 930
+          },
+          "18": {
+            "km": 6.31,
+            "giri": 2,
+            "hourPos": 683,
+            "hourTotal": 942
+          }
+        }
+      },
+      {
+        "name": "Chersini Gabriele",
+        "sex": "M",
+        "frazioni": [
+          24
+        ],
+        "giri": 6,
+        "km": 14.646,
+        "slots": {
+          "24": {
+            "km": 14.646,
+            "giri": 6,
+            "hourPos": 22,
+            "hourTotal": 952
+          }
+        }
+      },
+      {
+        "name": "Bortolot Marco",
+        "sex": "M",
+        "frazioni": [
+          23
+        ],
+        "giri": 5,
+        "km": 13.291,
+        "slots": {
+          "23": {
+            "km": 13.291,
+            "giri": 5,
+            "hourPos": 43,
+            "hourTotal": 957
+          }
+        }
+      },
+      {
+        "name": "Spanu Riccardo",
+        "sex": "M",
+        "frazioni": [
+          16
+        ],
+        "giri": 5,
+        "km": 12.615,
+        "slots": {
+          "16": {
+            "km": 12.615,
+            "giri": 5,
+            "hourPos": 56,
+            "hourTotal": 915
+          }
+        }
+      },
+      {
+        "name": "Ronco Benedetta",
+        "sex": "F",
+        "frazioni": [
+          5
+        ],
+        "giri": 5,
+        "km": 12.11,
+        "slots": {
+          "5": {
+            "km": 12.11,
+            "giri": 5,
+            "hourPos": 96,
+            "hourTotal": 1071
+          }
+        }
+      },
+      {
+        "name": "Sandri Michela",
+        "sex": "F",
+        "frazioni": [
+          3
+        ],
+        "giri": 4,
+        "km": 11.342,
+        "slots": {
+          "3": {
+            "km": 11.342,
+            "giri": 4,
+            "hourPos": 155,
+            "hourTotal": 1081
+          }
+        }
+      },
+      {
+        "name": "Bettoli Martina",
+        "sex": "F",
+        "frazioni": [
+          6
+        ],
+        "giri": 4,
+        "km": 11.008,
+        "slots": {
+          "6": {
+            "km": 11.008,
+            "giri": 4,
+            "hourPos": 173,
+            "hourTotal": 1078
+          }
+        }
+      },
+      {
+        "name": "Petris Emanuele",
+        "sex": "M",
+        "frazioni": [
+          11
+        ],
+        "giri": 4,
+        "km": 10.908,
+        "slots": {
+          "11": {
+            "km": 10.908,
+            "giri": 4,
+            "hourPos": 199,
+            "hourTotal": 925
+          }
+        }
+      },
+      {
+        "name": "Gremese Gilberto",
+        "sex": "M",
+        "frazioni": [
+          21
+        ],
+        "giri": 4,
+        "km": 10.842,
+        "slots": {
+          "21": {
+            "km": 10.842,
+            "giri": 4,
+            "hourPos": 194,
+            "hourTotal": 969
+          }
+        }
+      },
+      {
+        "name": "Comuzzi Matteo",
+        "sex": "M",
+        "frazioni": [
+          8
+        ],
+        "giri": 4,
+        "km": 10.783,
+        "slots": {
+          "8": {
+            "km": 10.783,
+            "giri": 4,
+            "hourPos": 210,
+            "hourTotal": 1067
+          }
+        }
+      },
+      {
+        "name": "Mantese Sabina",
+        "sex": "F",
+        "frazioni": [
+          4
+        ],
+        "giri": 4,
+        "km": 10.223,
+        "slots": {
+          "4": {
+            "km": 10.223,
+            "giri": 4,
+            "hourPos": 289,
+            "hourTotal": 1082
+          }
+        }
+      },
+      {
+        "name": "Magli Arianna Lucia",
+        "sex": "F",
+        "frazioni": [
+          1
+        ],
+        "giri": 3,
+        "km": 9.061,
+        "slots": {
+          "1": {
+            "km": 9.061,
+            "giri": 3,
+            "hourPos": 463,
+            "hourTotal": 1091
+          }
+        }
+      },
+      {
+        "name": "Malisano Ivano",
+        "sex": "M",
+        "frazioni": [
+          15
+        ],
+        "giri": 3,
+        "km": 8.994,
+        "slots": {
+          "15": {
+            "km": 8.994,
+            "giri": 3,
+            "hourPos": 320,
+            "hourTotal": 890
+          }
+        }
+      },
+      {
+        "name": "Maistrello Flavia",
+        "sex": "F",
+        "frazioni": [
+          7
+        ],
+        "giri": 3,
+        "km": 8.066,
+        "slots": {
+          "7": {
+            "km": 8.066,
+            "giri": 3,
+            "hourPos": 459,
+            "hourTotal": 1072
+          }
+        }
+      },
+      {
+        "name": "Montanar Valentina",
+        "sex": "F",
+        "frazioni": [
+          10
+        ],
+        "giri": 2,
+        "km": 6.284,
+        "slots": {
+          "10": {
+            "km": 6.284,
+            "giri": 2,
+            "hourPos": 729,
+            "hourTotal": 951
+          }
+        }
+      },
+      {
+        "name": "Turchet Samuele",
+        "sex": "M",
+        "frazioni": [
+          13
+        ],
+        "giri": 2,
+        "km": 6.21,
+        "slots": {
+          "13": {
+            "km": 6.21,
+            "giri": 2,
+            "hourPos": 622,
+            "hourTotal": 866
+          }
+        }
+      },
+      {
+        "name": "Comisso Giancarlo",
+        "sex": "M",
+        "frazioni": [
+          22
+        ],
+        "giri": 2,
+        "km": 5.318,
+        "slots": {
+          "22": {
+            "km": 5.318,
+            "giri": 2,
+            "hourPos": 905,
+            "hourTotal": 967
+          }
+        }
+      },
+      {
+        "name": "Kriznic Sandra",
+        "sex": "F",
+        "frazioni": [
+          14
+        ],
+        "giri": 2,
+        "km": 5.286,
+        "slots": {
+          "14": {
+            "km": 5.286,
+            "giri": 2,
+            "hourPos": 835,
+            "hourTotal": 866
+          }
+        }
+      },
+      {
+        "name": "Aldegheri Giovanni",
+        "sex": "M",
+        "frazioni": [
+          9
+        ],
+        "giri": 2,
+        "km": 5.176,
+        "slots": {
+          "9": {
+            "km": 5.176,
+            "giri": 2,
+            "hourPos": 988,
+            "hourTotal": 1071
+          }
+        }
+      },
+      {
+        "name": "Vogrig Erika",
+        "sex": "F",
+        "frazioni": [
+          2
+        ],
+        "giri": 2,
+        "km": 4.776,
+        "slots": {
+          "2": {
+            "km": 4.776,
+            "giri": 2,
+            "hourPos": 1033,
+            "hourTotal": 1080
+          }
+        }
+      },
+      {
+        "name": "Zanatta Daniele",
+        "sex": "M",
+        "frazioni": [
+          20
+        ],
+        "giri": 1,
+        "km": 4.336,
+        "slots": {
+          "20": {
+            "km": 4.336,
+            "giri": 1,
+            "hourPos": 1044,
+            "hourTotal": 974
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "469",
+    "name": "Anestethon 8.4%",
+    "shortName": "8.4% (469)",
+    "color": "#f59e0b",
+    "telethonRank": 297,
+    "telethonTotalTeams": 1093,
+    "giri": 76,
+    "km": 204.408,
+    "runners": [
+      {
+        "name": "Pravisani Alice",
+        "sex": "F",
+        "frazioni": [
+          16,
+          17,
+          24
+        ],
+        "giri": 8,
+        "km": 23.674,
+        "slots": {
+          "16": {
+            "km": 8.602,
+            "giri": 3,
+            "hourPos": 406,
+            "hourTotal": 915
+          },
+          "17": {
+            "km": 6.158,
+            "giri": 2,
+            "hourPos": 712,
+            "hourTotal": 930
+          },
+          "24": {
+            "km": 8.914,
+            "giri": 3,
+            "hourPos": 350,
+            "hourTotal": 952
+          }
+        }
+      },
+      {
+        "name": "Taucer Denis",
+        "sex": "M",
+        "frazioni": [
+          1
+        ],
+        "giri": 5,
+        "km": 13.97,
+        "slots": {
+          "1": {
+            "km": 13.97,
+            "giri": 5,
+            "hourPos": 50,
+            "hourTotal": 1091
+          }
+        }
+      },
+      {
+        "name": "Simeoni Gabriele",
+        "sex": "M",
+        "frazioni": [
+          15
+        ],
+        "giri": 5,
+        "km": 13.684,
+        "slots": {
+          "15": {
+            "km": 13.684,
+            "giri": 5,
+            "hourPos": 24,
+            "hourTotal": 890
+          }
+        }
+      },
+      {
+        "name": "Lirussi Kevin",
+        "sex": "M",
+        "frazioni": [
+          5
+        ],
+        "giri": 5,
+        "km": 13.474,
+        "slots": {
+          "5": {
+            "km": 13.474,
+            "giri": 5,
+            "hourPos": 38,
+            "hourTotal": 1071
+          }
+        }
+      },
+      {
+        "name": "Ganss Astrid",
+        "sex": "F",
+        "frazioni": [
+          13
+        ],
+        "giri": 5,
+        "km": 11.892,
+        "slots": {
+          "13": {
+            "km": 11.892,
+            "giri": 5,
+            "hourPos": 98,
+            "hourTotal": 866
+          }
+        }
+      },
+      {
+        "name": "Raffaelli Beatrice",
+        "sex": "F",
+        "frazioni": [
+          23
+        ],
+        "giri": 5,
+        "km": 11.769,
+        "slots": {
+          "23": {
+            "km": 11.769,
+            "giri": 5,
+            "hourPos": 106,
+            "hourTotal": 957
+          }
+        }
+      },
+      {
+        "name": "Brandolin Valentina",
+        "sex": "F",
+        "frazioni": [
+          3
+        ],
+        "giri": 4,
+        "km": 10.814,
+        "slots": {
+          "3": {
+            "km": 10.814,
+            "giri": 4,
+            "hourPos": 201,
+            "hourTotal": 1081
+          }
+        }
+      },
+      {
+        "name": "Biondo Federica",
+        "sex": "F",
+        "frazioni": [
+          22
+        ],
+        "giri": 4,
+        "km": 10.461,
+        "slots": {
+          "22": {
+            "km": 10.461,
+            "giri": 4,
+            "hourPos": 238,
+            "hourTotal": 967
+          }
+        }
+      },
+      {
+        "name": "Martinello Ivan",
+        "sex": "M",
+        "frazioni": [
+          20
+        ],
+        "giri": 4,
+        "km": 9.937,
+        "slots": {
+          "20": {
+            "km": 9.937,
+            "giri": 4,
+            "hourPos": 291,
+            "hourTotal": 974
+          }
+        }
+      },
+      {
+        "name": "Chiarotto Elisa",
+        "sex": "F",
+        "frazioni": [
+          7
+        ],
+        "giri": 3,
+        "km": 8.714,
+        "slots": {
+          "7": {
+            "km": 8.714,
+            "giri": 3,
+            "hourPos": 407,
+            "hourTotal": 1072
+          }
+        }
+      },
+      {
+        "name": "Rica Ermal",
+        "sex": "M",
+        "frazioni": [
+          19
+        ],
+        "giri": 3,
+        "km": 8.622,
+        "slots": {
+          "19": {
+            "km": 8.622,
+            "giri": 3,
+            "hourPos": 403,
+            "hourTotal": 970
+          }
+        }
+      },
+      {
+        "name": "Tulissi Irene",
+        "sex": "F",
+        "frazioni": [
+          4
+        ],
+        "giri": 3,
+        "km": 8.596,
+        "slots": {
+          "4": {
+            "km": 8.596,
+            "giri": 3,
+            "hourPos": 474,
+            "hourTotal": 1082
+          }
+        }
+      },
+      {
+        "name": "Basso Francesco",
+        "sex": "M",
+        "frazioni": [
+          12
+        ],
+        "giri": 3,
+        "km": 7.724,
+        "slots": {
+          "12": {
+            "km": 7.724,
+            "giri": 3,
+            "hourPos": 520,
+            "hourTotal": 913
+          }
+        }
+      },
+      {
+        "name": "Calligaris Jacopo",
+        "sex": "M",
+        "frazioni": [
+          18
+        ],
+        "giri": 3,
+        "km": 7.517,
+        "slots": {
+          "18": {
+            "km": 7.517,
+            "giri": 3,
+            "hourPos": 512,
+            "hourTotal": 942
+          }
+        }
+      },
+      {
+        "name": "Marchiol Margherita",
+        "sex": "F",
+        "frazioni": [
+          14
+        ],
+        "giri": 2,
+        "km": 6.799,
+        "slots": {
+          "14": {
+            "km": 6.799,
+            "giri": 2,
+            "hourPos": 573,
+            "hourTotal": 866
+          }
+        }
+      },
+      {
+        "name": "Molinari Chiara",
+        "sex": "F",
+        "frazioni": [
+          6
+        ],
+        "giri": 2,
+        "km": 5.899,
+        "slots": {
+          "6": {
+            "km": 5.899,
+            "giri": 2,
+            "hourPos": 787,
+            "hourTotal": 1078
+          }
+        }
+      },
+      {
+        "name": "Enrione Giulia",
+        "sex": "F",
+        "frazioni": [
+          10
+        ],
+        "giri": 2,
+        "km": 5.451,
+        "slots": {
+          "10": {
+            "km": 5.451,
+            "giri": 2,
+            "hourPos": 864,
+            "hourTotal": 951
+          }
+        }
+      },
+      {
+        "name": "Tripi Gabriella",
+        "sex": "F",
+        "frazioni": [
+          11
+        ],
+        "giri": 2,
+        "km": 5.306,
+        "slots": {
+          "11": {
+            "km": 5.306,
+            "giri": 2,
+            "hourPos": 893,
+            "hourTotal": 925
+          }
+        }
+      },
+      {
+        "name": "Ferru' Elisa",
+        "sex": "F",
+        "frazioni": [
+          9
+        ],
+        "giri": 2,
+        "km": 5.176,
+        "slots": {
+          "9": {
+            "km": 5.176,
+            "giri": 2,
+            "hourPos": 989,
+            "hourTotal": 1071
+          }
+        }
+      },
+      {
+        "name": "Proietti Valeria",
+        "sex": "F",
+        "frazioni": [
+          21
+        ],
+        "giri": 2,
+        "km": 5.137,
+        "slots": {
+          "21": {
+            "km": 5.137,
+            "giri": 2,
+            "hourPos": 958,
+            "hourTotal": 969
+          }
+        }
+      },
+      {
+        "name": "Di Stasio Emanuela",
+        "sex": "F",
+        "frazioni": [
+          8
+        ],
+        "giri": 2,
+        "km": 5.016,
+        "slots": {
+          "8": {
+            "km": 5.016,
+            "giri": 2,
+            "hourPos": 1017,
+            "hourTotal": 1067
+          }
+        }
+      },
+      {
+        "name": "Stulin Stefania",
+        "sex": "F",
+        "frazioni": [
+          2
+        ],
+        "giri": 2,
+        "km": 4.776,
+        "slots": {
+          "2": {
+            "km": 4.776,
+            "giri": 2,
+            "hourPos": 1031,
+            "hourTotal": 1080
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "465",
+    "name": "Anestethon 0.75%",
+    "shortName": "0.75% (465)",
+    "color": "#8b5cf6",
+    "telethonRank": 357,
+    "telethonTotalTeams": 1093,
+    "giri": 72,
+    "km": 198.34,
+    "runners": [
+      {
+        "name": "Leonardi Giacomo",
+        "sex": "M",
+        "frazioni": [
+          1,
+          24
+        ],
+        "giri": 8,
+        "km": 22.56,
+        "slots": {
+          "1": {
+            "km": 13.2,
+            "giri": 5,
+            "hourPos": 72,
+            "hourTotal": 1091
+          },
+          "24": {
+            "km": 9.36,
+            "giri": 3,
+            "hourPos": 321,
+            "hourTotal": 952
+          }
+        }
+      },
+      {
+        "name": "Miorini Iacopo",
+        "sex": "M",
+        "frazioni": [
+          12
+        ],
+        "giri": 5,
+        "km": 13.312,
+        "slots": {
+          "12": {
+            "km": 13.312,
+            "giri": 5,
+            "hourPos": 49,
+            "hourTotal": 913
+          }
+        }
+      },
+      {
+        "name": "Sbrissa Michele",
+        "sex": "M",
+        "frazioni": [
+          10
+        ],
+        "giri": 5,
+        "km": 12.607,
+        "slots": {
+          "10": {
+            "km": 12.607,
+            "giri": 5,
+            "hourPos": 52,
+            "hourTotal": 951
+          }
+        }
+      },
+      {
+        "name": "Conzut Davide",
+        "sex": "M",
+        "frazioni": [
+          18
+        ],
+        "giri": 5,
+        "km": 11.821,
+        "slots": {
+          "18": {
+            "km": 11.821,
+            "giri": 5,
+            "hourPos": 106,
+            "hourTotal": 942
+          }
+        }
+      },
+      {
+        "name": "Barba Vincenzo",
+        "sex": "M",
+        "frazioni": [
+          5
+        ],
+        "giri": 4,
+        "km": 11.206,
+        "slots": {
+          "5": {
+            "km": 11.206,
+            "giri": 4,
+            "hourPos": 159,
+            "hourTotal": 1071
+          }
+        }
+      },
+      {
+        "name": "Cecchini Davide",
+        "sex": "M",
+        "frazioni": [
+          16
+        ],
+        "giri": 4,
+        "km": 10.6,
+        "slots": {
+          "16": {
+            "km": 10.6,
+            "giri": 4,
+            "hourPos": 211,
+            "hourTotal": 915
+          }
+        }
+      },
+      {
+        "name": "Boesso Margherita",
+        "sex": "F",
+        "frazioni": [
+          9
+        ],
+        "giri": 4,
+        "km": 10.041,
+        "slots": {
+          "9": {
+            "km": 10.041,
+            "giri": 4,
+            "hourPos": 263,
+            "hourTotal": 1071
+          }
+        }
+      },
+      {
+        "name": "Cencigh Erik",
+        "sex": "M",
+        "frazioni": [
+          19
+        ],
+        "giri": 4,
+        "km": 10.032,
+        "slots": {
+          "19": {
+            "km": 10.032,
+            "giri": 4,
+            "hourPos": 271,
+            "hourTotal": 970
+          }
+        }
+      },
+      {
+        "name": "Sequalini Riccardo",
+        "sex": "M",
+        "frazioni": [
+          15
+        ],
+        "giri": 4,
+        "km": 9.431,
+        "slots": {
+          "15": {
+            "km": 9.431,
+            "giri": 4,
+            "hourPos": 280,
+            "hourTotal": 890
+          }
+        }
+      },
+      {
+        "name": "Lenardon Giulia",
+        "sex": "F",
+        "frazioni": [
+          3
+        ],
+        "giri": 3,
+        "km": 9.2,
+        "slots": {
+          "3": {
+            "km": 9.2,
+            "giri": 3,
+            "hourPos": 379,
+            "hourTotal": 1081
+          }
+        }
+      },
+      {
+        "name": "Leme Azevedo Isadora",
+        "sex": "F",
+        "frazioni": [
+          23
+        ],
+        "giri": 3,
+        "km": 7.3,
+        "slots": {
+          "23": {
+            "km": 7.3,
+            "giri": 3,
+            "hourPos": 526,
+            "hourTotal": 957
+          }
+        }
+      },
+      {
+        "name": "Piubello Carlo",
+        "sex": "M",
+        "frazioni": [
+          2
+        ],
+        "giri": 2,
+        "km": 7.02,
+        "slots": {
+          "2": {
+            "km": 7.02,
+            "giri": 2,
+            "hourPos": 637,
+            "hourTotal": 1080
+          }
+        }
+      },
+      {
+        "name": "Della Siega Mara",
+        "sex": "F",
+        "frazioni": [
+          6
+        ],
+        "giri": 2,
+        "km": 7.02,
+        "slots": {
+          "6": {
+            "km": 7.02,
+            "giri": 2,
+            "hourPos": 614,
+            "hourTotal": 1078
+          }
+        }
+      },
+      {
+        "name": "Zoratti Elena",
+        "sex": "F",
+        "frazioni": [
+          7
+        ],
+        "giri": 2,
+        "km": 7.02,
+        "slots": {
+          "7": {
+            "km": 7.02,
+            "giri": 2,
+            "hourPos": 615,
+            "hourTotal": 1072
+          }
+        }
+      },
+      {
+        "name": "Raffaelli Eugenia",
+        "sex": "F",
+        "frazioni": [
+          14
+        ],
+        "giri": 2,
+        "km": 6.799,
+        "slots": {
+          "14": {
+            "km": 6.799,
+            "giri": 2,
+            "hourPos": 574,
+            "hourTotal": 866
+          }
+        }
+      },
+      {
+        "name": "Bisetto Sabrina",
+        "sex": "F",
+        "frazioni": [
+          11
+        ],
+        "giri": 2,
+        "km": 6.739,
+        "slots": {
+          "11": {
+            "km": 6.739,
+            "giri": 2,
+            "hourPos": 645,
+            "hourTotal": 925
+          }
+        }
+      },
+      {
+        "name": "Mentil Marta",
+        "sex": "F",
+        "frazioni": [
+          13
+        ],
+        "giri": 2,
+        "km": 5.76,
+        "slots": {
+          "13": {
+            "km": 5.76,
+            "giri": 2,
+            "hourPos": 715,
+            "hourTotal": 866
+          }
+        }
+      },
+      {
+        "name": "Rossi Paola",
+        "sex": "F",
+        "frazioni": [
+          4
+        ],
+        "giri": 2,
+        "km": 5.698,
+        "slots": {
+          "4": {
+            "km": 5.698,
+            "giri": 2,
+            "hourPos": 872,
+            "hourTotal": 1082
+          }
+        }
+      },
+      {
+        "name": "Rufolo Dolores",
+        "sex": "F",
+        "frazioni": [
+          21
+        ],
+        "giri": 2,
+        "km": 5.138,
+        "slots": {
+          "21": {
+            "km": 5.138,
+            "giri": 2,
+            "hourPos": 956,
+            "hourTotal": 969
+          }
+        }
+      },
+      {
+        "name": "Zavagno Greta",
+        "sex": "F",
+        "frazioni": [
+          8
+        ],
+        "giri": 2,
+        "km": 5.014,
+        "slots": {
+          "8": {
+            "km": 5.014,
+            "giri": 2,
+            "hourPos": 1018,
+            "hourTotal": 1067
+          }
+        }
+      },
+      {
+        "name": "Di Maggio Angelo",
+        "sex": "M",
+        "frazioni": [
+          22
+        ],
+        "giri": 2,
+        "km": 4.839,
+        "slots": {
+          "22": {
+            "km": 4.839,
+            "giri": 2,
+            "hourPos": 1003,
+            "hourTotal": 967
+          }
+        }
+      },
+      {
+        "name": "Morin Marta",
+        "sex": "F",
+        "frazioni": [
+          17
+        ],
+        "giri": 2,
+        "km": 4.811,
+        "slots": {
+          "17": {
+            "km": 4.811,
+            "giri": 2,
+            "hourPos": 981,
+            "hourTotal": 930
+          }
+        }
+      },
+      {
+        "name": "Schoensberg Marco",
+        "sex": "M",
+        "frazioni": [
+          20
+        ],
+        "giri": 1,
+        "km": 4.372,
+        "slots": {
+          "20": {
+            "km": 4.372,
+            "giri": 1,
+            "hourPos": 1034,
+            "hourTotal": 974
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "466",
+    "name": "Anestethon 0.9%",
+    "shortName": "0.9% (466)",
+    "color": "#ef4444",
+    "telethonRank": 494,
+    "telethonTotalTeams": 1093,
+    "giri": 69,
+    "km": 186.74,
+    "runners": [
+      {
+        "name": "Domini Michele",
+        "sex": "M",
+        "frazioni": [
+          15,
+          17,
+          24
+        ],
+        "giri": 9,
+        "km": 25.413,
+        "slots": {
+          "15": {
+            "km": 10.343,
+            "giri": 4,
+            "hourPos": 197,
+            "hourTotal": 890
+          },
+          "17": {
+            "km": 6.156,
+            "giri": 2,
+            "hourPos": 714,
+            "hourTotal": 930
+          },
+          "24": {
+            "km": 8.914,
+            "giri": 3,
+            "hourPos": 351,
+            "hourTotal": 952
+          }
+        }
+      },
+      {
+        "name": "Schneider Samuel",
+        "sex": "M",
+        "frazioni": [
+          11,
+          23
+        ],
+        "giri": 7,
+        "km": 19.582,
+        "slots": {
+          "11": {
+            "km": 10.566,
+            "giri": 4,
+            "hourPos": 246,
+            "hourTotal": 925
+          },
+          "23": {
+            "km": 9.016,
+            "giri": 3,
+            "hourPos": 335,
+            "hourTotal": 957
+          }
+        }
+      },
+      {
+        "name": "Burelli Silvio",
+        "sex": "M",
+        "frazioni": [
+          18
+        ],
+        "giri": 5,
+        "km": 12.645,
+        "slots": {
+          "18": {
+            "km": 12.645,
+            "giri": 5,
+            "hourPos": 68,
+            "hourTotal": 942
+          }
+        }
+      },
+      {
+        "name": "Gioia Federico",
+        "sex": "M",
+        "frazioni": [
+          5
+        ],
+        "giri": 4,
+        "km": 10.339,
+        "slots": {
+          "5": {
+            "km": 10.339,
+            "giri": 4,
+            "hourPos": 225,
+            "hourTotal": 1071
+          }
+        }
+      },
+      {
+        "name": "Buttazzoni Mattia",
+        "sex": "M",
+        "frazioni": [
+          1
+        ],
+        "giri": 4,
+        "km": 10.264,
+        "slots": {
+          "1": {
+            "km": 10.264,
+            "giri": 4,
+            "hourPos": 333,
+            "hourTotal": 1091
+          }
+        }
+      },
+      {
+        "name": "Colbasso Francesca",
+        "sex": "F",
+        "frazioni": [
+          3
+        ],
+        "giri": 4,
+        "km": 9.861,
+        "slots": {
+          "3": {
+            "km": 9.861,
+            "giri": 4,
+            "hourPos": 300,
+            "hourTotal": 1081
+          }
+        }
+      },
+      {
+        "name": "Guccino Francesca",
+        "sex": "F",
+        "frazioni": [
+          9
+        ],
+        "giri": 4,
+        "km": 9.733,
+        "slots": {
+          "9": {
+            "km": 9.733,
+            "giri": 4,
+            "hourPos": 296,
+            "hourTotal": 1071
+          }
+        }
+      },
+      {
+        "name": "Amendola Ginevra",
+        "sex": "F",
+        "frazioni": [
+          16
+        ],
+        "giri": 4,
+        "km": 9.551,
+        "slots": {
+          "16": {
+            "km": 9.551,
+            "giri": 4,
+            "hourPos": 320,
+            "hourTotal": 915
+          }
+        }
+      },
+      {
+        "name": "Viola Andrea",
+        "sex": "M",
+        "frazioni": [
+          7
+        ],
+        "giri": 3,
+        "km": 8.72,
+        "slots": {
+          "7": {
+            "km": 8.72,
+            "giri": 3,
+            "hourPos": 406,
+            "hourTotal": 1072
+          }
+        }
+      },
+      {
+        "name": "Ossi Riccardo",
+        "sex": "M",
+        "frazioni": [
+          8
+        ],
+        "giri": 3,
+        "km": 8.634,
+        "slots": {
+          "8": {
+            "km": 8.634,
+            "giri": 3,
+            "hourPos": 421,
+            "hourTotal": 1067
+          }
+        }
+      },
+      {
+        "name": "Di Benedetto Alessandr",
+        "sex": "M",
+        "frazioni": [
+          12
+        ],
+        "giri": 3,
+        "km": 7.721,
+        "slots": {
+          "12": {
+            "km": 7.721,
+            "giri": 3,
+            "hourPos": 521,
+            "hourTotal": 913
+          }
+        }
+      },
+      {
+        "name": "Tarlao Giada",
+        "sex": "F",
+        "frazioni": [
+          14
+        ],
+        "giri": 2,
+        "km": 6.799,
+        "slots": {
+          "14": {
+            "km": 6.799,
+            "giri": 2,
+            "hourPos": 575,
+            "hourTotal": 866
+          }
+        }
+      },
+      {
+        "name": "Falzarano Maria Laura",
+        "sex": "F",
+        "frazioni": [
+          10
+        ],
+        "giri": 2,
+        "km": 6.284,
+        "slots": {
+          "10": {
+            "km": 6.284,
+            "giri": 2,
+            "hourPos": 728,
+            "hourTotal": 951
+          }
+        }
+      },
+      {
+        "name": "Di Maiolo Sebastiano",
+        "sex": "M",
+        "frazioni": [
+          6
+        ],
+        "giri": 2,
+        "km": 5.899,
+        "slots": {
+          "6": {
+            "km": 5.899,
+            "giri": 2,
+            "hourPos": 786,
+            "hourTotal": 1078
+          }
+        }
+      },
+      {
+        "name": "Perotti Elisa",
+        "sex": "F",
+        "frazioni": [
+          13
+        ],
+        "giri": 2,
+        "km": 5.76,
+        "slots": {
+          "13": {
+            "km": 5.76,
+            "giri": 2,
+            "hourPos": 714,
+            "hourTotal": 866
+          }
+        }
+      },
+      {
+        "name": "Ragalli Giorgio",
+        "sex": "M",
+        "frazioni": [
+          4
+        ],
+        "giri": 2,
+        "km": 5.702,
+        "slots": {
+          "4": {
+            "km": 5.702,
+            "giri": 2,
+            "hourPos": 871,
+            "hourTotal": 1082
+          }
+        }
+      },
+      {
+        "name": "Fantuzzi Francesco",
+        "sex": "M",
+        "frazioni": [
+          21
+        ],
+        "giri": 2,
+        "km": 5.137,
+        "slots": {
+          "21": {
+            "km": 5.137,
+            "giri": 2,
+            "hourPos": 957,
+            "hourTotal": 969
+          }
+        }
+      },
+      {
+        "name": "Messina Giulia",
+        "sex": "F",
+        "frazioni": [
+          22
+        ],
+        "giri": 2,
+        "km": 4.796,
+        "slots": {
+          "22": {
+            "km": 4.796,
+            "giri": 2,
+            "hourPos": 1008,
+            "hourTotal": 967
+          }
+        }
+      },
+      {
+        "name": "Qualizza Marta",
+        "sex": "F",
+        "frazioni": [
+          2
+        ],
+        "giri": 2,
+        "km": 4.776,
+        "slots": {
+          "2": {
+            "km": 4.776,
+            "giri": 2,
+            "hourPos": 1032,
+            "hourTotal": 1080
+          }
+        }
+      },
+      {
+        "name": "Hechich Margherita",
+        "sex": "F",
+        "frazioni": [
+          19
+        ],
+        "giri": 2,
+        "km": 4.757,
+        "slots": {
+          "19": {
+            "km": 4.757,
+            "giri": 2,
+            "hourPos": 1021,
+            "hourTotal": 970
+          }
+        }
+      },
+      {
+        "name": "Furlan Ludovico",
+        "sex": "M",
+        "frazioni": [
+          20
+        ],
+        "giri": 1,
+        "km": 4.367,
+        "slots": {
+          "20": {
+            "km": 4.367,
+            "giri": 1,
+            "hourPos": 1036,
+            "hourTotal": 974
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "464",
+    "name": "Anestethon 0.375%",
+    "shortName": "0.375% (464)",
+    "color": "#06b6d4",
+    "telethonRank": 516,
+    "telethonTotalTeams": 1093,
+    "giri": 69,
+    "km": 184.906,
+    "runners": [
+      {
+        "name": "Grandesso Maria",
+        "sex": "F",
+        "frazioni": [
+          1,
+          2,
+          24
+        ],
+        "giri": 12,
+        "km": 30.682,
+        "slots": {
+          "1": {
+            "km": 11.929,
+            "giri": 5,
+            "hourPos": 154,
+            "hourTotal": 1091
+          },
+          "2": {
+            "km": 7.02,
+            "giri": 2,
+            "hourPos": 636,
+            "hourTotal": 1080
+          },
+          "24": {
+            "km": 11.733,
+            "giri": 5,
+            "hourPos": 141,
+            "hourTotal": 952
+          }
+        }
+      },
+      {
+        "name": "Taverna Nicolo",
+        "sex": "M",
+        "frazioni": [
+          14,
+          23
+        ],
+        "giri": 6,
+        "km": 16.31,
+        "slots": {
+          "14": {
+            "km": 9.01,
+            "giri": 3,
+            "hourPos": 363,
+            "hourTotal": 866
+          },
+          "23": {
+            "km": 7.3,
+            "giri": 3,
+            "hourPos": 527,
+            "hourTotal": 957
+          }
+        }
+      },
+      {
+        "name": "Bulfone Cristiana",
+        "sex": "F",
+        "frazioni": [
+          16
+        ],
+        "giri": 4,
+        "km": 10.6,
+        "slots": {
+          "16": {
+            "km": 10.6,
+            "giri": 4,
+            "hourPos": 212,
+            "hourTotal": 915
+          }
+        }
+      },
+      {
+        "name": "Bacchetti Giacomo",
+        "sex": "M",
+        "frazioni": [
+          15
+        ],
+        "giri": 4,
+        "km": 9.899,
+        "slots": {
+          "15": {
+            "km": 9.899,
+            "giri": 4,
+            "hourPos": 233,
+            "hourTotal": 890
+          }
+        }
+      },
+      {
+        "name": "Ferrari Samuele",
+        "sex": "M",
+        "frazioni": [
+          7
+        ],
+        "giri": 4,
+        "km": 9.85,
+        "slots": {
+          "7": {
+            "km": 9.85,
+            "giri": 4,
+            "hourPos": 274,
+            "hourTotal": 1072
+          }
+        }
+      },
+      {
+        "name": "Ballotta Silvia",
+        "sex": "F",
+        "frazioni": [
+          9
+        ],
+        "giri": 4,
+        "km": 9.733,
+        "slots": {
+          "9": {
+            "km": 9.733,
+            "giri": 4,
+            "hourPos": 297,
+            "hourTotal": 1071
+          }
+        }
+      },
+      {
+        "name": "Putto Lorenzo",
+        "sex": "M",
+        "frazioni": [
+          22
+        ],
+        "giri": 4,
+        "km": 9.697,
+        "slots": {
+          "22": {
+            "km": 9.697,
+            "giri": 4,
+            "hourPos": 305,
+            "hourTotal": 967
+          }
+        }
+      },
+      {
+        "name": "Giudice Mattia",
+        "sex": "M",
+        "frazioni": [
+          5
+        ],
+        "giri": 4,
+        "km": 9.644,
+        "slots": {
+          "5": {
+            "km": 9.644,
+            "giri": 4,
+            "hourPos": 323,
+            "hourTotal": 1071
+          }
+        }
+      },
+      {
+        "name": "Marino Valerio",
+        "sex": "M",
+        "frazioni": [
+          8
+        ],
+        "giri": 3,
+        "km": 8.631,
+        "slots": {
+          "8": {
+            "km": 8.631,
+            "giri": 3,
+            "hourPos": 424,
+            "hourTotal": 1067
+          }
+        }
+      },
+      {
+        "name": "Trevisanuto Camilla",
+        "sex": "F",
+        "frazioni": [
+          12
+        ],
+        "giri": 3,
+        "km": 8.512,
+        "slots": {
+          "12": {
+            "km": 8.512,
+            "giri": 3,
+            "hourPos": 433,
+            "hourTotal": 913
+          }
+        }
+      },
+      {
+        "name": "Manias Fiorella",
+        "sex": "F",
+        "frazioni": [
+          6
+        ],
+        "giri": 2,
+        "km": 7.02,
+        "slots": {
+          "6": {
+            "km": 7.02,
+            "giri": 2,
+            "hourPos": 613,
+            "hourTotal": 1078
+          }
+        }
+      },
+      {
+        "name": "Chessari Flavia",
+        "sex": "F",
+        "frazioni": [
+          18
+        ],
+        "giri": 2,
+        "km": 6.312,
+        "slots": {
+          "18": {
+            "km": 6.312,
+            "giri": 2,
+            "hourPos": 682,
+            "hourTotal": 942
+          }
+        }
+      },
+      {
+        "name": "Casaluce Simone",
+        "sex": "M",
+        "frazioni": [
+          13
+        ],
+        "giri": 2,
+        "km": 6.206,
+        "slots": {
+          "13": {
+            "km": 6.206,
+            "giri": 2,
+            "hourPos": 624,
+            "hourTotal": 866
+          }
+        }
+      },
+      {
+        "name": "Galioto Bino",
+        "sex": "M",
+        "frazioni": [
+          19
+        ],
+        "giri": 2,
+        "km": 5.846,
+        "slots": {
+          "19": {
+            "km": 5.846,
+            "giri": 2,
+            "hourPos": 728,
+            "hourTotal": 970
+          }
+        }
+      },
+      {
+        "name": "Botteon Loris",
+        "sex": "M",
+        "frazioni": [
+          4
+        ],
+        "giri": 2,
+        "km": 5.698,
+        "slots": {
+          "4": {
+            "km": 5.698,
+            "giri": 2,
+            "hourPos": 873,
+            "hourTotal": 1082
+          }
+        }
+      },
+      {
+        "name": "Lorenzini Lorenza",
+        "sex": "F",
+        "frazioni": [
+          10
+        ],
+        "giri": 2,
+        "km": 5.451,
+        "slots": {
+          "10": {
+            "km": 5.451,
+            "giri": 2,
+            "hourPos": 863,
+            "hourTotal": 951
+          }
+        }
+      },
+      {
+        "name": "Dogareschi Teresa",
+        "sex": "F",
+        "frazioni": [
+          11
+        ],
+        "giri": 2,
+        "km": 5.305,
+        "slots": {
+          "11": {
+            "km": 5.305,
+            "giri": 2,
+            "hourPos": 894,
+            "hourTotal": 925
+          }
+        }
+      },
+      {
+        "name": "Vazzoler Moira",
+        "sex": "F",
+        "frazioni": [
+          3
+        ],
+        "giri": 2,
+        "km": 5.206,
+        "slots": {
+          "3": {
+            "km": 5.206,
+            "giri": 2,
+            "hourPos": 968,
+            "hourTotal": 1081
+          }
+        }
+      },
+      {
+        "name": "Mazzon Federica",
+        "sex": "F",
+        "frazioni": [
+          21
+        ],
+        "giri": 2,
+        "km": 5.126,
+        "slots": {
+          "21": {
+            "km": 5.126,
+            "giri": 2,
+            "hourPos": 962,
+            "hourTotal": 969
+          }
+        }
+      },
+      {
+        "name": "Kocina Giorgia",
+        "sex": "F",
+        "frazioni": [
+          17
+        ],
+        "giri": 2,
+        "km": 4.811,
+        "slots": {
+          "17": {
+            "km": 4.811,
+            "giri": 2,
+            "hourPos": 982,
+            "hourTotal": 930
+          }
+        }
+      },
+      {
+        "name": "Schoensberg Tommaso",
+        "sex": "M",
+        "frazioni": [
+          20
+        ],
+        "giri": 1,
+        "km": 4.367,
+        "slots": {
+          "20": {
+            "km": 4.367,
+            "giri": 1,
+            "hourPos": 1038,
+            "hourTotal": 974
+          }
+        }
+      }
+    ]
+  }
+];
 
-      // =========================================================
-      // 3. STATE & HELPERS
-      // =========================================================
       const state = {
         activeTab: 'confronto',
-        compare24hMode: 'cumulative', // 'cumulative' | 'hourly'
-        rankingMode: 'single',        // 'single' | 'absolute'
+        compare24hMode: 'cumulative',
+        rankingMode: 'absolute', // Default to Totale Assoluto so all 131 runners are immediately visible
         rankingTeamFilter: 'all',
-        rankingQuickFilter: 'all',    // 'all' | 'over10' | 'night' | 'multi'
+        rankingQuickFilter: 'all',
         rankingSearch: '',
         rankingSortKey: 'km',
         rankingSortDir: 'desc',
         selectedTeamId: '467',
-        selectedRunnerName: 'Pinosa Riccardo'
+        selectedRunnerName: 'Menegale Giulia'
       };
 
       const charts = {
@@ -911,22 +3063,12 @@
           .replace(/"/g, '&quot;');
       }
 
-      function createHatchedPattern(hexColor) {
-        const c = document.createElement('canvas');
-        c.width = 10;
-        c.height = 10;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = hexColor + 'cc';
-        ctx.fillRect(0, 0, 10, 10);
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(-2, 10);
-        ctx.lineTo(10, -2);
-        ctx.moveTo(0, 12);
-        ctx.lineTo(12, 0);
-        ctx.stroke();
-        return ctx.createPattern(c, 'repeat');
+      // Word-order independent token matching (e.g., "luca simonetti" matches "Simonetti Luca")
+      function matchesTokens(haystack, query) {
+        const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        if (tokens.length === 0) return true;
+        const target = haystack.toLowerCase();
+        return tokens.every(tok => target.includes(tok));
       }
 
       function showToast(msg) {
@@ -960,7 +3102,7 @@
         }
       }
 
-      // Build processed teams & runners once (since dataset is immutable & Simonetti is merged)
+      // Build processed teams & runners
       const PROCESSED_TEAMS = RAW_TEAMS.map((team, teamRankIdx) => {
         const runners = team.runners
           .map(r => ({
@@ -975,32 +3117,32 @@
           }))
           .sort((a, b) => b.km - a.km);
 
-        // Assign team rank
         runners.forEach((r, idx) => {
           r.teamRank = idx + 1;
           r.teamCount = runners.length;
         });
 
-        // Build 24 hourly slots
         const hourly = [];
         for (let f = 1; f <= 24; f++) {
-          const rawRunner = runners.find(r => r.frazioni.includes(f));
-          const hasExactSlot = rawRunner.slotKm && rawRunner.slotKm[f] !== undefined;
-          const count = rawRunner.frazioni.length;
-          const slotKm = hasExactSlot
-            ? rawRunner.slotKm[f]
-            : Number((rawRunner.km / count).toFixed(3));
-
+          const runner = runners.find(r => r.frazioni.includes(f));
+          const slotInfo = runner.slots[String(f)];
           hourly.push({
             frazione: f,
             timeSlot: TIME_SLOTS[f],
-            name: rawRunner.name,
-            km: slotKm,
-            totalRunnerKm: rawRunner.km,
-            totalRunnerGiri: rawRunner.giri,
-            frazioniCount: count,
-            isEstimatedMulti: count > 1 && !hasExactSlot,
-            hasExactSlot
+            name: runner.name,
+            sex: runner.sex,
+            km: slotInfo.km,
+            giri: slotInfo.giri,
+            hourPos: slotInfo.hourPos,
+            hourTotal: slotInfo.hourTotal,
+            totalRunnerKm: runner.km,
+            totalRunnerGiri: runner.giri,
+            frazioniCount: runner.frazioni.length,
+            teamId: team.id,
+            teamName: team.name,
+            teamShort: team.shortName,
+            teamColor: team.color,
+            paceSec: calcPaceSec(slotInfo.km, 1)
           });
         }
 
@@ -1015,7 +3157,7 @@
           return Number(sum.toFixed(3));
         });
 
-        const over10Single = runners.filter(r => r.frazioni.length === 1 && r.km >= 10).length;
+        const over10Hours = hourly.filter(h => h.km >= 10).length;
         const hourlyStd = stdDev(hourly.map(h => h.km));
 
         return {
@@ -1025,25 +3167,27 @@
           hourly,
           cumulative,
           blocks,
-          over10Single,
+          over10Hours,
           hourlyStd,
           avgKmH: team.km / 24
         };
       });
 
       const ALL_RUNNERS = PROCESSED_TEAMS.flatMap(t => t.runners);
-      const GROUP_AVG_KMH = 1219.776 / (6 * 24); // 8.47067 km/h
+      const ALL_SLOTS = PROCESSED_TEAMS.flatMap(t => t.hourly);
+      const TOTAL_GROUP_KM = Number(PROCESSED_TEAMS.reduce((s, t) => s + t.km, 0).toFixed(3));
+      const GROUP_AVG_KMH = TOTAL_GROUP_KM / (PROCESSED_TEAMS.length * 24);
 
-      // Compute overall ranks (absolute & single)
+      // Compute overall absolute ranks (131 runners) and single-hour ranks (144 slots)
       const absSorted = [...ALL_RUNNERS].sort((a, b) => b.km - a.km);
       absSorted.forEach((r, i) => {
         r.absRank = i + 1;
         r.absTotal = absSorted.length;
       });
-      const singleSorted = ALL_RUNNERS.filter(r => r.frazioni.length === 1).sort((a, b) => b.km - a.km);
-      singleSorted.forEach((r, i) => {
-        r.singleRank = i + 1;
-        r.singleTotal = singleSorted.length;
+      const slotSorted = [...ALL_SLOTS].sort((a, b) => b.km - a.km);
+      slotSorted.forEach((s, i) => {
+        s.slotGroupRank = i + 1;
+        s.slotGroupTotal = slotSorted.length;
       });
 
       function getTeams() {
@@ -1051,7 +3195,7 @@
       }
 
       // =========================================================
-      // 4. NAVIGATION & URL HASH SYNC
+      // NAVIGATION & URL HASH SYNC
       // =========================================================
       function switchTab(tab, pushHash = true) {
         state.activeTab = tab;
@@ -1067,13 +3211,9 @@
         });
 
         if (pushHash) {
-          if (tab === 'dettaglio') {
-            history.replaceState(null, '', `#team=${state.selectedTeamId}`);
-          } else if (tab === 'corridore') {
-            history.replaceState(null, '', `#runner=${encodeURIComponent(state.selectedRunnerName)}`);
-          } else {
-            history.replaceState(null, '', `#${tab}`);
-          }
+          if (tab === 'dettaglio') history.replaceState(null, '', `#team=${state.selectedTeamId}`);
+          else if (tab === 'corridore') history.replaceState(null, '', `#runner=${encodeURIComponent(state.selectedRunnerName)}`);
+          else history.replaceState(null, '', `#${tab}`);
         }
         renderActiveTab();
       }
@@ -1115,7 +3255,7 @@
       }
 
       // =========================================================
-      // 5. GLOBAL QUICK SEARCH (HEADER)
+      // GLOBAL QUICK SEARCH (HEADER)
       // =========================================================
       function setupGlobalSearch() {
         const input = document.getElementById('globalSearchInput');
@@ -1125,7 +3265,7 @@
         let activeIdx = -1;
 
         function renderDropdown(query) {
-          const q = query.trim().toLowerCase();
+          const q = query.trim();
           clearBtn.classList.toggle('hidden', q.length === 0);
 
           if (!q) {
@@ -1136,13 +3276,11 @@
           }
 
           const matchedTeams = PROCESSED_TEAMS.filter(t =>
-            t.name.toLowerCase().includes(q) || t.id.includes(q)
+            matchesTokens(`${t.name} ${t.id}`, q)
           );
           const matchedRunners = ALL_RUNNERS.filter(r =>
-            r.name.toLowerCase().includes(q) ||
-            r.teamId.includes(q) ||
-            r.frazioni.some(f => TIME_SLOTS[f].includes(q))
-          ).slice(0, 10);
+            matchesTokens(`${r.name} ${r.teamName} ${r.teamId} ${r.frazioni.map(f => TIME_SLOTS[f]).join(' ')}`, q)
+          ).slice(0, 12);
 
           if (matchedTeams.length === 0 && matchedRunners.length === 0) {
             dropdown.innerHTML = `<div class="px-4 py-4 text-xs text-slate-500 text-center">Nessun risultato per "${escapeHtml(query)}".</div>`;
@@ -1160,7 +3298,7 @@
                     <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${t.color}"></span>
                     <div>
                       <p class="text-sm font-bold text-slate-900">${t.name}</p>
-                      <p class="text-[11px] text-slate-500">Squadra ${t.id} · #${t.rank} su 6</p>
+                      <p class="text-[11px] text-slate-500">Sq. ${t.id} · #${t.rank}/6 Gruppo · #${t.telethonRank}/${fmtIt(t.telethonTotalTeams, 0)} Telethon</p>
                     </div>
                   </div>
                   <span class="text-xs font-mono-num font-bold text-slate-700">${fmtIt(t.km, 3)} km</span>
@@ -1176,7 +3314,7 @@
               html += `
                 <button type="button" data-search-runner="${escapeHtml(r.name)}" class="search-result-item w-full text-left px-3.5 py-2.5 hover:bg-slate-50 flex items-center justify-between gap-3 border-b border-slate-100/70 cursor-pointer">
                   <div class="min-w-0">
-                    <p class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(r.name)}</p>
+                    <p class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(r.name)} <span class="text-[10px] font-bold text-slate-400">(${r.sex})</span></p>
                     <p class="text-[11px] text-slate-500 truncate flex items-center gap-1.5">
                       <span class="inline-block w-2 h-2 rounded-full shrink-0" style="background:${r.teamColor}"></span>
                       Sq. ${r.teamId} · ${frazText}
@@ -1214,46 +3352,26 @@
         }
 
         input.addEventListener('input', e => renderDropdown(e.target.value));
-        input.addEventListener('focus', () => {
-          if (input.value.trim()) renderDropdown(input.value);
-        });
-        clearBtn.addEventListener('click', () => {
-          input.value = '';
-          renderDropdown('');
-          input.focus();
-        });
+        input.addEventListener('focus', () => { if (input.value.trim()) renderDropdown(input.value); });
+        clearBtn.addEventListener('click', () => { input.value = ''; renderDropdown(''); input.focus(); });
 
         input.addEventListener('keydown', e => {
           const items = dropdown.querySelectorAll('.search-result-item');
           if (!items.length) return;
-          if (e.key === 'ArrowDown') {
-            e.preventDefault();
-            activeIdx = (activeIdx + 1) % items.length;
-          } else if (e.key === 'ArrowUp') {
-            e.preventDefault();
-            activeIdx = (activeIdx - 1 + items.length) % items.length;
-          } else if (e.key === 'Enter' && activeIdx >= 0) {
-            e.preventDefault();
-            items[activeIdx].click();
-            return;
-          } else if (e.key === 'Escape') {
-            dropdown.classList.add('hidden');
-            return;
-          }
-          items.forEach((el, idx) => {
-            el.classList.toggle('bg-blue-50', idx === activeIdx);
-          });
+          if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = (activeIdx + 1) % items.length; }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = (activeIdx - 1 + items.length) % items.length; }
+          else if (e.key === 'Enter' && activeIdx >= 0) { e.preventDefault(); items[activeIdx].click(); return; }
+          else if (e.key === 'Escape') { dropdown.classList.add('hidden'); return; }
+          items.forEach((el, idx) => el.classList.toggle('bg-blue-50', idx === activeIdx));
         });
 
         document.addEventListener('click', e => {
-          if (!wrapper.contains(e.target)) {
-            dropdown.classList.add('hidden');
-          }
+          if (!wrapper.contains(e.target)) dropdown.classList.add('hidden');
         });
       }
 
       // =========================================================
-      // 6. TAB 1: CONFRONTO SQUADRE
+      // TAB 1: CONFRONTO SQUADRE
       // =========================================================
       function renderTabConfronto() {
         const teams = getTeams();
@@ -1297,9 +3415,7 @@
             responsive: true,
             maintainAspectRatio: false,
             onClick: (_, elements) => {
-              if (elements.length > 0) {
-                openTeamDetail(teams[elements[0].index].id);
-              }
+              if (elements.length > 0) openTeamDetail(teams[elements[0].index].id);
             },
             layout: { padding: { right: 86 } },
             plugins: {
@@ -1308,49 +3424,40 @@
                 callbacks: {
                   label: item => {
                     const t = teams[item.dataIndex];
-                    return ` ${fmtIt(t.km, 3)} km (${t.giri} giri · ${formatPace(t.km, 24)})`;
+                    return ` ${fmtIt(t.km, 3)} km (${t.giri} giri · #${t.telethonRank}/${fmtIt(t.telethonTotalTeams, 0)} Telethon)`;
                   }
                 }
               }
             },
             scales: {
-              x: {
-                min: 150,
-                max: 245,
-                grid: { color: '#f1f5f9' },
-                ticks: { font: { size: 11 } }
-              },
-              y: {
-                grid: { display: false },
-                ticks: { font: { size: 12, weight: '600' }, color: '#0f172a' }
-              }
+              x: { min: 150, max: 245, grid: { color: '#f1f5f9' }, ticks: { font: { size: 11 } } },
+              y: { grid: { display: false }, ticks: { font: { size: 12, weight: '600' }, color: '#0f172a' } }
             }
           },
           plugins: [barValuePlugin]
         });
 
-        // Summary table
         const leaderKm = teams[0].km;
         const tbody = document.getElementById('teamStandingsTableBody');
         tbody.innerHTML = teams.map((t, idx) => {
-          const gap = idx === 0 ? '—' : `-${fmtIt(leaderKm - t.km, 3)} km`;
+          const gap = idx === 0 ? '—' : `-${fmtIt(leaderKm - t.km, 3)}`;
           const posBadge = idx === 0
             ? '<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold text-xs">1</span>'
             : `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-600 font-semibold text-xs">${idx + 1}</span>`;
           return `
             <tr data-open-team="${t.id}" class="hover:bg-blue-50/50 transition-colors cursor-pointer">
-              <td class="py-2.5 px-3">${posBadge}</td>
-              <td class="py-2.5 px-3 font-semibold text-slate-900 whitespace-nowrap">
+              <td class="py-2.5 px-2.5">${posBadge}</td>
+              <td class="py-2.5 px-2.5 font-semibold text-slate-900 whitespace-nowrap">
                 <span class="inline-block w-2.5 h-2.5 rounded-full mr-2" style="background:${t.color}"></span>
                 ${t.name} <span class="text-xs font-normal text-slate-400">(${t.id})</span>
               </td>
-              <td class="py-2.5 px-3 text-right font-mono-num font-bold text-slate-900">${fmtIt(t.km, 3)}</td>
-              <td class="py-2.5 px-3 text-right font-mono-num text-xs ${idx === 0 ? 'text-emerald-600 font-semibold' : 'text-slate-500'}">${gap}</td>
-              <td class="py-2.5 px-3 text-right font-mono-num text-slate-700">${t.giri}</td>
-              <td class="py-2.5 px-3 text-right font-mono-num text-slate-700">${fmtIt(t.avgKmH, 2)} km/h</td>
-              <td class="py-2.5 px-3 text-right font-mono-num text-slate-700">${formatPace(t.km, 24)}</td>
-              <td class="py-2.5 px-3 text-right font-mono-num text-slate-700">${t.over10Single}</td>
-              <td class="py-2.5 px-3 text-right font-mono-num text-slate-500">±${fmtIt(t.hourlyStd, 2)}</td>
+              <td class="py-2.5 px-2.5 text-right font-mono-num text-xs font-semibold text-slate-700 whitespace-nowrap">#${t.telethonRank} <span class="text-slate-400 font-normal">/ ${fmtIt(t.telethonTotalTeams, 0)}</span></td>
+              <td class="py-2.5 px-2.5 text-right font-mono-num font-bold text-slate-900">${fmtIt(t.km, 3)}</td>
+              <td class="py-2.5 px-2.5 text-right font-mono-num text-xs ${idx === 0 ? 'text-emerald-600 font-semibold' : 'text-slate-500'}">${gap}</td>
+              <td class="py-2.5 px-2.5 text-right font-mono-num text-slate-700">${t.giri}</td>
+              <td class="py-2.5 px-2.5 text-right font-mono-num text-slate-700">${formatPace(t.km, 24)}</td>
+              <td class="py-2.5 px-2.5 text-right font-mono-num text-slate-700">${t.over10Hours}</td>
+              <td class="py-2.5 px-2.5 text-right font-mono-num text-slate-500">±${fmtIt(t.hourlyStd, 2)}</td>
             </tr>
           `;
         }).join('');
@@ -1387,62 +3494,47 @@
           }
         };
 
-        const datasets = teams.map(t => ({
-          label: `${t.name} (${t.id})`,
-          data: isCum ? t.cumulative : t.hourly.map(h => h.km),
-          borderColor: t.color,
-          backgroundColor: t.color,
-          borderWidth: 2.5,
-          pointRadius: isCum ? 2 : 3,
-          pointHoverRadius: 5,
-          tension: 0.25,
-          fill: false
-        }));
-
         charts.compare24h = new Chart(ctx, {
           type: 'line',
-          data: { labels, datasets },
+          data: {
+            labels,
+            datasets: teams.map(t => ({
+              label: `${t.name} (${t.id})`,
+              data: isCum ? t.cumulative : t.hourly.map(h => h.km),
+              borderColor: t.color,
+              backgroundColor: t.color,
+              borderWidth: 2.5,
+              pointRadius: isCum ? 2 : 3,
+              pointHoverRadius: 5,
+              tension: 0.25,
+              fill: false
+            }))
+          },
           options: {
             responsive: true,
             maintainAspectRatio: false,
             interaction: { mode: 'index', intersect: false },
             plugins: {
-              legend: {
-                position: 'top',
-                labels: { usePointStyle: true, boxWidth: 8, font: { size: 12, weight: '600' } }
-              },
+              legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8, font: { size: 12, weight: '600' } } },
               tooltip: {
                 callbacks: {
-                  title: items => {
-                    const idx = items[0].dataIndex;
-                    return `Frazione ${idx + 1} · Orario ${TIME_SLOTS[idx + 1]}`;
-                  },
+                  title: items => `Frazione ${items[0].dataIndex + 1} · Orario ${TIME_SLOTS[items[0].dataIndex + 1]}`,
                   label: item => {
                     const team = teams[item.datasetIndex];
                     const h = team.hourly[item.dataIndex];
-                    const star = h.isEstimatedMulti ? '*' : '';
                     if (isCum) {
-                      return ` ${team.shortName}: ${fmtIt(item.parsed.y, 3)} km cum. (${h.name}: ${fmtIt(h.km, 3)}${star} km)`;
+                      return ` ${team.shortName}: ${fmtIt(item.parsed.y, 3)} km cum. (${h.name}: ${fmtIt(h.km, 3)} km)`;
                     }
-                    const note = h.isEstimatedMulti ? ` [media su ${h.frazioniCount} fraz.]` : '';
-                    return ` ${team.shortName}: ${fmtIt(h.km, 3)}${star} km — ${h.name}${note}`;
+                    return ` ${team.shortName}: ${fmtIt(h.km, 3)} km — ${h.name} (#${h.hourPos}/${h.hourTotal})`;
                   }
                 }
               }
             },
             scales: {
-              x: {
-                grid: { color: '#f1f5f9' },
-                ticks: { font: { size: 11 }, maxRotation: 45, minRotation: 0 }
-              },
+              x: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 11 }, maxRotation: 45, minRotation: 0 } },
               y: {
                 grid: { color: '#f1f5f9' },
-                title: {
-                  display: true,
-                  text: isCum ? 'Distanza Cumulata (km)' : 'Distanza Oraria (km)',
-                  font: { size: 11, weight: '600' },
-                  color: '#64748b'
-                }
+                title: { display: true, text: isCum ? 'Distanza Cumulata (km)' : 'Distanza Oraria (km)', font: { size: 11, weight: '600' }, color: '#64748b' }
               }
             }
           },
@@ -1472,53 +3564,33 @@
             maintainAspectRatio: false,
             interaction: { mode: 'index', intersect: false },
             plugins: {
-              legend: {
-                position: 'top',
-                labels: { usePointStyle: true, boxWidth: 8, font: { size: 12, weight: '600' } }
-              },
-              tooltip: {
-                callbacks: {
-                  label: item => ` ${item.dataset.label}: ${fmtIt(item.parsed.y, 3)} km (${formatPace(item.parsed.y, 6)})`
-                }
-              }
+              legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8, font: { size: 12, weight: '600' } } },
+              tooltip: { callbacks: { label: item => ` ${item.dataset.label}: ${fmtIt(item.parsed.y, 3)} km (${formatPace(item.parsed.y, 6)})` } }
             },
             scales: {
               x: { grid: { display: false }, ticks: { font: { size: 12, weight: '600' } } },
-              y: {
-                min: 30,
-                grid: { color: '#f1f5f9' },
-                title: { display: true, text: 'Km nel blocco (6 ore)', font: { size: 11, weight: '600' }, color: '#64748b' }
-              }
+              y: { min: 30, grid: { color: '#f1f5f9' }, title: { display: true, text: 'Km nel blocco (6 ore)', font: { size: 11, weight: '600' }, color: '#64748b' } }
             }
           }
         });
       }
 
       function getHeatColor(km) {
-        const min = 4.3, max = 14.8;
+        const min = 4.3, max = 14.9;
         const t = Math.max(0, Math.min(1, (km - min) / (max - min)));
         let r, g, b;
         if (t < 0.35) {
           const k = t / 0.35;
-          r = Math.round(254 + k * (254 - 254));
-          g = Math.round(202 + k * (240 - 202));
-          b = Math.round(202 + k * (138 - 202));
+          r = 254; g = Math.round(202 + k * 38); b = Math.round(202 - k * 64);
         } else if (t < 0.68) {
           const k = (t - 0.35) / 0.33;
-          r = Math.round(254 + k * (134 - 254));
-          g = Math.round(240 + k * (239 - 240));
-          b = Math.round(138 + k * (172 - 138));
+          r = Math.round(254 - k * 120); g = Math.round(240 - k * 1); b = Math.round(138 + k * 34);
         } else {
           const k = (t - 0.68) / 0.32;
-          r = Math.round(134 + k * (29 - 134));
-          g = Math.round(239 + k * (78 - 239));
-          b = Math.round(172 + k * (216 - 172));
+          r = Math.round(134 - k * 105); g = Math.round(239 - k * 161); b = Math.round(172 + k * 44);
         }
         const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-        return {
-          bg: `rgb(${r}, ${g}, ${b})`,
-          text: luminance < 0.58 ? '#ffffff' : '#0f172a'
-        };
+        return { bg: `rgb(${r}, ${g}, ${b})`, text: luminance < 0.58 ? '#ffffff' : '#0f172a' };
       }
 
       function renderHeatmap(teams) {
@@ -1544,7 +3616,6 @@
           </td>`;
           team.hourly.forEach(h => {
             const c = getHeatColor(h.km);
-            const star = h.isEstimatedMulti ? '*' : '';
             tbody += `<td
               class="heatmap-cell rounded-md px-1 py-1.5 text-[11px] font-mono-num font-bold cursor-pointer transition-transform hover:scale-105 hover:ring-2 hover:ring-slate-900"
               style="background:${c.bg}; color:${c.text};"
@@ -1552,9 +3623,10 @@
               data-runner="${escapeHtml(h.name)}"
               data-time="Fraz. ${h.frazione} (${h.timeSlot})"
               data-km="${fmtIt(h.km, 3)}"
+              data-giri="${h.giri}"
               data-pace="${formatPace(h.km, 1)}"
-              data-multi="${h.isEstimatedMulti ? `Media su ${h.frazioniCount} frazioni (Tot. ${fmtIt(h.totalRunnerKm, 3)} km)` : ''}"
-            >${h.km.toFixed(1).replace('.', ',')}${star}</td>`;
+              data-rank="#${h.hourPos} / ${h.hourTotal} in Telethon"
+            >${h.km.toFixed(1).replace('.', ',')}</td>`;
           });
           tbody += '</tr>';
         });
@@ -1562,28 +3634,26 @@
 
         table.innerHTML = thead + tbody;
 
-        const cells = table.querySelectorAll('.heatmap-cell');
-        cells.forEach(cell => {
+        table.querySelectorAll('.heatmap-cell').forEach(cell => {
           const showTip = (e) => {
-            const { team, runner, time, km, pace, multi } = cell.dataset;
+            const { team, runner, time, km, giri, pace, rank } = cell.dataset;
             tooltip.innerHTML = `
               <div class="font-bold text-amber-400 text-[11px] uppercase tracking-wider">${team}</div>
               <div class="font-bold text-sm text-white mt-0.5">${runner}</div>
-              <div class="text-slate-300 mt-0.5">${time}</div>
+              <div class="text-slate-300 mt-0.5">${time} · ${giri} giri</div>
               <div class="mt-1.5 pt-1.5 border-t border-slate-700 flex items-center justify-between gap-4 font-mono-num">
                 <span class="font-bold text-emerald-400">${km} km</span>
                 <span class="text-slate-300">${pace}</span>
               </div>
-              ${multi ? `<div class="mt-1 text-[10px] text-amber-200">${multi}</div>` : ''}
+              <div class="mt-1 text-[11px] text-blue-300 font-semibold">${rank}</div>
               <div class="mt-1 text-[10px] text-slate-400">Clicca per aprire la scheda</div>
             `;
             tooltip.classList.remove('hidden');
             const x = Math.min(window.innerWidth - 240, e.clientX + 14);
-            const y = Math.min(window.innerHeight - 130, e.clientY + 14);
+            const y = Math.min(window.innerHeight - 140, e.clientY + 14);
             tooltip.style.left = `${Math.max(8, x)}px`;
             tooltip.style.top = `${Math.max(8, y)}px`;
           };
-
           cell.addEventListener('mouseenter', showTip);
           cell.addEventListener('mousemove', showTip);
           cell.addEventListener('mouseleave', () => tooltip.classList.add('hidden'));
@@ -1595,84 +3665,79 @@
       }
 
       // =========================================================
-      // 7. TAB 2: CLASSIFICA GENERALE CORRIDORI
+      // TAB 2: CLASSIFICA GENERALE CORRIDORI
       // =========================================================
       function renderTabClassifica() {
-        const teams = getTeams();
-        let runners = teams.flatMap(t => t.runners);
-
-        const search = state.rankingSearch.trim().toLowerCase();
+        const search = state.rankingSearch.trim();
         document.getElementById('clearSearchRunnerBtn').classList.toggle('hidden', search.length === 0);
 
-        // If quick filter is 'multi', auto-switch to absolute if currently on single
         if (state.rankingQuickFilter === 'multi' && state.rankingMode === 'single') {
           state.rankingMode = 'absolute';
           syncRankingModeButtons();
         }
 
-        // Check if user searched for a multi-frazione runner while in single mode
-        const hintEl = document.getElementById('multiMatchHint');
-        if (state.rankingMode === 'single' && search) {
-          const hiddenMultiMatches = runners.filter(r =>
-            r.frazioni.length > 1 &&
-            (r.name.toLowerCase().includes(search) || r.frazioni.some(f => TIME_SLOTS[f].includes(search)))
-          );
-          if (hiddenMultiMatches.length > 0) {
-            const links = hiddenMultiMatches.map(r =>
-              `<button type="button" data-hint-runner="${escapeHtml(r.name)}" class="underline font-bold hover:text-amber-950 cursor-pointer">${escapeHtml(r.name)} (${fmtIt(r.km, 3)} km)</button>`
-            ).join(', ');
-            hintEl.innerHTML = `
-              <div><strong>Nota:</strong> in modalità <em>Frazione Singola (1h)</em> sono esclusi i corridori multi-frazione. Trovato in <em>Totale Assoluto</em>: ${links}.</div>
-              <button type="button" id="switchToAbsHintBtn" class="px-3 py-1.5 rounded-lg bg-amber-900 text-white text-xs font-semibold hover:bg-amber-800 cursor-pointer shrink-0">Passa a Totale Assoluto</button>
-            `;
-            hintEl.classList.remove('hidden');
-            hintEl.querySelectorAll('[data-hint-runner]').forEach(b => {
-              b.addEventListener('click', () => openRunnerProfile(b.dataset.hintRunner));
-            });
-            document.getElementById('switchToAbsHintBtn').addEventListener('click', () => updateRankingMode('absolute'));
-          } else {
-            hintEl.classList.add('hidden');
-          }
-        } else {
-          hintEl.classList.add('hidden');
-        }
-
-        // Apply mode filter
-        if (state.rankingMode === 'single') {
-          runners = runners.filter(r => r.frazioni.length === 1);
+        let rows;
+        if (state.rankingMode === 'absolute') {
           document.getElementById('generalRankingSubtitle').textContent =
-            'Confronto equo sulle frazioni singole da 1 ora (escluse le multi-frazioni). Clicca su un nome per aprire la scheda individuale.';
+            'Classifica assoluta di tutti i 131 corridori (inclusi i multi-frazione). Clicca su un nome per aprire la scheda individuale.';
+          rows = ALL_RUNNERS.map(r => ({
+            name: r.name,
+            sex: r.sex,
+            teamId: r.teamId,
+            teamName: r.teamName,
+            teamShort: r.teamShort,
+            teamColor: r.teamColor,
+            frazioni: r.frazioni,
+            giri: r.giri,
+            km: r.km,
+            hours: r.frazioni.length,
+            paceSec: r.paceSec,
+            isMulti: r.frazioni.length > 1
+          }));
         } else {
           document.getElementById('generalRankingSubtitle').textContent =
-            'Classifica assoluta di tutti i 131 corridori, inclusi i multi-frazione (2–3 ore). Clicca su un nome per aprire la scheda individuale.';
+            'Tutte le 144 singole frazioni da 1 ora (con distanze ufficiali esatte per ogni ora). Clicca su un nome per aprire la scheda individuale.';
+          rows = ALL_SLOTS.map(s => ({
+            name: s.name,
+            sex: s.sex,
+            teamId: s.teamId,
+            teamName: s.teamName,
+            teamShort: s.teamShort,
+            teamColor: s.teamColor,
+            frazioni: [s.frazione],
+            giri: s.giri,
+            km: s.km,
+            hours: 1,
+            paceSec: s.paceSec,
+            hourPos: s.hourPos,
+            hourTotal: s.hourTotal,
+            isMulti: false
+          }));
         }
 
-        // Apply team filter
         if (state.rankingTeamFilter !== 'all') {
-          runners = runners.filter(r => r.teamId === state.rankingTeamFilter);
+          rows = rows.filter(r => r.teamId === state.rankingTeamFilter);
         }
 
-        // Apply quick filter chips
-        if (state.rankingQuickFilter === 'over10') {
-          runners = runners.filter(r => r.km >= 10);
+        if (state.rankingQuickFilter === 'M' || state.rankingQuickFilter === 'F') {
+          rows = rows.filter(r => r.sex === state.rankingQuickFilter);
+        } else if (state.rankingQuickFilter === 'over10') {
+          rows = rows.filter(r => r.km >= 10);
         } else if (state.rankingQuickFilter === 'night') {
-          runners = runners.filter(r => r.frazioni.some(f => NIGHT_FRAZIONI.has(f)));
+          rows = rows.filter(r => r.frazioni.some(f => NIGHT_FRAZIONI.has(f)));
         } else if (state.rankingQuickFilter === 'multi') {
-          runners = runners.filter(r => r.frazioni.length > 1);
+          rows = rows.filter(r => r.frazioni.length > 1);
         }
 
-        // Apply search filter
         if (search) {
-          runners = runners.filter(r =>
-            r.name.toLowerCase().includes(search) ||
-            r.teamName.toLowerCase().includes(search) ||
-            r.frazioni.some(f => TIME_SLOTS[f].includes(search))
+          rows = rows.filter(r =>
+            matchesTokens(`${r.name} ${r.teamName} ${r.teamId} ${r.frazioni.map(f => TIME_SLOTS[f]).join(' ')}`, search)
           );
         }
 
-        // Top 15 chart (always sorted by km desc)
-        const top15 = [...runners].sort((a, b) => b.km - a.km).slice(0, 15);
-        document.getElementById('rankingMatchCount').textContent = `${runners.length} corridori trovati`;
+        const top15 = [...rows].sort((a, b) => b.km - a.km).slice(0, 15);
+        document.getElementById('rankingMatchCount').textContent =
+          `${rows.length} ${state.rankingMode === 'absolute' ? 'corridori' : 'frazioni'} trovati`;
 
         if (charts.top15) charts.top15.destroy();
         const ctxTop15 = document.getElementById('top15Chart').getContext('2d');
@@ -1698,7 +3763,9 @@
         charts.top15 = new Chart(ctxTop15, {
           type: 'bar',
           data: {
-            labels: top15.map(r => `${r.name} (${r.teamId})`),
+            labels: top15.map(r => state.rankingMode === 'single'
+              ? `${r.name} (F${r.frazioni[0]} · ${r.teamId})`
+              : `${r.name} (${r.teamId})`),
             datasets: [{
               label: 'Km',
               data: top15.map(r => r.km),
@@ -1725,7 +3792,8 @@
                 callbacks: {
                   label: item => {
                     const r = top15[item.dataIndex];
-                    return ` ${fmtIt(r.km, 3)} km · ${r.giri} giri · ${formatPace(r.km, r.frazioni.length)} (${formatFrazioniWithTimes(r.frazioni)})`;
+                    const posStr = r.hourPos ? ` · #${r.hourPos}/${r.hourTotal} Telethon` : '';
+                    return ` ${fmtIt(r.km, 3)} km · ${r.giri} giri · ${formatPace(r.km, r.hours)} (${formatFrazioniWithTimes(r.frazioni)})${posStr}`;
                   }
                 }
               }
@@ -1738,30 +3806,30 @@
           plugins: [top15LabelPlugin]
         });
 
-        // Table sorting
         const dir = state.rankingSortDir === 'asc' ? 1 : -1;
-        runners.sort((a, b) => {
+        rows.sort((a, b) => {
           const k = state.rankingSortKey;
           if (k === 'name' || k === 'teamId') return a[k].localeCompare(b[k]) * dir;
           return (a[k] - b[k]) * dir;
         });
 
         const tbody = document.getElementById('generalRankingTableBody');
-        if (runners.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-400">Nessun corridore corrisponde ai filtri selezionati.</td></tr>';
+        if (rows.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-400">Nessun risultato corrisponde ai filtri selezionati.</td></tr>';
           return;
         }
 
-        tbody.innerHTML = runners.map((r, idx) => {
-          const isMulti = r.frazioni.length > 1;
-          const multiBadge = isMulti
+        tbody.innerHTML = rows.map((r, idx) => {
+          const multiBadge = r.isMulti
             ? `<span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800">${r.frazioni.length} fraz.</span>`
             : '';
+          const sexBadge = `<span class="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded ${r.sex === 'F' ? 'bg-pink-50 text-pink-700' : 'bg-slate-100 text-slate-600'}">${r.sex}</span>`;
+          const telethonSub = r.hourPos ? ` <span class="text-[10px] text-slate-400">(#${r.hourPos}/${r.hourTotal})</span>` : '';
           return `
             <tr data-open-runner="${escapeHtml(r.name)}" class="hover:bg-blue-50/50 transition-colors cursor-pointer">
               <td class="py-2.5 px-3 font-mono-num text-slate-500 text-xs">${idx + 1}</td>
               <td class="py-2.5 px-3 font-semibold text-slate-900">
-                <span class="hover:text-blue-600 transition-colors">${escapeHtml(r.name)}</span>${multiBadge}
+                <span class="hover:text-blue-600 transition-colors">${escapeHtml(r.name)}</span>${sexBadge}${multiBadge}
               </td>
               <td class="py-2.5 px-3 whitespace-nowrap">
                 <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
@@ -1769,10 +3837,10 @@
                   ${r.teamShort}
                 </span>
               </td>
-              <td class="py-2.5 px-3 text-xs text-slate-600 font-mono-num">${formatFrazioniWithTimes(r.frazioni)}</td>
+              <td class="py-2.5 px-3 text-xs text-slate-600 font-mono-num">${formatFrazioniWithTimes(r.frazioni)}${telethonSub}</td>
               <td class="py-2.5 px-3 text-right font-mono-num text-slate-700">${r.giri}</td>
               <td class="py-2.5 px-3 text-right font-mono-num font-bold text-slate-900">${fmtIt(r.km, 3)}</td>
-              <td class="py-2.5 px-3 text-right font-mono-num text-slate-600">${formatPace(r.km, r.frazioni.length)}</td>
+              <td class="py-2.5 px-3 text-right font-mono-num text-slate-600">${formatPace(r.km, r.hours)}</td>
             </tr>
           `;
         }).join('');
@@ -1783,13 +3851,12 @@
       }
 
       // =========================================================
-      // 8. TAB 3: DETTAGLIO SQUADRA
+      // TAB 3: DETTAGLIO SQUADRA
       // =========================================================
       function renderTabDettaglio() {
         const teams = getTeams();
         const team = teams.find(t => t.id === state.selectedTeamId) || teams[0];
 
-        // Update selector pills
         document.querySelectorAll('.team-pill-btn').forEach(btn => {
           const id = btn.dataset.teamSelect;
           const t = teams.find(x => x.id === id);
@@ -1808,34 +3875,31 @@
           }
         });
 
-        // Best single frazione in team
-        const singles = team.runners.filter(r => r.frazioni.length === 1);
-        const bestSingle = singles.reduce((best, r) => (r.km > best.km ? r : best), singles[0]);
+        const bestHour = team.hourly.reduce((best, h) => (h.km > best.km ? h : best), team.hourly[0]);
 
-        // Team KPIs
         document.getElementById('teamDetailKpis').innerHTML = `
           <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1" style="background:${team.color}"></div>
             <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Km Totali · #${team.rank} su 6</span>
             <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${fmtIt(team.km, 3)} <span class="text-sm font-sans font-semibold text-slate-500">km</span></p>
-            <p class="mt-1 text-xs text-slate-500">${team.runners.length} corridori · ${team.giri} giri</p>
+            <p class="mt-1 text-xs text-slate-500 font-semibold">Telethon: #${team.telethonRank} / ${fmtIt(team.telethonTotalTeams, 0)} squadre</p>
           </div>
           <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1" style="background:${team.color}"></div>
             <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Media &amp; Passo Squadra</span>
             <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${fmtIt(team.avgKmH, 2)} <span class="text-sm font-sans font-semibold text-slate-500">km/h</span></p>
-            <p class="mt-1 text-xs text-slate-500 font-mono-num">Passo: ${formatPace(team.km, 24)}</p>
+            <p class="mt-1 text-xs text-slate-500 font-mono-num">Passo: ${formatPace(team.km, 24)} · ${team.giri} giri</p>
           </div>
-          <button type="button" data-kpi-runner="${escapeHtml(bestSingle.name)}" class="text-left print-card bg-white hover:border-blue-300 rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden transition-colors cursor-pointer">
+          <button type="button" data-kpi-runner="${escapeHtml(bestHour.name)}" class="text-left print-card bg-white hover:border-blue-300 rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden transition-colors cursor-pointer">
             <div class="absolute top-0 left-0 right-0 h-1" style="background:${team.color}"></div>
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Miglior Frazione Singola</span>
-            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${fmtIt(bestSingle.km, 3)} <span class="text-sm font-sans font-semibold text-slate-500">km</span></p>
-            <p class="mt-1 text-xs text-slate-600 truncate">${escapeHtml(bestSingle.name)} (${TIME_SLOTS[bestSingle.frazioni[0]]})</p>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Miglior Ora Squadra</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${fmtIt(bestHour.km, 3)} <span class="text-sm font-sans font-semibold text-slate-500">km</span></p>
+            <p class="mt-1 text-xs text-slate-600 truncate">${escapeHtml(bestHour.name)} (${bestHour.timeSlot})</p>
           </button>
           <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1" style="background:${team.color}"></div>
             <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Over 10 km &amp; Omogeneità</span>
-            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${team.over10Single} <span class="text-sm font-sans font-semibold text-slate-500">atleti</span></p>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${team.over10Hours} <span class="text-sm font-sans font-semibold text-slate-500">ore</span></p>
             <p class="mt-1 text-xs text-slate-500 font-mono-num">Dev. Std oraria: ±${fmtIt(team.hourlyStd, 2)} km</p>
           </div>
         `;
@@ -1843,11 +3907,9 @@
           openRunnerProfile(e.currentTarget.dataset.kpiRunner);
         });
 
-        // 24h Bar Chart with Hatched Pattern
         document.getElementById('teamDetail24hTitle').textContent = `Andamento 24 Ore — ${team.name} (Sq. ${team.id})`;
         if (charts.team24h) charts.team24h.destroy();
         const ctx24 = document.getElementById('teamDetail24hChart').getContext('2d');
-        const hatched = createHatchedPattern(team.color);
 
         const avgLinePlugin = {
           id: 'avgLinePlugin',
@@ -1878,7 +3940,7 @@
             datasets: [{
               label: 'Km nella fascia',
               data: team.hourly.map(h => h.km),
-              backgroundColor: team.hourly.map(h => h.isEstimatedMulti ? hatched : team.color + 'e6'),
+              backgroundColor: team.color + 'e6',
               borderColor: team.color,
               borderWidth: 1.5,
               borderRadius: 4
@@ -1888,9 +3950,7 @@
             responsive: true,
             maintainAspectRatio: false,
             onClick: (_, elements) => {
-              if (elements.length > 0) {
-                openRunnerProfile(team.hourly[elements[0].index].name);
-              }
+              if (elements.length > 0) openRunnerProfile(team.hourly[elements[0].index].name);
             },
             plugins: {
               legend: { display: false },
@@ -1902,10 +3962,7 @@
                   },
                   label: item => {
                     const h = team.hourly[item.dataIndex];
-                    if (h.isEstimatedMulti) {
-                      return ` ${fmtIt(h.km, 3)}* km (media stimata su ${h.frazioniCount} fraz. · Tot. ${fmtIt(h.totalRunnerKm, 3)} km)`;
-                    }
-                    return ` ${fmtIt(h.km, 3)} km · Passo ${formatPace(h.km, 1)}`;
+                    return ` ${fmtIt(h.km, 3)} km · ${h.giri} giri · ${formatPace(h.km, 1)} (#${h.hourPos}/${h.hourTotal} Telethon)`;
                   }
                 }
               }
@@ -1918,12 +3975,9 @@
           plugins: [avgLinePlugin]
         });
 
-        // Doughnut Laps Distribution
         document.getElementById('teamDetailTotalLaps').textContent = team.giri;
         const lapGroups = {};
-        team.runners.forEach(r => {
-          lapGroups[r.giri] = (lapGroups[r.giri] || 0) + 1;
-        });
+        team.runners.forEach(r => { lapGroups[r.giri] = (lapGroups[r.giri] || 0) + 1; });
         const sortedLaps = Object.keys(lapGroups).map(Number).sort((a, b) => b - a);
         const doughnutPalette = ['#1d4ed8', '#2563eb', '#3b82f6', '#60a5fa', '#93c5fd', '#cbd5e1', '#e2e8f0'];
 
@@ -1946,11 +4000,7 @@
             cutout: '66%',
             plugins: {
               legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } },
-              tooltip: {
-                callbacks: {
-                  label: item => ` ${item.label}: ${item.parsed} corridori`
-                }
-              }
+              tooltip: { callbacks: { label: item => ` ${item.label}: ${item.parsed} corridori` } }
             }
           }
         });
@@ -1960,12 +4010,11 @@
           ? `<strong class="text-slate-700">Multi-frazione in squadra:</strong> ${multiRunners.map(r => `${escapeHtml(r.name)} (${r.frazioni.length} fraz., ${fmtIt(r.km, 3)} km)`).join(' · ')}.`
           : 'Tutti i 24 frazionisti hanno corso una frazione singola da 1 ora.';
 
-        // 6h Blocks summary card
         const maxBlock = Math.max(...team.blocks);
         document.getElementById('teamDetailBlocksCard').innerHTML = `
           <div class="mb-3">
             <h2 class="text-lg font-bold text-slate-900">Rendimento nei 4 Blocchi da 6 Ore</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Distribuzione della distanza lungo le 24 ore per ${team.name}.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Distribuzione esatta della distanza lungo le 24 ore per ${team.name}.</p>
           </div>
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             ${BLOCKS_6H.map((b, i) => {
@@ -1985,20 +4034,19 @@
           </div>
         `;
 
-        // Internal table
         document.getElementById('teamDetailTableTitle').textContent = `Classifica Interna — ${team.name} (Sq. ${team.id})`;
         const tbody = document.getElementById('teamDetailTableBody');
         tbody.innerHTML = team.runners.map((r, idx) => {
           const pct = (r.km / team.km) * 100;
-          const isMulti = r.frazioni.length > 1;
-          const badge = isMulti
+          const badge = r.frazioni.length > 1
             ? `<span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800">${r.frazioni.length} fraz.</span>`
             : '';
+          const sexBadge = `<span class="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded ${r.sex === 'F' ? 'bg-pink-50 text-pink-700' : 'bg-slate-100 text-slate-600'}">${r.sex}</span>`;
           return `
             <tr data-open-runner="${escapeHtml(r.name)}" class="hover:bg-blue-50/50 transition-colors cursor-pointer">
               <td class="py-2.5 px-3 font-mono-num text-slate-500 text-xs">${idx + 1}</td>
               <td class="py-2.5 px-3 font-semibold text-slate-900">
-                <span class="hover:text-blue-600 transition-colors">${escapeHtml(r.name)}</span>${badge}
+                <span class="hover:text-blue-600 transition-colors">${escapeHtml(r.name)}</span>${sexBadge}${badge}
               </td>
               <td class="py-2.5 px-3 text-xs text-slate-600 font-mono-num">${formatFrazioniWithTimes(r.frazioni)}</td>
               <td class="py-2.5 px-3 text-right font-mono-num text-slate-700">${r.giri}</td>
@@ -2015,7 +4063,7 @@
       }
 
       // =========================================================
-      // 9. TAB 4: SCHEDA CORRIDORE (INDIVIDUAL PROFILE)
+      // TAB 4: SCHEDA CORRIDORE (INDIVIDUAL PROFILE)
       // =========================================================
       function populateRunnerSelectDropdown() {
         const select = document.getElementById('runnerSelectDropdown');
@@ -2029,15 +4077,17 @@
         const runner = ALL_RUNNERS.find(r => r.name === state.selectedRunnerName) || ALL_RUNNERS[0];
         const team = PROCESSED_TEAMS.find(t => t.id === runner.teamId);
 
-        const select = document.getElementById('runnerSelectDropdown');
-        select.value = runner.name;
+        document.getElementById('runnerSelectDropdown').value = runner.name;
 
         const isMulti = runner.frazioni.length > 1;
         const pctTeamKm = (runner.km / team.km) * 100;
         const pctTeamLaps = (runner.giri / team.giri) * 100;
         const hasNight = runner.frazioni.some(f => NIGHT_FRAZIONI.has(f));
 
-        // Hero Card
+        // Best Telethon hourly rank for this runner
+        const runnerSlots = runner.frazioni.map(f => ({ frazione: f, ...runner.slots[String(f)] }));
+        const bestSlot = runnerSlots.reduce((b, s) => (s.km > b.km ? s : b), runnerSlots[0]);
+
         document.getElementById('runnerHeroCard').innerHTML = `
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
@@ -2045,12 +4095,13 @@
                 <button type="button" id="heroTeamBadgeBtn" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-white cursor-pointer hover:opacity-90 transition-opacity" style="background:${team.color}">
                   ${team.name} (Sq. ${team.id})
                 </button>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold ${runner.sex === 'F' ? 'bg-pink-100 text-pink-800' : 'bg-slate-200 text-slate-800'}">${runner.sex === 'F' ? 'Donna (F)' : 'Uomo (M)'}</span>
                 ${isMulti ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">${runner.frazioni.length} frazioni (${runner.frazioni.length} ore)</span>` : `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">Frazione singola (1 ora)</span>`}
                 ${hasNight ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900 text-slate-100">Fascia notturna</span>` : ''}
               </div>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">${escapeHtml(runner.name)}</h2>
               <p class="mt-1 text-xs sm:text-sm text-slate-600 font-mono-num">
-                ${formatFrazioniWithTimes(runner.frazioni)}
+                ${runnerSlots.map(s => `F${s.frazione} (${TIME_SLOTS[s.frazione]}): ${fmtIt(s.km, 3)} km · #${s.hourPos}/${s.hourTotal}`).join(' · ')}
               </p>
             </div>
             <div class="flex items-center gap-4 bg-slate-50 border border-slate-200/80 rounded-2xl px-5 py-3.5 shrink-0">
@@ -2062,14 +4113,6 @@
           </div>
         `;
         document.getElementById('heroTeamBadgeBtn').addEventListener('click', () => openTeamDetail(team.id));
-
-        // 4 Individual KPIs
-        const rankLabel = isMulti
-          ? `#${runner.absRank} <span class="text-xs font-sans font-medium text-slate-500">su ${runner.absTotal} (Assoluto)</span>`
-          : `#${runner.singleRank} <span class="text-xs font-sans font-medium text-slate-500">su ${runner.singleTotal} (1h)</span>`;
-        const rankSub = isMulti
-          ? `Multi-frazione · ${runner.frazioni.length} ore corse`
-          : `#${runner.absRank} su ${runner.absTotal} nella classifica assoluta`;
 
         document.getElementById('runnerKpis').innerHTML = `
           <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
@@ -2086,15 +4129,15 @@
           </div>
           <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1" style="background:${team.color}"></div>
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Classifica in Squadra</span>
-            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">#${runner.teamRank} <span class="text-xs font-sans font-medium text-slate-500">su ${runner.teamCount}</span></p>
-            <p class="mt-1 text-xs text-slate-500">In ${team.name} (${team.id})</p>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Posizione nel Gruppo</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">#${runner.absRank} <span class="text-xs font-sans font-medium text-slate-500">su ${runner.absTotal}</span></p>
+            <p class="mt-1 text-xs text-slate-500">#${runner.teamRank} su ${runner.teamCount} in ${team.name}</p>
           </div>
           <div class="print-card bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1" style="background:${team.color}"></div>
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Classifica Gruppo</span>
-            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">${rankLabel}</p>
-            <p class="mt-1 text-xs text-slate-500">${rankSub}</p>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Classifica Telethon (Ora)</span>
+            <p class="mt-1.5 text-2xl font-extrabold text-slate-900 font-mono-num">#${bestSlot.hourPos} <span class="text-xs font-sans font-medium text-slate-500">su ${bestSlot.hourTotal}</span></p>
+            <p class="mt-1 text-xs text-slate-500">${isMulti ? `Miglior ora: F${bestSlot.frazione} (${TIME_SLOTS[bestSlot.frazione]})` : `Fascia ${TIME_SLOTS[bestSlot.frazione]} (tutta la Telethon)`}</p>
           </div>
         `;
 
@@ -2106,16 +4149,11 @@
         const benchData = [];
         const benchColors = [];
 
-        if (runner.slotKm) {
-          runner.frazioni.forEach(f => {
-            benchLabels.push(`Tua Fraz. ${f} (${TIME_SLOTS[f]})`);
-            benchData.push(runner.slotKm[f]);
-            benchColors.push(team.color);
-          });
-        }
-        benchLabels.push(isMulti ? 'Tua Media Oraria' : 'La Tua Frazione');
-        benchData.push(Number(runner.avgKmH.toFixed(3)));
-        benchColors.push(team.color);
+        runnerSlots.forEach(s => {
+          benchLabels.push(`Tua F${s.frazione} (${TIME_SLOTS[s.frazione]})`);
+          benchData.push(s.km);
+          benchColors.push(team.color);
+        });
 
         benchLabels.push(`Media ${team.shortName}`);
         benchData.push(Number(team.avgKmH.toFixed(3)));
@@ -2125,10 +4163,8 @@
         benchData.push(Number(GROUP_AVG_KMH.toFixed(3)));
         benchColors.push('#94a3b8');
 
-        // Best in runner's primary time slot across 5 teams
-        const primaryF = runner.frazioni[0];
-        const bestInSlot = Math.max(...PROCESSED_TEAMS.map(t => t.hourly[primaryF - 1].km));
-        benchLabels.push(`Top Fascia ${TIME_SLOTS[primaryF]}`);
+        const bestInSlot = Math.max(...PROCESSED_TEAMS.map(t => t.hourly[bestSlot.frazione - 1].km));
+        benchLabels.push(`Top Anestethon ${TIME_SLOTS[bestSlot.frazione]}`);
         benchData.push(bestInSlot);
         benchColors.push('#f59e0b');
 
@@ -2152,11 +4188,7 @@
             maintainAspectRatio: false,
             plugins: {
               legend: { display: false },
-              tooltip: {
-                callbacks: {
-                  label: item => ` ${fmtIt(item.parsed.x, 3)} km/h (${formatPace(item.parsed.x, 1)})`
-                }
-              }
+              tooltip: { callbacks: { label: item => ` ${fmtIt(item.parsed.x, 3)} km/h (${formatPace(item.parsed.x, 1)})` } }
             },
             scales: {
               x: { beginAtZero: true, max: 16, grid: { color: '#f1f5f9' } },
@@ -2165,13 +4197,13 @@
           }
         });
 
-        // Time-slot head-to-head comparison across all 5 teams
+        // Time-slot head-to-head comparison across all 6 teams
         const slotContainer = document.getElementById('runnerSlotComparison');
         slotContainer.innerHTML = `
           <div>
             <h2 class="text-lg font-bold text-slate-900">Sfida nella Tua Fascia Oraria</h2>
             <p class="text-xs text-slate-500 mt-0.5">
-              Confronto diretto tra tutte le 6 squadre Anestethon nella stessa ora di gara. Clicca un avversario per vedere la sua scheda.
+              Confronto diretto tra tutte le 6 squadre Anestethon nella stessa ora (con posizione ufficiale nella Telethon).
             </p>
           </div>
           <div class="space-y-4">
@@ -2182,17 +4214,20 @@
               })).sort((a, b) => b.slot.km - a.slot.km);
 
               const runnerSlotPos = slotEntries.findIndex(e => e.team.id === team.id) + 1;
+              const mySlot = runner.slots[String(f)];
 
               return `
                 <div class="border border-slate-200/80 rounded-xl overflow-hidden">
-                  <div class="bg-slate-50 px-3.5 py-2 border-b border-slate-200 flex items-center justify-between">
+                  <div class="bg-slate-50 px-3.5 py-2 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xs font-bold text-slate-800">Frazione ${f} · Orario ${TIME_SLOTS[f]}</span>
-                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700">${runnerSlotPos}° posto tra le 6 squadre</span>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700">${runnerSlotPos}° su 6 Anestethon</span>
+                      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700">#${mySlot.hourPos}/${mySlot.hourTotal} Telethon</span>
+                    </div>
                   </div>
                   <div class="divide-y divide-slate-100">
                     ${slotEntries.map((entry, idx) => {
                       const isMe = entry.team.id === team.id;
-                      const star = entry.slot.isEstimatedMulti ? '*' : '';
                       return `
                         <button type="button" data-slot-runner="${escapeHtml(entry.slot.name)}" class="w-full text-left px-3.5 py-2 flex items-center justify-between gap-2 text-xs transition-colors cursor-pointer ${isMe ? 'bg-blue-50/70 font-bold' : 'hover:bg-slate-50'}">
                           <div class="flex items-center gap-2.5 min-w-0">
@@ -2202,8 +4237,9 @@
                             <span class="text-[11px] text-slate-400 font-normal shrink-0">(${entry.team.id})</span>
                           </div>
                           <div class="flex items-center gap-3 font-mono-num shrink-0">
+                            <span class="text-slate-400 text-[11px] hidden md:inline">#${entry.slot.hourPos}</span>
                             <span class="text-slate-500 hidden sm:inline">${formatPace(entry.slot.km, 1)}</span>
-                            <span class="text-slate-900">${fmtIt(entry.slot.km, 3)}${star} km</span>
+                            <span class="text-slate-900">${fmtIt(entry.slot.km, 3)} km</span>
                           </div>
                         </button>
                       `;
@@ -2256,7 +4292,7 @@
       }
 
       // =========================================================
-      // 10. UI CONTROLLERS & EVENT LISTENERS
+      // UI CONTROLLERS & EVENT LISTENERS
       // =========================================================
       function renderActiveTab() {
         document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
@@ -2286,12 +4322,12 @@
       function syncRankingModeButtons() {
         const btnSingle = document.getElementById('btnRankSingle');
         const btnAbs = document.getElementById('btnRankAbsolute');
-        if (state.rankingMode === 'single') {
-          btnSingle.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm cursor-pointer';
-          btnAbs.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer';
-        } else {
+        if (state.rankingMode === 'absolute') {
           btnAbs.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm cursor-pointer';
           btnSingle.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer';
+        } else {
+          btnSingle.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm cursor-pointer';
+          btnAbs.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer';
         }
       }
 
@@ -2317,12 +4353,10 @@
         });
       }
 
-      // Main Tabs
       document.querySelectorAll('.main-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab, true));
       });
 
-      // Global KPI quick links
       document.querySelectorAll('[data-quick-team]').forEach(btn => {
         btn.addEventListener('click', () => openTeamDetail(btn.dataset.quickTeam));
       });
@@ -2330,13 +4364,11 @@
         btn.addEventListener('click', () => openRunnerProfile(btn.dataset.quickRunner));
       });
 
-      // Compare 24h Switch
       document.getElementById('btnCompareCumulative').addEventListener('click', () => updateCompare24hSwitch('cumulative'));
       document.getElementById('btnCompareHourly').addEventListener('click', () => updateCompare24hSwitch('hourly'));
 
-      // Ranking Controls
-      document.getElementById('btnRankSingle').addEventListener('click', () => updateRankingMode('single'));
       document.getElementById('btnRankAbsolute').addEventListener('click', () => updateRankingMode('absolute'));
+      document.getElementById('btnRankSingle').addEventListener('click', () => updateRankingMode('single'));
       document.getElementById('filterTeamSelect').addEventListener('change', e => {
         state.rankingTeamFilter = e.target.value;
         renderTabClassifica();
@@ -2358,7 +4390,6 @@
         });
       });
 
-      // Ranking Table Sort Headers
       document.querySelectorAll('#tab-classifica th[data-sort]').forEach(th => {
         th.addEventListener('click', () => {
           const key = th.dataset.sort;
@@ -2372,7 +4403,6 @@
         });
       });
 
-      // Team Detail Selector & Share
       document.querySelectorAll('.team-pill-btn').forEach(btn => {
         btn.addEventListener('click', () => openTeamDetail(btn.dataset.teamSelect));
       });
@@ -2380,7 +4410,6 @@
         copyLinkToClipboard(`#team=${state.selectedTeamId}`);
       });
 
-      // Runner Detail Selector & Share
       document.getElementById('runnerSelectDropdown').addEventListener('change', e => {
         openRunnerProfile(e.target.value);
       });
@@ -2388,7 +4417,6 @@
         copyLinkToClipboard(`#runner=${encodeURIComponent(state.selectedRunnerName)}`);
       });
 
-      // Init
       setupGlobalSearch();
       populateRunnerSelectDropdown();
       parseInitialHash();
